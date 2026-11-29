@@ -4,10 +4,9 @@ import { authLegal } from "@/content/auth";
 
 const linkClasses = "text-foreground underline decoration-primary decoration-2 underline-offset-3 hover:decoration-foreground";
 
-export function AuthLegalNote({ freeNote }: { freeNote?: boolean }) {
+export function AuthLegalNote() {
   return (
     <p className="text-center text-[12px] leading-normal text-balance text-secondary">
-      {freeNote && <>{authLegal.freeNote} </>}
       {authLegal.before}{" "}
       <Link href={routes.terms} className={linkClasses}>
         {authLegal.terms}

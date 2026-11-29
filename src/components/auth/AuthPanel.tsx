@@ -10,7 +10,6 @@ import { AuthModeSwitch } from "@/components/auth/AuthModeSwitch";
 import { AuthTextLink } from "@/components/auth/AuthTextLink";
 import { credentialFields } from "@/components/auth/fields";
 import { SocialAuth } from "@/components/auth/SocialAuth";
-import { SignupProof } from "@/components/social-proof/SignupProof";
 
 const modePaths: Record<AuthMode, string> = { signin: routes.signIn, signup: routes.signUp };
 
@@ -28,7 +27,6 @@ export function AuthPanel({ initialMode }: { initialMode: AuthMode }) {
   return (
     <>
       <AuthHeading title={copy.title} description={copy.description} />
-      {mode === "signup" && <SignupProof />}
       <SocialAuth />
       <AuthForm
         key={mode}

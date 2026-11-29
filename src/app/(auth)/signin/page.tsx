@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: "Sign in" };
 
 export default function SignInPage() {
   return (
-    <AuthCard freeNote>
+    <AuthCard>
       <AuthPanel initialMode="signin" />
     </AuthCard>
   );
