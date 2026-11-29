@@ -18,6 +18,7 @@ export const overviewCopy = {
     left: (count: number) => `${count} left`,
     resets: "Resets at midnight UTC",
     plan: "Free plan",
+    trial: (date: string) => `Pro trial until ${date}`,
   },
   activity: {
     title: "Your activity",

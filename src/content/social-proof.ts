@@ -16,6 +16,7 @@ export const proofCopy = {
   },
   filesLabel: "files processed",
   tools: { value: freeToolCount, label: "free tools" },
+  reviewers: { value: "Real reviews", label: "from people who used it" },
   device: { value: (count: number) => `${count} tools`, label: "never upload your files" },
 };
 
@@ -104,7 +105,15 @@ export const pricingProof = {
   refund: { value: `${REFUND_WINDOW_DAYS}-day`, label: "refund" },
   tools: { value: freeToolCount, label: "tools on every plan" },
   title: "Who Pro is for",
+  titleLead: "Who Pro is",
+  titleMarker: "for.",
+  titleNote: "People who clean, resize or convert more than a handful of files a day.",
   reviewsTitle: "What people say",
+  reviewsLead: "What people",
+  reviewsMarker: "say.",
+  reviewsNote: "Comments people chose to share after using a tool.",
+  ratingsFrom: (count: number) => `from ${formatCount(count)} ratings`,
+  outOf: "out of 5",
   carouselLabel: "Who Pro is for",
   useCases: [
     {

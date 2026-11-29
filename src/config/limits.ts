@@ -12,6 +12,8 @@ export const AI_DAILY_LIMITS = {
 
 export const AI_DAILY_NEURON_BUDGET = 9_500;
 
+export const AI_PRO_RESERVED_NEURONS = 1_000;
+
 export const AI_TEXT_LIMITS = { minWords: 40, maxCharacters: 6000 } as const;
 
 export const MAX_FILES_PER_BATCH = 10;

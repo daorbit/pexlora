@@ -1,23 +1,34 @@
+import type { PriceMap } from "@/config/currency";
 import type { FileKind } from "@/config/file-formats";
 
-export const PLAN_IDS =["pro-30", "pro-365", "pro-lifetime"] as const;
+export const PLAN_IDS = ["pro-7", "pro-30", "pro-365", "pro-lifetime"] as const;
 export type PlanId = (typeof PLAN_IDS)[number];
 
 export type Plan = {
   id: PlanId;
-  amountPaise: number;
-  currency: "INR";
   days: number | null;
   featured?: boolean;
 };
 
 export const PLANS: Record<PlanId, Plan> = {
-  "pro-30": { id: "pro-30", amountPaise: 9_900, currency: "INR", days: 30 },
-  "pro-365": { id: "pro-365", amountPaise: 49_900, currency: "INR", days: 365, featured: true },
-  "pro-lifetime": { id: "pro-lifetime", amountPaise: 149_900, currency: "INR", days: null },
+  "pro-7": { id: "pro-7", days: 7 },
+  "pro-30": { id: "pro-30", days: 30 },
+  "pro-365": { id: "pro-365", days: 365, featured: true },
+  "pro-lifetime": { id: "pro-lifetime", days: null },
+};
+
+export type PlanPrices = Record<PlanId, PriceMap>;
+
+export const DEFAULT_PLAN_PRICES: PlanPrices = {
+  "pro-7": { INR: 4_900, USD: 99 },
+  "pro-30": { INR: 9_900, USD: 199 },
+  "pro-365": { INR: 49_900, USD: 599 },
+  "pro-lifetime": { INR: 149_900, USD: 1_799 },
 };
 
 export const PRO_LIMITS = { files: 2_000, ai: 100 } as const;
+
+export const PRO_TRIAL_DAYS = 3;
 
 export const PRO_FILES_PER_BATCH = 50;
 
@@ -45,12 +56,4 @@ export const REFUND_WINDOW_DAYS = 7;
 
 export function isPlanId(value: unknown): value is PlanId {
   return PLAN_IDS.includes(value as PlanId);
-}
-
-export function formatPrice(paise: number) {
-  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(paise / 100);
-}
-
-export function formatPerDay(paise: number, days: number) {
-  return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", minimumFractionDigits: 2 }).format(paise / 100 / days);
 }

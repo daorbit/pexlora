@@ -1,6 +1,7 @@
 import { SIGNUP_CODE } from "@/config/security";
 import { AI_NAME } from "@/config/brand";
 import { AI_DAILY_LIMITS, DAILY_LIMITS } from "@/config/limits";
+import { PRO_TRIAL_DAYS } from "@/config/plans";
 
 export type AuthMode = "signin" | "signup";
 
@@ -59,7 +60,7 @@ export const authCopy = {
 };
 
 export const signupProof = {
-  text: `Every tool stays free, with ${AI_DAILY_LIMITS.user} ${AI_NAME} requests a day.`,
+  text: `Every tool stays free, with ${AI_DAILY_LIMITS.user} ${AI_NAME} requests a day. New accounts get ${PRO_TRIAL_DAYS} days of Pro free.`,
 };
 
 export const authLegal = {

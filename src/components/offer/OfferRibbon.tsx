@@ -25,27 +25,27 @@ export function OfferRibbon() {
         <Snowfall className="text-foreground/70" />
         <LightString className="top-0" />
 
-        <Container className="relative flex h-18 items-center gap-3 pt-2.5 pb-2 sm:h-24 sm:gap-5 sm:pt-3 lg:justify-center lg:gap-8">
-          <ChristmasTreeIcon className="size-9 shrink-0 origin-bottom motion-safe:animate-sway sm:hidden" />
+        <Container className="relative flex h-15 items-center gap-3 pt-2 pb-1.5 sm:h-20 sm:gap-5 sm:pt-2.5 lg:justify-center lg:gap-7">
+          <ChristmasTreeIcon className="size-8 shrink-0 origin-bottom motion-safe:animate-sway sm:hidden" />
           <Image
             src="/christmas/snowman.svg"
             alt=""
             width={130}
             height={120}
             unoptimized
-            className="h-19 w-auto shrink-0 self-end max-sm:hidden"
+            className="h-16 w-auto shrink-0 self-end max-sm:hidden"
           />
 
           <div className="min-w-0 flex-1 lg:flex-none">
-            <p className="text-[15px] leading-tight font-bold tracking-[-0.02em] sm:text-[21px] lg:text-[26px]">
+            <p className="text-[14px] leading-tight font-bold tracking-[-0.02em] sm:text-[18px] lg:text-[22px]">
               <ResponsiveLabel short={offerCopy.nameShort} full={offerCopy.name} /> <Highlight>{offerCopy.saving}</Highlight>{" "}
               <span className="max-sm:hidden">{offerCopy.scope}</span>
             </p>
-            <p className="mt-1 text-[12px] leading-tight text-foreground/85 sm:hidden">{offerCopy.scope}</p>
-            <p className="mt-1.5 text-[13px] leading-tight text-foreground/85 max-sm:hidden">{offerCopy.note}</p>
+            <p className="mt-0.5 text-[11.5px] leading-tight text-foreground/85 sm:hidden">{offerCopy.scope}</p>
+            <p className="mt-1 text-[12px] leading-tight text-foreground/85 max-sm:hidden">{offerCopy.note}</p>
           </div>
 
-          <ButtonLink href={routes.pricing} arrow className="h-9 shrink-0 px-3.5 text-[13px] sm:h-10 sm:px-4.5 sm:text-sm">
+          <ButtonLink href={routes.pricing} arrow className="h-8 shrink-0 px-3 text-[12.5px] sm:h-9 sm:px-4 sm:text-[13px]">
             {offerCopy.cta}
           </ButtonLink>
         </Container>

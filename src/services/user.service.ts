@@ -1,5 +1,6 @@
 import "server-only";
 import { isValidObjectId } from "mongoose";
+import { newTrialEnd } from "@/lib/auth/plan";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { User } from "@/models/User";
 
@@ -9,7 +10,7 @@ export async function findUserByIdWithPassword(id: string) {
   return User.findById(id).select("+passwordHash").lean();
 }
 
-const SESSION_USER_FIELDS = "name email avatarUrl googleId passwordHash createdAt role limits plan sessionVersion status";
+const SESSION_USER_FIELDS = "name email avatarUrl googleId passwordHash createdAt role limits plan trialEndsAt sessionVersion status";
 
 export async function isAccountSuspended(id: string) {
   if (!isValidObjectId(id)) return false;
@@ -27,7 +28,7 @@ export async function findSessionUser(id: string) {
 export async function findUserLimits(id: string) {
   if (!isValidObjectId(id)) return null;
   await connectToDatabase();
-  return User.findById(id).select("limits plan").lean();
+  return User.findById(id).select("limits plan trialEndsAt").lean();
 }
 
 const ACTIVITY_GRANULARITY_MS = 60 * 60 * 1000;
@@ -77,7 +78,7 @@ export async function createUser(data: {
   passwordHash: string;
 }) {
   await connectToDatabase();
-  return User.create(data);
+  return User.create({ ...data, trialEndsAt: newTrialEnd() });
 }
 
 export type GoogleProfile = {
@@ -120,6 +121,7 @@ export async function findOrCreateGoogleUser(profile: GoogleProfile) {
     email,
     googleId: profile.googleId,
     avatarUrl: profile.avatarUrl,
+    trialEndsAt: newTrialEnd(),
   });
   return { user: created.toObject(), isNew: true };
 }

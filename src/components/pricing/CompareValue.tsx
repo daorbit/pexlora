@@ -1,17 +1,7 @@
 import { Check, Minus } from "lucide-react";
-import { cn } from "@/lib/utils/cn";
 
-export function CompareValue({ value, pro }: { value: string | boolean; pro: boolean }) {
+export function CompareValue({ value }: { value: string | boolean }) {
   if (typeof value === "string") return <>{value}</>;
-  if (!value) return <Minus className="size-4 text-tertiary" aria-label="No" />;
-  return (
-    <span
-      className={cn(
-        "inline-flex size-5 items-center justify-center rounded-full",
-        pro ? "bg-primary text-primary-foreground" : "bg-fill text-foreground",
-      )}
-    >
-      <Check className="size-3" strokeWidth={3} aria-label="Yes" />
-    </span>
-  );
+  if (!value) return <Minus className="size-4 text-secondary" strokeWidth={2.2} aria-label="No" />;
+  return <Check className="size-4.5 text-accent-text" strokeWidth={2.6} aria-label="Yes" />;
 }

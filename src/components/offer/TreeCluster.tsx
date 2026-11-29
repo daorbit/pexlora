@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils/cn";
 import { ChristmasTreeIcon } from "@/components/icons/ChristmasTreeIcon";
 
-const treeSizes = ["size-9", "size-16", "size-11"];
+const treeSizes = ["size-8", "size-13", "size-10"];
 
 export function TreeCluster({ className }: { className?: string }) {
   return (

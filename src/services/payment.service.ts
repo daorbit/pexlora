@@ -1,11 +1,13 @@
 import "server-only";
 import { isValidObjectId } from "mongoose";
 import { after } from "next/server";
-import { PLANS, PAYMENT_APP_TAG, formatPrice, type PlanId } from "@/config/plans";
+import { formatPrice, resolveCurrency, type Currency } from "@/config/currency";
+import { PLANS, PAYMENT_APP_TAG, type PlanId } from "@/config/plans";
 import { planCopy } from "@/content/pricing";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { env } from "@/lib/env";
 import { checkoutPrice } from "@/lib/offers/offer-pricing";
+import { getPlanCatalog } from "@/lib/plans/plan-prices";
 import { createRazorpayOrder } from "@/lib/payments/razorpay";
 import { formatDate } from "@/lib/utils/format-date";
 import { sendPaymentReceiptEmail } from "@/services/mail.service";
@@ -16,20 +18,28 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 export type GrantResult = { ok: true; expiresAt: Date | null } | { ok: false };
 
-export async function createPurchaseOrder(userId: string, planId: PlanId) {
-  const plan = PLANS[planId];
-  const price = checkoutPrice(plan, Date.now());
+export async function createPurchaseOrder(userId: string, planId: PlanId, requested: Currency) {
+  const testAmount = env.paymentTestAmountPaise;
+  const currency: Currency = testAmount === null ? requested : "INR";
+  const { prices, version } = await getPlanCatalog();
+  const price = checkoutPrice(prices[planId][currency], currency, Date.now());
   const order = await createRazorpayOrder({
-    amount: env.paymentTestAmountPaise ?? price.amount,
-    currency: plan.currency,
+    amount: testAmount ?? price.amount,
+    currency,
     receipt: `${PAYMENT_APP_TAG}-${Date.now().toString(36)}`,
-    notes: { app: PAYMENT_APP_TAG, userId, plan: plan.id, ...(price.offerId && { offer: price.offerId }) },
+    notes: {
+      app: PAYMENT_APP_TAG,
+      userId,
+      plan: planId,
+      ...(price.offerId && { offer: price.offerId }),
+      ...(version !== null && { catalog: String(version) }),
+    },
   });
 
   await connectToDatabase();
   await Purchase.create({
     userId,
-    plan: plan.id,
+    plan: planId,
     amount: order.amount,
     currency: order.currency,
     razorpayOrderId: order.id,
@@ -64,12 +74,12 @@ async function recomputePlan(userId: string) {
   return end;
 }
 
-async function sendReceipt(userId: string, plan: PlanId, amount: number, paymentId: string, expiresAt: Date | null) {
+async function sendReceipt(userId: string, plan: PlanId, amount: number, currency: string, paymentId: string, expiresAt: Date | null) {
   const user = await User.findById(userId).select("name email").lean();
   if (!user) return;
   await sendPaymentReceiptEmail(user, {
     planName: planCopy[plan].name,
-    amount: formatPrice(amount),
+    amount: formatPrice(amount, resolveCurrency(currency)),
     paymentId,
     activeUntil: expiresAt ? formatDate(expiresAt, "long") : null,
   });
@@ -87,7 +97,7 @@ export async function grantPurchase(orderId: string, paymentId: string, userId?:
 
   if (purchase) {
     const expiresAt = await recomputePlan(purchase.userId.toString());
-    after(() => sendReceipt(purchase.userId.toString(), purchase.plan, purchase.amount, paymentId, expiresAt));
+    after(() => sendReceipt(purchase.userId.toString(), purchase.plan, purchase.amount, purchase.currency, paymentId, expiresAt));
     return { ok: true, expiresAt };
   }
 
@@ -121,6 +131,7 @@ export type BillingEntry = {
   id: string;
   plan: PlanId;
   amount: number;
+  currency: Currency;
   status: "paid" | "refunded";
   paidAt: string;
 };
@@ -136,6 +147,7 @@ export async function listBillingHistory(userId: string): Promise<BillingEntry[]
     id: purchase._id.toString(),
     plan: purchase.plan,
     amount: purchase.amount,
+    currency: resolveCurrency(purchase.currency),
     status: purchase.status as "paid" | "refunded",
     paidAt: new Date(purchase.paidAt ?? purchase.createdAt).toISOString(),
   }));

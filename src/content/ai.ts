@@ -5,6 +5,7 @@ import type { FindingLevel, HumanizeStrength, HumanizeTone, TextVerdict } from "
 
 export const aiCopy = {
   resting: `${AI_NAME} has used today's free capacity. It's back after midnight UTC (5:30 AM IST). Every other tool still works.`,
+  restingFree: `${AI_NAME} has used today's free capacity. It's back after midnight UTC (5:30 AM IST), and Pro members can keep using it today.`,
   copy: "Copy",
   copied: "Copied",
   fillWithAi: `Fill with ${AI_NAME}`,

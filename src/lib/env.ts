@@ -1,5 +1,6 @@
 import "server-only";
 import { BLOG_CMS } from "@/config/blog";
+import { CATALOG_DEFAULT_URL } from "@/config/catalog";
 
 function required(name: string): string {
   const value = process.env[name];
@@ -34,6 +35,9 @@ export const env = {
   },
   get indexNowKey() {
     return process.env.INDEXNOW_KEY ?? null;
+  },
+  get catalogUrl() {
+    return process.env.CATALOG_URL || CATALOG_DEFAULT_URL;
   },
   get cronSecret() {
     return process.env.CRON_SECRET ?? null;

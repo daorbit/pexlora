@@ -6,8 +6,7 @@ import { aiCopy } from "@/content/ai";
 import { securityCopy } from "@/content/security";
 import { ApiError } from "@/lib/api/errors";
 import type { Upsell } from "@/lib/api/upsell";
-import { activePlan } from "@/lib/auth/plan";
-import { effectiveLimits } from "@/lib/auth/roles";
+import { effectiveLimits, isProOrTrial } from "@/lib/auth/roles";
 import { getSession } from "@/lib/auth/session";
 import { clientId } from "@/lib/security/client";
 import { hasAiBudget } from "@/services/ai-budget.service";
@@ -33,7 +32,7 @@ export async function assertApiRateLimit(request: Request, scope: RateLimitScope
 async function userLimit(userId: string, kind: QuotaKind) {
   const user = await findUserLimits(userId).catch(() => null);
   if (!user) return { limit: quotas[kind].limits.user, pro: false };
-  return { limit: effectiveLimits(user)[kind], pro: Boolean(activePlan(user)) };
+  return { limit: effectiveLimits(user)[kind], pro: isProOrTrial(user) };
 }
 
 const anonymousLimit = (kind: QuotaKind) => ({ limit: quotas[kind].limits.anonymous, pro: false });
@@ -43,10 +42,18 @@ function quotaUpsell(signedIn: boolean, pro: boolean): Upsell {
   return pro ? null : "pro";
 }
 
+async function assertAiBudget(pro: boolean) {
+  if (await hasAiBudget(pro)) return;
+  const proStillOpen = !pro && (await hasAiBudget(true));
+  if (!proStillOpen) throw new ApiError(aiCopy.resting, 503);
+  throw new ApiError(aiCopy.restingFree, 503, { upsell: "pro" satisfies Upsell });
+}
+
 async function consumeQuota(request: Request, kind: QuotaKind) {
-  if (kind === "ai" && !(await hasAiBudget())) throw new ApiError(aiCopy.resting, 503);
   const { limits, noun, prefix, burst } = quotas[kind];
   const session = await getSession();
+  const allowancePending = session ? userLimit(session.userId, kind) : Promise.resolve(anonymousLimit(kind));
+  if (kind === "ai") await assertAiBudget((await allowancePending).pro);
   const identity = session ? usageKeys.user(session.userId) : usageKeys.ip(clientId(request.headers));
   const key = prefix + identity;
 
@@ -55,10 +62,7 @@ async function consumeQuota(request: Request, kind: QuotaKind) {
   let used: number;
   let allowance: { limit: number; pro: boolean };
   try {
-    [used, allowance] = await Promise.all([
-      incrementUsage(key),
-      session ? userLimit(session.userId, kind) : anonymousLimit(kind),
-    ]);
+    [used, allowance] = await Promise.all([incrementUsage(key), allowancePending]);
   } catch (error) {
     console.warn("Usage tracking unavailable, skipping quota check", error);
     await burstCheck;

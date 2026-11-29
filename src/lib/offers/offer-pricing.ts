@@ -1,7 +1,7 @@
+import type { Currency } from "@/config/currency";
 import { OFFER_CHECKOUT_GRACE_MS, offerPreview, seasonalOffer } from "@/config/offers";
-import type { Plan } from "@/config/plans";
 
-const PAISE_PER_RUPEE = 100;
+const roundStep: Record<Currency, number> = { INR: 100, USD: 1 };
 
 export const offerEnd = Date.parse(seasonalOffer.endsAt);
 
@@ -9,13 +9,14 @@ export function isOfferActive(now: number, graceMs = 0) {
   return offerPreview || now < offerEnd + graceMs;
 }
 
-export function offerAmountPaise(amountPaise: number) {
-  const discounted = (amountPaise * (100 - seasonalOffer.percentOff)) / 100;
-  return Math.floor(discounted / PAISE_PER_RUPEE) * PAISE_PER_RUPEE;
+export function offerAmount(amount: number, currency: Currency) {
+  const discounted = (amount * (100 - seasonalOffer.percentOff)) / 100;
+  const step = roundStep[currency];
+  return Math.floor(discounted / step) * step;
 }
 
-export function checkoutPrice(plan: Plan, now: number) {
+export function checkoutPrice(amount: number, currency: Currency, now: number) {
   return isOfferActive(now, OFFER_CHECKOUT_GRACE_MS)
-    ? { amount: offerAmountPaise(plan.amountPaise), offerId: seasonalOffer.id }
-    : { amount: plan.amountPaise, offerId: null };
+    ? { amount: offerAmount(amount, currency), offerId: seasonalOffer.id }
+    : { amount, offerId: null };
 }

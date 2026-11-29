@@ -2,7 +2,8 @@ import "server-only";
 import { blogPostPath } from "@/config/blog";
 import { company } from "@/config/company";
 import { brandAssets } from "@/config/brand";
-import { PLAN_IDS, PLANS } from "@/config/plans";
+import { CURRENCIES } from "@/config/currency";
+import { PLAN_IDS, type PlanPrices } from "@/config/plans";
 import { routes, siteConfig } from "@/config/site";
 import { workspaceTools } from "@/config/tools";
 import { factsCopy } from "@/content/facts";
@@ -205,7 +206,7 @@ export function blogPostStructuredData(post: PostMeta) {
   return { "@context": "https://schema.org", "@graph": [blogPosting(post)] };
 }
 
-export function pricingStructuredData() {
+export function pricingStructuredData(prices: PlanPrices) {
   const url = `${env.appUrl}${routes.pricing}`;
 
   return {
@@ -217,14 +218,16 @@ export function pricingStructuredData() {
         name: `${siteConfig.name} Pro`,
         description: pricingCopy.description,
         brand: { "@id": organizationId() },
-        offers: PLAN_IDS.map((id) => ({
-          "@type": "Offer",
-          name: planCopy[id].name,
-          price: (PLANS[id].amountPaise / 100).toFixed(2),
-          priceCurrency: PLANS[id].currency,
-          availability: "https://schema.org/InStock",
-          url,
-        })),
+        offers: PLAN_IDS.flatMap((id) =>
+          CURRENCIES.map((currency) => ({
+            "@type": "Offer",
+            name: planCopy[id].name,
+            price: (prices[id][currency] / 100).toFixed(2),
+            priceCurrency: currency,
+            availability: "https://schema.org/InStock",
+            url,
+          })),
+        ),
       },
       faqPage(pricingCopy.faqs, `${url}#faq`),
     ],

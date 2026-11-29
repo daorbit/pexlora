@@ -4,6 +4,8 @@ const proofTools: WorkspaceToolSlug[] = ["remove-metadata", "compress-image", "c
 
 export const proofIcons = proofTools.map(toolIconSrc);
 
+export const proofAvatars = [1, 2, 3, 4, 5].map((index) => `/avatars/avatar-${index}.svg`);
+
 export const SOCIAL_PROOF_TAG = "social-proof";
 
 export const LIVE_STATS_MIN_FILES = 50;
@@ -15,6 +17,7 @@ export const RATINGS_MIN = 10;
 export const REVIEWS_MIN = 3;
 
 export const REVIEWS_SHOWN = 6;
+
 
 export const REVIEWS_PAGE_MAX = 300;
 

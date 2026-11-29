@@ -6,9 +6,7 @@ export const offerCopy = {
   nameShort: "Christmas",
   saving: `${seasonalOffer.percentOff}% Off`,
   scope: "All Pro Passes",
-  scopeShort: "Pro Passes",
   note: "Taken off automatically at checkout. No code needed.",
-  greeting: "Merry Christmas!",
   cta: "See Plans",
   regularPrice: "Regular price",
 };

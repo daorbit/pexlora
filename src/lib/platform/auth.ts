@@ -33,6 +33,15 @@ function publicKeys() {
   return keys;
 }
 
+export function platformKeyResolver() {
+  const keys = publicKeys();
+  return async (header: { kid?: string }) => {
+    const key = header.kid ? keys.get(header.kid) : undefined;
+    if (!key) throw new errors.JWKSNoMatchingKey();
+    return key;
+  };
+}
+
 async function claim(jti: string, expiresAt: Date) {
   await connectToDatabase();
   try {
@@ -59,11 +68,7 @@ export async function requirePlatformAdmin(request: Request, scopes: string[]): 
   try {
     const verified = await jwtVerify(
       token,
-      async (header) => {
-        const key = header.kid ? keys.get(header.kid) : undefined;
-        if (!key) throw new errors.JWKSNoMatchingKey();
-        return key;
-      },
+      platformKeyResolver(),
       { issuer: ISSUER, audience: PLATFORM_AUDIENCE, algorithms: ["ES256"], clockTolerance: CLOCK_TOLERANCE_SECONDS, requiredClaims: ["jti", "sub", "iat", "exp"] },
     );
     payload = verified.payload as Record<string, unknown>;

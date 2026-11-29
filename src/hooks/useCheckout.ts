@@ -4,11 +4,14 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createOrder, type CheckoutOrder } from "@/actions/payments";
 import { brandAssets, brandColors } from "@/config/brand";
+import { analyticsEvents } from "@/config/analytics";
 import type { PlanId } from "@/config/plans";
 import { routes, siteConfig } from "@/config/site";
 import { checkoutCopy, planCopy } from "@/content/pricing";
 import { checkoutReturnPath } from "@/lib/payments/checkout-intent";
 import { loadCheckoutLogo, loadRazorpayCheckout, type RazorpaySuccess } from "@/lib/payments/checkout-script";
+import { track } from "@/lib/analytics/track";
+import { currentCurrency } from "@/lib/currency/currency-state";
 import { celebrate } from "@/lib/celebrate/store";
 import { toast } from "@/lib/toast/store";
 import { withNextParam } from "@/lib/url/next-path";
@@ -30,6 +33,7 @@ export function useCheckout() {
           signature: response.razorpay_signature,
         });
         setWelcome({ plan, expiresAt });
+        track(analyticsEvents.purchase, { plan });
         celebrate();
         router.refresh();
       } catch {
@@ -64,9 +68,18 @@ export function useCheckout() {
         prefill: order.prefill,
         theme: { color: brandColors.night },
         handler: (response: RazorpaySuccess) => confirm(plan, response),
-        modal: { ondismiss: () => setPendingPlan(null) },
+        modal: {
+          ondismiss: () => {
+            track(analyticsEvents.checkoutDismiss, { plan });
+            setPendingPlan(null);
+          },
+        },
       });
-      checkout.on("payment.failed", () => toast.error(checkoutCopy.failed));
+      checkout.on("payment.failed", () => {
+        track(analyticsEvents.checkoutFailed, { plan });
+        toast.error(checkoutCopy.failed);
+      });
+      track(analyticsEvents.checkoutOpen, { plan, currency: order.currency });
       checkout.open();
     },
     [confirm],
@@ -75,7 +88,7 @@ export function useCheckout() {
   const buy = useCallback(
     async (plan: PlanId) => {
       setPendingPlan(plan);
-      const result = await createOrder(plan);
+      const result = await createOrder(plan, currentCurrency());
       if (result.ok) return open(plan, result.order);
       setPendingPlan(null);
       if (result.signIn) return router.push(withNextParam(result.signIn, checkoutReturnPath(plan)));

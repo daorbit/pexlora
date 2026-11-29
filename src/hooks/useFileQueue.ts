@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { FileFormat, FileKind } from "@/config/file-formats";
 import type { Upsell } from "@/lib/api/upsell";
 import { detectFormat, getFileError, hasPreview } from "@/lib/files/detect";
-import type { WorkspacePerks } from "@/lib/plan/perks";
+import { limitUpsellCopy } from "@/content/pricing";
+import { PRO_PERKS, type WorkspacePerks } from "@/lib/plan/perks";
 import { runPool } from "@/lib/utils/run-pool";
 import type { MetadataReport, ProcessedFile } from "@/lib/metadata/types";
 import { ApiRequestError } from "@/services/api-client";
@@ -115,14 +116,22 @@ export function useFileQueue({ inspectOnAdd, accepts, formats, localCapable, per
   const addFiles = useCallback(
     (files: File[], { replace = false }: { replace?: boolean } = {}) => {
       const slots = filesPerBatch - (replace ? 0 : itemsRef.current.length);
-      const problems: string[] = [];
+      const problems: QueueNotice[] = [];
       const accepted: QueueItem[] = [];
+      let skipped = 0;
 
       files.forEach((file) => {
         const fileError = getFileError(file, accepts, localCapable, perks, formats);
-        if (fileError) return problems.push(`${file.name}: ${fileError}`);
+        if (fileError) {
+          const fitsPro = !perks.pro && !getFileError(file, accepts, localCapable, PRO_PERKS, formats);
+          return problems.push({
+            message: `${file.name}: ${fileError}${fitsPro ? ` ${limitUpsellCopy.biggerWithPro}` : ""}`,
+            upsell: fitsPro ? "pro" : null,
+          });
+        }
         if (accepted.length >= slots) {
-          return problems.push(`You can add up to ${filesPerBatch} files at a time.`);
+          skipped += 1;
+          return;
         }
         const format = detectFormat(file)!;
         accepted.push({
@@ -134,7 +143,13 @@ export function useFileQueue({ inspectOnAdd, accepts, formats, localCapable, per
         });
       });
 
-      setNotice(problems.length ? { message: problems[0], upsell: null } : null);
+      if (skipped) {
+        problems.unshift({
+          message: limitUpsellCopy.batch(filesPerBatch, skipped, perks.pro),
+          upsell: perks.pro ? null : "pro",
+        });
+      }
+      setNotice(problems[0] ?? null);
       if (!accepted.length) return;
       setItems((current) => {
         if (!replace) return [...current, ...accepted];

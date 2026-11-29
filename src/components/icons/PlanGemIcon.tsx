@@ -1,8 +1,9 @@
 import { useId, type SVGProps } from "react";
 
-export type PlanGem = "rose" | "lime" | "amber";
+export type PlanGem = "violet" | "rose" | "lime" | "amber";
 
 const gradients: Record<PlanGem, readonly [string, string]> = {
+  violet: ["#e2c8ff", "#8b3dff"],
   rose: ["#ffb07a", "#ff2e7e"],
   lime: ["#e4ff6a", "#14b866"],
   amber: ["#ffe07a", "#f07000"],

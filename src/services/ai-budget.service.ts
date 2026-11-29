@@ -1,5 +1,5 @@
 import "server-only";
-import { AI_DAILY_NEURON_BUDGET } from "@/config/limits";
+import { AI_DAILY_NEURON_BUDGET, AI_PRO_RESERVED_NEURONS } from "@/config/limits";
 import { connectToDatabase } from "@/lib/db/mongoose";
 import { RateLimit } from "@/models/RateLimit";
 
@@ -10,11 +10,12 @@ function today() {
   return { key: `ai-neurons:${day}`, expiresAt: new Date((day + 1) * DAY_MS) };
 }
 
-export async function hasAiBudget() {
+export async function hasAiBudget(pro = true) {
+  const budget = pro ? AI_DAILY_NEURON_BUDGET : AI_DAILY_NEURON_BUDGET - AI_PRO_RESERVED_NEURONS;
   try {
     await connectToDatabase();
     const entry = await RateLimit.findOne({ key: today().key }).lean();
-    return (entry?.count ?? 0) < AI_DAILY_NEURON_BUDGET;
+    return (entry?.count ?? 0) < budget;
   } catch (error) {
     console.warn("AI budget unavailable, allowing request", error);
     return true;

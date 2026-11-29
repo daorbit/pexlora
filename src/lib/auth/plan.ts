@@ -1,4 +1,18 @@
-import { isPlanId, type PlanId, type PlanTier } from "@/config/plans";
+import { isPlanId, PRO_TRIAL_DAYS, type PlanId, type PlanTier } from "@/config/plans";
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+export type TrialSource = { trialEndsAt?: Date | string | null };
+
+export function newTrialEnd(now = Date.now()) {
+  return new Date(now + PRO_TRIAL_DAYS * DAY_MS);
+}
+
+export function activeTrial({ trialEndsAt }: TrialSource, now = Date.now()): string | null {
+  if (!trialEndsAt) return null;
+  const end = new Date(trialEndsAt);
+  return end.getTime() > now ? end.toISOString() : null;
+}
 
 export type PlanSource = {
   plan?: { tier?: string | null; id?: string | null; expiresAt?: Date | string | null } | null;

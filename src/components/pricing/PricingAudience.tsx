@@ -1,25 +1,32 @@
 import { pricingProof } from "@/content/social-proof";
-import { getPublishedReviews } from "@/lib/stats/social-proof";
-import { ReviewCard } from "@/components/reviews/ReviewCard";
+import { getPublishedReviews, getRatingSummary } from "@/lib/stats/social-proof";
+import { Highlight } from "@/components/ui/Highlight";
+import { PricingReviews } from "@/components/pricing/PricingReviews";
 import { ProofCarousel } from "@/components/social-proof/ProofCarousel";
 import { UseCaseCard } from "@/components/social-proof/UseCaseCard";
 
 const REVIEWS_ON_PRICING = 3;
 
 export async function PricingAudience() {
-  const reviews = (await getPublishedReviews()).slice(0, REVIEWS_ON_PRICING);
-  const title = reviews.length ? pricingProof.reviewsTitle : pricingProof.title;
+  const [published, rating] = await Promise.all([getPublishedReviews(), getRatingSummary()]);
+  const reviews = published.slice(0, REVIEWS_ON_PRICING);
 
   return (
-    <section aria-labelledby="pro-audience" className="flex flex-col gap-4 pt-4 sm:gap-5 sm:pt-8">
-      <h2 id="pro-audience" className="text-center text-[17px] font-semibold tracking-[-0.02em] sm:text-left sm:text-xl">
-        {title}
-      </h2>
-      <ProofCarousel label={title}>
-        {reviews.length
-          ? reviews.map((review) => <ReviewCard key={review.id} review={review} compact />)
-          : pricingProof.useCases.map((useCase) => <UseCaseCard key={useCase.id} useCase={useCase} compact />)}
-      </ProofCarousel>
-    </section>
+    <div className="flex flex-col gap-12 sm:gap-16">
+      <section aria-labelledby="pro-audience" className="flex flex-col gap-5 sm:gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <h2 id="pro-audience" className="text-[28px] leading-[1.08] font-extrabold tracking-[-0.04em] sm:text-[40px]">
+            {pricingProof.titleLead} <Highlight>{pricingProof.titleMarker}</Highlight>
+          </h2>
+          <p className="max-w-md text-sm text-secondary sm:text-[15px]">{pricingProof.titleNote}</p>
+        </div>
+        <ProofCarousel label={pricingProof.carouselLabel}>
+          {pricingProof.useCases.map((useCase) => (
+            <UseCaseCard key={useCase.id} useCase={useCase} compact />
+          ))}
+        </ProofCarousel>
+      </section>
+      {reviews.length > 0 && <PricingReviews reviews={reviews} rating={rating} />}
+    </div>
   );
 }

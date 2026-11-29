@@ -5,6 +5,7 @@
 @custom-variant slot-collapsed (&:where([data-sidebar="collapsed"] .sidebar-slot));
 @custom-variant page-dark (&:where([data-theme="dark"] *));
 @custom-variant offer-on (&:where([data-offer] *));
+@custom-variant inr (&:where([data-currency="INR"] *));
 @custom-variant offer-ribbon (&:where([data-offer]:not(:has(#mobile-menu)) *));
 @custom-variant translated (&:where(.translated-ltr *, .translated-rtl *));
 
@@ -134,8 +135,8 @@
   --color-festive-trunk: #a9713f;
   --shadow-thumb: var(--thumb-shadow);
   --shadow-card: var(--card-shadow);
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-inter), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-display: var(--font-inter), -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --radius-xl: 0.75rem;
   --radius-2xl: 0.875rem;
@@ -165,9 +166,6 @@
   --animate-zip-pull: zip-pull 1.8s ease-in-out infinite;
   --animate-snow-fall: snow-fall var(--snow-time, 8s) linear var(--snow-delay, 0s) infinite;
   --animate-snow-sway: snow-sway var(--sway-time, 3s) ease-in-out var(--snow-delay, 0s) infinite alternate;
-  --animate-intro-fade: intro-fade 6s linear both;
-  --animate-ground-rise: ground-rise 6s ease both;
-  --animate-train-run: train-run 3.6s cubic-bezier(0.45, 0, 0.55, 1) 0.6s both;
   --animate-twinkle: twinkle 2.4s ease-in-out var(--twinkle-delay, 0s) infinite;
   --animate-sway: sway 3s ease-in-out infinite;
   --animate-gift-wiggle: gift-wiggle 6s ease-in-out infinite;
@@ -193,37 +191,6 @@
     }
     to {
       translate: var(--snow-sway, 12px) 0;
-    }
-  }
-
-  @keyframes intro-fade {
-    0%,
-    100% {
-      opacity: 0;
-    }
-    6%,
-    90% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes ground-rise {
-    0%,
-    100% {
-      translate: 0 100%;
-    }
-    8%,
-    92% {
-      translate: 0 0;
-    }
-  }
-
-  @keyframes train-run {
-    from {
-      translate: -100% 0;
-    }
-    to {
-      translate: hypot(100vw, 100vh) 0;
     }
   }
 
@@ -614,6 +581,22 @@
   --tone: #8a8d82;
 }
 
+@utility tone-violet {
+  --tone: #8b3dff;
+}
+
+@utility tone-rose {
+  --tone: #ff2e7e;
+}
+
+@utility tone-amber {
+  --tone: #f07000;
+}
+
+@utility tone-text {
+  color: color-mix(in oklab, var(--tone) 60%, var(--foreground));
+}
+
 html.theme-reveal::view-transition-old(root),
 html.theme-reveal::view-transition-new(root) {
   animation: none;
@@ -646,11 +629,6 @@ html.theme-reveal::view-transition-new(root) {
 @utility text-outline {
   color: transparent;
   -webkit-text-stroke: 1.5px var(--border-strong);
-}
-
-@utility train-climb {
-  transform-origin: bottom left;
-  rotate: max(atan2(-100vh, 100vw), -40deg);
 }
 
 @utility scrollbar-none {
@@ -748,7 +726,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 @media (prefers-reduced-motion: reduce) {

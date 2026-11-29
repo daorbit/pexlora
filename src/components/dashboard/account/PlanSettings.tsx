@@ -1,4 +1,4 @@
-import { formatPrice } from "@/config/plans";
+import { formatPrice } from "@/config/currency";
 import { routes } from "@/config/site";
 import { billingCopy, planCopy } from "@/content/pricing";
 import type { CurrentUser } from "@/lib/auth/dal";
@@ -40,7 +40,7 @@ export async function PlanSettings({ user }: { user: CurrentUser }) {
                   <span className="text-[13px] text-secondary">{formatDate(entry.paidAt, "long")}</span>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="tabular-nums">{formatPrice(entry.amount)}</span>
+                  <span className="tabular-nums">{formatPrice(entry.amount, entry.currency)}</span>
                   <Badge tone={entry.status === "paid" ? "success" : "neutral"}>
                     {entry.status === "paid" ? billingCopy.paid : billingCopy.refunded}
                   </Badge>

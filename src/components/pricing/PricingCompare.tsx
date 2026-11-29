@@ -5,26 +5,27 @@ import { CompareValue } from "@/components/pricing/CompareValue";
 
 const columns = pricingCopy.compareColumns;
 const proIndex = columns.length - 1;
+const guestIndex = 0;
 
-const cellClass = (index: number) =>
-  cn("px-2 py-3.5 text-center tabular-nums sm:px-4 sm:py-4", index === proIndex && "bg-accent-soft font-semibold");
+const columnClass = (index: number) => cn("w-[19%]", index === guestIndex && "max-sm:hidden");
 
 export function PricingCompare() {
   return (
-    <div className="overflow-hidden rounded-3xl bg-surface shadow-card">
+    <div className="overflow-hidden rounded-[20px] border border-separator bg-surface">
       <table className="w-full table-fixed text-left text-[13px] sm:text-sm">
-        <thead>
+        <thead className="bg-subtle">
           <tr>
-            <th scope="col" className="w-[37%] px-4 py-4 sm:w-[43%] sm:px-6">
-              <span className="sr-only">{pricingCopy.compareTitle}</span>
+            <th scope="col" className="px-3.5 py-4 font-semibold text-secondary sm:px-5">
+              {pricingCopy.compareCorner}
             </th>
             {columns.map((column, index) => (
               <th
                 key={column.label}
                 scope="col"
                 className={cn(
-                  "w-[21%] px-2 py-4 text-center text-[12px] font-semibold sm:w-[19%] sm:px-4 sm:text-sm",
-                  index === proIndex && "bg-accent-soft text-accent-text",
+                  "px-2 py-4 text-center font-bold sm:px-3",
+                  columnClass(index),
+                  index === proIndex && "bg-primary font-extrabold text-primary-foreground",
                 )}
               >
                 <span className="sm:hidden">{column.short}</span>
@@ -37,24 +38,26 @@ export function PricingCompare() {
           {pricingCopy.compareGroups.map((group) => (
             <Fragment key={group.title}>
               <tr className="border-t border-separator">
-                <th
-                  scope="colgroup"
-                  colSpan={proIndex + 1}
-                  className="px-4 pt-5 pb-2 text-[11px] font-semibold tracking-[0.08em] text-tertiary uppercase sm:px-6"
-                >
+                <th scope="colgroup" colSpan={columns.length + 1} className="px-3.5 pt-4.5 pb-2 text-[11px] font-semibold tracking-[0.14em] text-secondary uppercase sm:px-5">
                   {group.title}
                 </th>
-                <td className="bg-accent-soft" aria-hidden />
               </tr>
               {group.rows.map((row) => (
-                <tr key={row.label}>
-                  <th scope="row" className="px-4 py-3.5 font-medium text-secondary sm:px-6 sm:py-4">
+                <tr key={row.label} className="border-t border-fill">
+                  <th scope="row" className="px-3.5 py-3 font-medium sm:px-5">
                     {row.label}
                   </th>
                   {row.values.map((value, index) => (
-                    <td key={index} className={cellClass(index)}>
+                    <td
+                      key={index}
+                      className={cn(
+                        "px-2 py-3 text-center tabular-nums sm:px-3",
+                        columnClass(index),
+                        index === proIndex && "tone-lime tile-tint font-bold",
+                      )}
+                    >
                       <span className="inline-flex justify-center">
-                        <CompareValue value={value} pro={index === proIndex} />
+                        <CompareValue value={value} />
                       </span>
                     </td>
                   ))}

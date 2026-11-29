@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { CURRENCIES, DEFAULT_CURRENCY } from "@/config/currency";
 import { PLAN_IDS } from "@/config/plans";
 
 const razorpayId = (prefix: string) => z.string().trim().regex(new RegExp(`^${prefix}_[A-Za-z0-9]{6,40}$`));
 
-export const createOrderSchema = z.object({ plan: z.enum(PLAN_IDS) });
+export const createOrderSchema = z.object({ plan: z.enum(PLAN_IDS), currency: z.enum(CURRENCIES).catch(DEFAULT_CURRENCY) });
 
 export const verifyPaymentSchema = z.object({
   orderId: razorpayId("order"),

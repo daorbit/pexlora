@@ -37,6 +37,7 @@ const userSchema = new Schema(
       ),
       default: undefined,
     },
+    trialEndsAt: { type: Date, default: null },
   },
   { timestamps: true },
 );

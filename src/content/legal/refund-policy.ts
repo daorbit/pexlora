@@ -1,6 +1,6 @@
 import { company } from "@/config/company";
 import { DAILY_LIMITS } from "@/config/limits";
-import { PLAN_IDS, PLANS, REFUND_WINDOW_DAYS, formatPrice } from "@/config/plans";
+import { PLAN_IDS, PLANS, REFUND_WINDOW_DAYS } from "@/config/plans";
 import { routes, siteConfig } from "@/config/site";
 import { planCopy } from "@/content/pricing";
 import type { LegalDocument } from "@/content/legal/types";
@@ -30,12 +30,12 @@ export const refundPolicy: LegalDocument = {
       blocks: [
         {
           type: "table",
-          columns: ["Pass", "Price", "Access"],
-          rows: PLAN_IDS.map((id) => [planCopy[id].name, formatPrice(PLANS[id].amountPaise), duration(PLANS[id].days)]),
+          columns: ["Pass", "Access"],
+          rows: PLAN_IDS.map((id) => [planCopy[id].name, duration(PLANS[id].days)]),
         },
         {
           type: "p",
-          text: "Prices are in Indian rupees and are our regular prices. During a limited-time offer, the pricing page and Checkout show the lower price. Buying again while a pass is active adds the new days to the end of your current pass.",
+          text: `Current prices are on the pricing page (${routes.pricing}), in Indian rupees or US dollars. Checkout charges the amount and currency shown there. During a limited-time offer, the pricing page and Checkout show the lower price. Buying again while a pass is active adds the new days to the end of your current pass.`,
         },
       ],
     },

@@ -12,6 +12,12 @@ export const analyticsEvents = {
   toolRun: "tool_run",
   toolDone: "tool_done",
   fileSave: "file_save",
+  limitHit: "limit_hit",
+  upsellClick: "upsell_click",
+  checkoutOpen: "checkout_open",
+  checkoutDismiss: "checkout_dismiss",
+  checkoutFailed: "checkout_failed",
+  purchase: "purchase",
 } as const;
 
 export type AnalyticsEvent = (typeof analyticsEvents)[keyof typeof analyticsEvents];

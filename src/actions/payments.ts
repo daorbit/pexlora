@@ -19,18 +19,18 @@ export type CheckoutOrder = {
 
 export type CreateOrderResult = { ok: true; order: CheckoutOrder } | { ok: false; message: string; signIn?: string };
 
-export async function createOrder(plan: string): Promise<CreateOrderResult> {
+export async function createOrder(plan: string, currency: string): Promise<CreateOrderResult> {
   const user = await getCurrentUser();
   if (!user) return { ok: false, message: accountCopy.signedOut, signIn: routes.signIn };
 
-  const parsed = createOrderSchema.safeParse({ plan: String(plan) });
+  const parsed = createOrderSchema.safeParse({ plan: String(plan), currency: String(currency) });
   if (!parsed.success) return { ok: false, message: checkoutCopy.unavailable };
 
   const limited = await actionRateLimit("createOrder", user.id);
   if (limited) return { ok: false, message: limited };
 
   try {
-    const order = await createPurchaseOrder(user.id, parsed.data.plan);
+    const order = await createPurchaseOrder(user.id, parsed.data.plan, parsed.data.currency);
     return {
       ok: true,
       order: {

@@ -1,6 +1,7 @@
 import { routes } from "@/config/site";
 import { overviewCopy } from "@/content/dashboard";
-import { requireUser } from "@/lib/auth/dal";
+import { requireUser, type CurrentUser } from "@/lib/auth/dal";
+import { formatDate } from "@/lib/utils/format-date";
 import { getUserUsageAll } from "@/lib/auth/usage";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
@@ -11,6 +12,12 @@ import { UsageRing } from "@/components/dashboard/UsageRing";
 
 const copy = overviewCopy.usage;
 
+function PlanStatusBadge({ user }: { user: CurrentUser }) {
+  if (user.plan) return <ProBadge plan={user.plan} href={routes.pricing} />;
+  if (user.trialEndsAt) return <Badge tone="success">{copy.trial(formatDate(user.trialEndsAt))}</Badge>;
+  return <Badge tone="success">{copy.plan}</Badge>;
+}
+
 export async function UsageCard() {
   const user = await requireUser();
   const { files, ai } = await getUserUsageAll(user);
@@ -19,7 +26,7 @@ export async function UsageCard() {
     <Card className="flex h-full flex-col gap-3.5 rounded-[22px] p-4 sm:gap-5 sm:rounded-2xl sm:p-6">
       <div className="flex items-center justify-between">
         <h2 className="text-[14px] font-semibold sm:text-[15px]">{copy.title}</h2>
-        {user.plan ? <ProBadge plan={user.plan} href={routes.pricing} /> : <Badge tone="success">{copy.plan}</Badge>}
+        <PlanStatusBadge user={user} />
       </div>
       <div className="flex items-center gap-3 sm:gap-4">
         <UsageRing used={files.used} limit={files.limit} className="size-11 sm:size-16" />
