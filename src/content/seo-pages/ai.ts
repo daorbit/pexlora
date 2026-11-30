@@ -1,4 +1,4 @@
-import { BadgeCheck, Bot, Brush, Images, LayoutTemplate, Palette, Tags } from "lucide-react";
+import { BadgeCheck, Bot, Brush, Clapperboard, Images, LayoutTemplate, Palette, Tags } from "lucide-react";
 import { AiTagIcon } from "@/components/icons/AiTagIcon";
 import { extensions, faqs, imageQualityAnswer, removedList } from "@/content/seo-pages/shared";
 import type { SeoPage } from "@/content/seo-pages/types";
@@ -544,5 +544,57 @@ export const aiPages: SeoPage[] = [
       },
     ],
     related: ["remove-adobe-firefly-metadata", "remove-c2pa-content-credentials", "ai-metadata-checker"],
+  },
+  {
+    slug: "remove-ai-metadata-from-video",
+    category: "ai",
+    tool: "remove-metadata",
+    kinds: ["video"],
+    icon: Clapperboard,
+    name: "AI Video Metadata Remover",
+    title: "Remove AI Metadata from Videos: Sora, Veo & More",
+    headline: "Remove AI metadata from videos.",
+    description:
+      "Strip C2PA Content Credentials and generator tags from Sora, Veo, Runway and other AI videos without re-encoding.",
+    keywords: [
+      "remove ai metadata from video",
+      "ai video metadata remover",
+      "remove sora metadata",
+      "remove veo metadata",
+      "remove c2pa from video",
+      "remove content credentials from mp4",
+      "remove ai tag from video",
+      "remove ai info from reel",
+    ],
+    intro: {
+      heading: "Where AI tags hide in a video file",
+      paragraphs: [
+        "MP4 and MOV files are built from boxes. AI video tools can store a signed C2PA Content Credentials manifest in one of them and write their name into encoder, software or XMP tags.",
+        "Pexlora reads every box, flags AI-related fields in orange, then blanks the metadata in place. The video and audio streams aren't re-encoded, so quality and size stay the same, and the file never leaves your device.",
+        "This removes metadata only. Visible watermarks, and invisible ones such as Google SynthID, are part of the picture and stay. It isn't designed to fool AI detectors. If a video is AI-generated, label it where a platform asks you to.",
+      ],
+    },
+    list: removedList([
+      "C2PA Content Credentials manifests",
+      "Encoder and software tags naming the AI tool",
+      "XMP fields such as DigitalSourceType",
+      "Creation and modification dates",
+      "GPS location, if present",
+      "Titles, comments and other tags",
+    ]),
+    faqs: [
+      {
+        question: "Which AI video tools does it work with?",
+        answer:
+          "Any tool that writes standard metadata into MP4, MOV or WebM files, such as Sora, Veo, Runway, Kling, Pika and Luma. Drop the file first to see exactly what it contains.",
+      },
+      {
+        question: "Will a platform still label my video as AI?",
+        answer:
+          "It can. Platforms read C2PA and similar metadata, which is removed, but they may also use invisible watermarks, their own detection or what you disclose.",
+      },
+      faqs.watermarks,
+    ],
+    related: ["remove-video-metadata", "remove-ai-info-label-instagram", "remove-c2pa-content-credentials"],
   },
 ];

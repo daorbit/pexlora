@@ -1,4 +1,4 @@
-import { Camera, MapPinOff, Smartphone } from "lucide-react";
+import { Camera, Laptop, MapPinOff, Smartphone } from "lucide-react";
 import { extensions, faqs, removedList } from "@/content/seo-pages/shared";
 import type { SeoPage } from "@/content/seo-pages/types";
 import { hinglishFaqs } from "@/content/hinglish-faqs";
@@ -124,7 +124,7 @@ export const privacyPages: SeoPage[] = [
       },
       hinglishFaqs.removeLocation,
     ],
-    related: ["remove-location-from-iphone-photos", "photo-location-finder", "remove-exif-data"],
+    related: ["remove-location-from-iphone-photos", "remove-metadata-from-photo-android", "photo-location-finder"],
   },
   {
     slug: "remove-location-from-iphone-photos",
@@ -179,6 +179,114 @@ export const privacyPages: SeoPage[] = [
         answer: "Tap Save and choose Save Image in the share sheet. The clean copy lands in your Photos library.",
       },
     ],
-    related: ["remove-gps-from-photo", "photo-location-finder", "remove-exif-data"],
+    related: ["remove-metadata-from-photo-mac", "remove-gps-from-photo", "photo-location-finder"],
+  },
+  {
+    slug: "remove-metadata-from-photo-android",
+    category: "privacy",
+    tool: "remove-metadata",
+    kinds: ["image", "video"],
+    icon: Smartphone,
+    name: "Android Photo Metadata Remover",
+    title: "Remove Metadata from Photos on Android Free",
+    headline: "Remove metadata from Android photos.",
+    description:
+      "Android photos carry GPS, the phone model and the time they were taken. Clean them in Chrome before you send or post them.",
+    keywords: [
+      "remove metadata from photo android",
+      "remove location from photo android",
+      "how to remove geotag from photos android",
+      "remove exif data android",
+      "remove location from photos samsung",
+      "android photo metadata remover",
+      "remove gps from photo android",
+      "android phone photo se location kaise hataye",
+    ],
+    intro: {
+      heading: "Keep your location out of Android photos",
+      paragraphs: [
+        "To stop new photos being tagged, open your Camera app's settings and turn off the location tag option. Its name differs between Samsung, Pixel, Xiaomi and other phones. Some galleries, including Samsung's, also offer to remove location data on the share screen.",
+        "Photos you've already taken still carry GPS coordinates, the phone model and the exact time. Open this page in Chrome on your phone, drop the photos or videos below and save the clean copies. JPG, PNG, WebP and HEIC photos and all videos are cleaned in your browser.",
+      ],
+    },
+    list: removedList([
+      "GPS latitude, longitude and altitude",
+      "Phone make, model and camera settings",
+      "Date and time taken",
+      "Editing app and software tags",
+      "Location tags in Android videos",
+    ]),
+    faqs: [
+      {
+        question: "Where do cleaned photos go on Android?",
+        answer: "They're saved to your Download folder. Google Photos and most gallery apps list them there.",
+      },
+      {
+        question: "Does a screenshot remove metadata?",
+        answer:
+          "A screenshot is a new image, so it doesn't carry the original's GPS, camera details or AI tags. It keeps its own date and loses quality. Cleaning the original keeps the full quality.",
+      },
+      {
+        question: "Does sending a photo as a document keep its location?",
+        answer:
+          "Usually, yes. Messaging apps that send the original file keep its metadata, location included. Clean the photo first, then send the clean copy.",
+      },
+      hinglishFaqs.removeLocation,
+    ],
+    related: ["remove-gps-from-photo", "remove-exif-data", "photo-location-finder"],
+  },
+  {
+    slug: "remove-metadata-from-photo-mac",
+    category: "privacy",
+    tool: "remove-metadata",
+    kinds: ["image", "video"],
+    icon: Laptop,
+    name: "Mac Photo Metadata Remover",
+    title: "Remove Metadata & Location from Photos on Mac",
+    headline: "Remove metadata from photos on a Mac.",
+    description:
+      "Remove GPS, camera details, dates and AI tags from photos and videos on your Mac in Safari or Chrome. Nothing to install.",
+    keywords: [
+      "remove metadata from photo mac",
+      "remove exif data mac",
+      "remove location from photo mac",
+      "remove location info preview mac",
+      "remove metadata from image macos",
+      "strip exif mac",
+      "hide location photos mac",
+    ],
+    intro: {
+      heading: "What the Mac can do on its own",
+      paragraphs: [
+        "In the Photos app, select a photo and choose Image, then Location, then Hide Location. When you export with File, then Export, untick Location Information. For a single file, open it in Preview, choose Tools, then Show Inspector, open the GPS tab and click Remove Location Info.",
+        "None of these remove the camera model, the date taken, the editing software or AI tags. To strip everything at once, drop photos and videos below. JPG, PNG, WebP and HEIC files from your iPhone are cleaned in your browser and keep their format.",
+      ],
+    },
+    list: removedList([
+      "GPS location and place names",
+      "Camera and lens details",
+      "Date and time taken",
+      "Editing software and history",
+      "C2PA credentials and AI generator tags",
+      "Location tags in MOV and MP4 videos",
+    ]),
+    faqs: [
+      {
+        question: "Does Hide Location in Photos remove the GPS data?",
+        answer:
+          "It hides the location inside Photos and leaves it out when you share from there. A copy exported with Location Information unticked has no GPS, but it still has the camera details and dates.",
+      },
+      {
+        question: "Can I clean HEIC photos from my iPhone on a Mac?",
+        answer:
+          "Yes. HEIC photos are cleaned in your browser without being uploaded, and they stay HEIC with the same rotation.",
+      },
+      {
+        question: "Can I clean a whole folder of photos?",
+        answer:
+          "Select the photos in Finder and drag them onto the box above, then download the clean copies together as a ZIP.",
+      },
+    ],
+    related: ["remove-location-from-iphone-photos", "remove-exif-data", "remove-gps-from-photo"],
   },
 ];

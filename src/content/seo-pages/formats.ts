@@ -204,6 +204,6 @@ export const formatPages: SeoPage[] = [
       },
       faqs.watermarks,
     ],
-    related: ["remove-audio-metadata", "remove-gps-from-photo", "remove-c2pa-content-credentials"],
+    related: ["remove-ai-metadata-from-video", "remove-gps-from-photo", "remove-c2pa-content-credentials"],
   },
 ];

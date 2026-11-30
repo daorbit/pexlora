@@ -22,6 +22,15 @@ export const changelogCopy = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-11-30",
+    title: "Guides for Android, Mac and AI videos",
+    changes: [
+      { type: "new", text: "How to remove metadata and location from photos on Android.", href: "/remove-metadata-from-photo-android" },
+      { type: "new", text: "How to remove metadata from photos on a Mac, with the built-in options explained.", href: "/remove-metadata-from-photo-mac" },
+      { type: "new", text: "Remove C2PA credentials and AI tags from Sora, Veo and other AI videos.", href: "/remove-ai-metadata-from-video" },
+    ],
+  },
+  {
     date: "2026-11-26",
     title: "All reviews in one place",
     changes: [

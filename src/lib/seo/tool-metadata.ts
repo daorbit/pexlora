@@ -19,7 +19,7 @@ import { pageMetadata } from "@/lib/seo/page-metadata";
 import { seoPagePath, type SeoPage } from "@/content/seo-pages";
 
 const toolTitles: Record<WorkspaceToolSlug, string> = {
-  "remove-metadata": "Remove Metadata from Photos, PDFs, Audio & Video",
+  "remove-metadata": "Metadata Remover: Remove EXIF, GPS & AI Tags Free",
   "view-metadata": "Metadata Viewer: Check Photos, PDFs, Audio & Video",
   "edit-metadata": "EXIF Editor: Add Author & Copyright to Photos Free",
   "compress-image": "Compress Image Online: Reduce JPG & PNG Size",
