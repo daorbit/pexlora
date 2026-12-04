@@ -59,7 +59,7 @@ function propName(name: string, target: JsxTarget) {
 function styleObject(css: string) {
   const entries = css
     .split(";")
-    .map((declaration) => declaration.split(/:(.*)/s).map((part) => part.trim()))
+    .map((declaration) => declaration.split(/:([\s\S]*)/).map((part) => part.trim()))
     .filter(([key, value]) => key && value)
     .map(([key, value]) => `${key.startsWith("--") ? JSON.stringify(key) : camelCase(key)}: ${JSON.stringify(value)}`);
   return `{{ ${entries.join(", ")} }}`;
