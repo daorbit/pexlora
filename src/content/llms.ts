@@ -9,7 +9,7 @@ export const llmsCopy = {
   ],
   tools: "Tools",
   conversions: "Image conversions",
-  compressTargets: "Compress an image to an exact size",
+  compressTargets: "Compress an image or PDF to an exact size",
   formPresets: "Exam and form photo presets (India)",
   guides: "Guides",
   pages: "More",

@@ -59,6 +59,16 @@ export const PDF_COMPRESS_SETTINGS = {
 
 export const PDF_COMPRESS_MIN_SAVING = 0.9;
 
+export const PDF_COMPRESS_TARGET_STEPS = [
+  { maxSide: 2200, quality: 0.8 },
+  { maxSide: 1800, quality: 0.7 },
+  { maxSide: 1600, quality: 0.62 },
+  { maxSide: 1300, quality: 0.55 },
+  { maxSide: 1100, quality: 0.48 },
+  { maxSide: 900, quality: 0.4 },
+  { maxSide: 750, quality: 0.34 },
+] as const;
+
 export const SIGN_PDF = {
   widths: { small: 110, medium: 160, large: 220 },
   margin: 36,

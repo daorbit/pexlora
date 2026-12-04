@@ -14,6 +14,7 @@ import { FormPresetLinksSection } from "@/components/tools/FormPresetLinksSectio
 import { ConversionLinksSection } from "@/components/tools/ConversionLinksSection";
 import { ImagePdfLinksSection } from "@/components/tools/ImagePdfLinksSection";
 import { MoreToolsSection } from "@/components/tools/MoreToolsSection";
+import { PdfCompressTargetLinksSection } from "@/components/tools/PdfCompressTargetLinksSection";
 import { RelatedToolsSection } from "@/components/tools/RelatedToolsSection";
 import { SeoStepsSection } from "@/components/tools/SeoStepsSection";
 import { ToolPostsSection } from "@/components/tools/ToolPostsSection";
@@ -45,6 +46,7 @@ export function ToolPage({ slug }: { slug: WorkspaceToolSlug }) {
       />
       {slug === "convert-format" && <ConversionLinksSection />}
       {slug === "compress-image" && <CompressTargetLinksSection />}
+      {slug === "compress-pdf" && <PdfCompressTargetLinksSection />}
       {slug === "form-photo" && <FormPresetLinksSection />}
       {slug === "jpg-to-pdf" && <ImagePdfLinksSection current={tool.href} />}
       <SeoStepsSection title={`How to use the ${tool.name}`} steps={guide.steps} intro={guide.intro} />

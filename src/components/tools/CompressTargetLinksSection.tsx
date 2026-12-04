@@ -1,18 +1,34 @@
-import { compressTargetIconSrc, compressTargetPath, compressTargets } from "@/config/compress-targets";
+import { compressTargetIconSrc, compressTargetPath, compressTargets, type CompressTarget } from "@/config/compress-targets";
 import { toolPageCopy } from "@/content/tool-pages";
 import { Section } from "@/components/ui/Section";
 import { LinkTile } from "@/components/tools/LinkTile";
 
-export function CompressTargetLinksSection({ current }: { current?: string }) {
+type CompressTargetLinksSectionProps = {
+  current?: string;
+  targets?: CompressTarget[];
+  pathOf?: (slug: string) => string;
+  iconSrc?: string;
+  heading?: { eyebrow: string; title: string };
+  linkLabel?: (size: string) => string;
+};
+
+export function CompressTargetLinksSection({
+  current,
+  targets = compressTargets,
+  pathOf = compressTargetPath,
+  iconSrc = compressTargetIconSrc,
+  heading = toolPageCopy.compressTargets,
+  linkLabel = toolPageCopy.compressTargetLink,
+}: CompressTargetLinksSectionProps) {
   return (
-    <Section eyebrow={toolPageCopy.compressTargets.eyebrow} title={toolPageCopy.compressTargets.title}>
+    <Section eyebrow={heading.eyebrow} title={heading.title}>
       <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
-        {compressTargets.map((target) => (
+        {targets.map((target) => (
           <li key={target.slug}>
             <LinkTile
-              href={compressTargetPath(target.slug)}
-              iconSrc={compressTargetIconSrc}
-              label={toolPageCopy.compressTargetLink(target.label)}
+              href={pathOf(target.slug)}
+              iconSrc={iconSrc}
+              label={linkLabel(target.label)}
               active={target.slug === current}
             />
           </li>

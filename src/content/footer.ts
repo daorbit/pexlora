@@ -1,15 +1,20 @@
 import { company } from "@/config/company";
-import { compressTargetPath, featuredCompressTargets } from "@/config/compress-targets";
+import {
+  compressTargetPath,
+  featuredCompressTargets,
+  featuredPdfCompressTargets,
+  pdfCompressTargetPath,
+} from "@/config/compress-targets";
 import { legalDocuments } from "@/content/legal";
 import { conversionPath, popularConversions } from "@/config/conversions";
 import { toolPageCopy } from "@/content/tool-pages";
 import { routes } from "@/config/site";
-import { allToolsHref, compressTargetHubKey, hubItemsIn, type HubCategory } from "@/config/tool-hub";
+import { allToolsHref, compressTargetHubKey, hubItemsIn, pdfCompressTargetHubKey, type HubCategory } from "@/config/tool-hub";
 import { seoPagePath, seoPagesIn, type SeoPage } from "@/content/seo-pages";
 
 const pageLinks = (pages: SeoPage[]) => pages.map((page) => ({ label: page.name, href: seoPagePath(page) }));
 
-const ownColumnKeys = new Set([compressTargetHubKey, ...popularConversions.map((conversion) => conversion.slug)]);
+const ownColumnKeys = new Set([compressTargetHubKey, pdfCompressTargetHubKey, ...popularConversions.map((conversion) => conversion.slug)]);
 
 const footerToolGroups: { title: string; category: HubCategory }[] = [
   { title: "Metadata tools", category: "metadata" },
@@ -43,10 +48,16 @@ export const footerColumns = [
   },
   {
     title: "Compress to size",
-    links: featuredCompressTargets.map((target) => ({
-      label: toolPageCopy.compressTargetName(target.label),
-      href: compressTargetPath(target.slug),
-    })),
+    links: [
+      ...featuredCompressTargets.map((target) => ({
+        label: toolPageCopy.compressTargetName(target.label),
+        href: compressTargetPath(target.slug),
+      })),
+      ...featuredPdfCompressTargets.map((target) => ({
+        label: toolPageCopy.pdfCompressTargetName(target.label),
+        href: pdfCompressTargetPath(target.slug),
+      })),
+    ],
   },
   { title: "AI cleaners", links: pageLinks(seoPagesIn("ai")) },
   {

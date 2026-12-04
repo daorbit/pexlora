@@ -2,6 +2,7 @@ import { ArrowRight, LoaderCircle, ShieldCheck, X } from "lucide-react";
 import { AiTagIcon } from "@/components/icons/AiTagIcon";
 import { resultCopy, revealCopy } from "@/content/workspace";
 import type { QueueItem } from "@/hooks/useFileQueue";
+import { isPdfBlob } from "@/lib/files/pdf/is-pdf";
 import { formatBytes, formatKilobytes, sizeChangePercent } from "@/lib/utils/format-bytes";
 import { Badge } from "@/components/ui/Badge";
 import { TargetMissedNote } from "@/components/workspace/TargetMissedNote";
@@ -91,7 +92,9 @@ function DoneSummary({ item, onDevice }: { item: QueueItem; onDevice: boolean })
           </span>
         </span>
       )}
-      {missedTarget && <TargetMissedNote targetBytes={missedTarget.bytes} smallestBytes={result.blob.size} />}
+      {missedTarget && (
+        <TargetMissedNote targetBytes={missedTarget.bytes} smallestBytes={result.blob.size} pdf={isPdfBlob(result.blob, result.name)} />
+      )}
     </span>
   );
 }

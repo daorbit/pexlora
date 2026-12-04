@@ -1,11 +1,11 @@
 import { PDFArray, PDFDict, PDFName, PDFNumber, PDFRawStream, PDFRef, type PDFDocument } from "pdf-lib";
-import { PDF_COMPRESS_MIN_SAVING, PDF_COMPRESS_SETTINGS } from "@/config/limits";
+import { PDF_COMPRESS_MIN_SAVING, PDF_COMPRESS_SETTINGS, PDF_COMPRESS_TARGET_STEPS } from "@/config/limits";
 import { canvasToBlob } from "@/lib/files/convert/image-decode";
 import { createCanvas } from "@/lib/files/convert/canvas-cover";
 import { loadPagedPdf, saveClean } from "@/lib/files/pdf/pdf-tools";
 import type { CompressionLevel } from "@/lib/image/options";
 
-type Settings = (typeof PDF_COMPRESS_SETTINGS)[CompressionLevel];
+type Settings = { maxSide: number; quality: number };
 
 const name = (value: string) => PDFName.of(value);
 
@@ -67,9 +67,41 @@ async function shrinkImages(doc: PDFDocument, settings: Settings) {
   }
 }
 
-export async function compressPdf(file: File, level: CompressionLevel) {
+async function compressWith(file: File, settings: Settings) {
   const doc = await loadPagedPdf(file);
-  await shrinkImages(doc, PDF_COMPRESS_SETTINGS[level]);
-  const compressed = await saveClean(doc);
+  await shrinkImages(doc, settings);
+  return saveClean(doc);
+}
+
+export async function compressPdf(file: File, level: CompressionLevel) {
+  const compressed = await compressWith(file, PDF_COMPRESS_SETTINGS[level]);
   return compressed.size < file.size ? compressed : null;
+}
+
+export type PdfTargetResult = { blob: Blob; met: boolean };
+
+export async function compressPdfToTarget(file: File, targetBytes: number): Promise<PdfTargetResult> {
+  const steps = PDF_COMPRESS_TARGET_STEPS;
+  const fits = (blob: Blob) => blob.size <= targetBytes;
+
+  const mildest = await compressWith(file, steps[0]);
+  if (fits(mildest)) return { blob: mildest, met: true };
+
+  let low = 1;
+  let high = steps.length - 1;
+  let best = await compressWith(file, steps[high]);
+  if (!fits(best)) return { blob: best.size < mildest.size ? best : mildest, met: false };
+
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    const attempt = await compressWith(file, steps[middle]);
+    if (fits(attempt)) {
+      best = attempt;
+      high = middle;
+    } else {
+      low = middle + 1;
+    }
+  }
+
+  return { blob: best, met: true };
 }

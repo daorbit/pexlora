@@ -75,6 +75,7 @@ export const routes = {
   splitPdf: "/split-pdf",
   rotatePdf: "/rotate-pdf",
   compressPdf: "/compress-pdf",
+  compressPdfTo: "/compress-pdf-to",
   watermarkImage: "/watermark-image",
   photoSignature: "/join-photo-and-signature",
   signPdf: "/sign-pdf",

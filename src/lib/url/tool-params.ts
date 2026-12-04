@@ -35,6 +35,7 @@ import {
   SVG_SIZES,
   TRACE_COLORS,
   TRACE_DETAILS,
+  type CompressChoice,
   type CompressOptions,
   type ToolOptions,
 } from "@/lib/image/options";
@@ -68,17 +69,31 @@ function readOneOf<T extends string>(params: URLSearchParams, key: string, value
   return isOneOf(values, value) ? value : fallback;
 }
 
-function readCompressOptions(params: URLSearchParams, base: CompressOptions): CompressOptions {
+function readCompressChoice(params: URLSearchParams, base: CompressChoice): CompressChoice {
   const level = params.get("level");
   const targetKb = readInt(params, "target", COMPRESS_TARGET_KB_RANGE.min, COMPRESS_TARGET_KB_RANGE.max);
-  const fallback = params.get("fallback");
   const mode = targetKb !== null ? "target" : isCompressionLevel(level) ? "level" : base.mode;
 
   return {
     mode,
     level: isCompressionLevel(level) ? level : base.level,
     targetKb: targetKb ?? base.targetKb,
+  };
+}
+
+function readCompressOptions(params: URLSearchParams, base: CompressOptions): CompressOptions {
+  const fallback = params.get("fallback");
+  return {
+    ...readCompressChoice(params, base),
     allowFormatChange: fallback === null ? base.allowFormatChange : fallback === "jpg",
+  };
+}
+
+function compressChoiceParams({ mode, level, targetKb }: CompressChoice): ParamUpdates {
+  const byTarget = mode === "target";
+  return {
+    level: byTarget ? null : level,
+    target: byTarget && targetKb !== null ? String(targetKb) : null,
   };
 }
 
@@ -114,10 +129,8 @@ export function optionsFromParams(tool: WorkspaceToolSlug, params: URLSearchPara
           pages: readOneOf(params, "pages", SIGN_PAGES, base.signPdf.pages),
         },
       };
-    case "compress-pdf": {
-      const level = params.get("level");
-      return { ...base, pdfCompress: { level: isCompressionLevel(level) ? level : base.pdfCompress.level } };
-    }
+    case "compress-pdf":
+      return { ...base, pdfCompress: readCompressChoice(params, base.pdfCompress) };
     case "rotate-pdf": {
       const angle = params.get("angle");
       return { ...base, rotate: { angle: isRotateAngle(angle) ? angle : base.rotate.angle } };
@@ -269,7 +282,7 @@ export function optionsToParams(tool: WorkspaceToolSlug, options: ToolOptions): 
     case "rotate-pdf":
       return { angle: options.rotate.angle };
     case "compress-pdf":
-      return { level: options.pdfCompress.level };
+      return compressChoiceParams(options.pdfCompress);
     case "sign-pdf": {
       const { position, size, pages } = options.signPdf;
       return { position, size, pages };
@@ -320,11 +333,9 @@ export function optionsToParams(tool: WorkspaceToolSlug, options: ToolOptions): 
     }
     case "compress-image": {
       const { compress } = options;
-      const byTarget = compress.mode === "target";
       return {
-        level: byTarget ? null : compress.level,
-        target: byTarget && compress.targetKb !== null ? String(compress.targetKb) : null,
-        fallback: byTarget && compress.allowFormatChange ? "jpg" : null,
+        ...compressChoiceParams(compress),
+        fallback: compress.mode === "target" && compress.allowFormatChange ? "jpg" : null,
       };
     }
     case "resize-image": {

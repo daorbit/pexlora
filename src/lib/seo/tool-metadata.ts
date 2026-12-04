@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { compressTargetPath, type CompressTarget } from "@/config/compress-targets";
+import { compressTargetPath, pdfCompressTargetPath, type CompressTarget } from "@/config/compress-targets";
+import { pdfCompressTargetCopy } from "@/content/pdf-compress-targets";
 import { conversionPath, type Conversion } from "@/config/conversions";
 import { formPresetPath, type FormPreset } from "@/config/form-presets";
 import { imagePdfPath, type ImagePdfVariant } from "@/config/image-pdf-variants";
@@ -111,6 +112,16 @@ export function compressTargetMetadata(target: CompressTarget): Metadata {
     compressTargetPath(target.slug),
     [...toolPageCopy.compressTargetKeywords(target.label, target.slug), ...compressTargetLocalKeywords(target.label, target.slug)],
     { kind: "compress-to", slug: target.slug, name: toolPageCopy.compressTargetName(target.label) },
+  );
+}
+
+export function pdfCompressTargetMetadata(target: CompressTarget): Metadata {
+  return pageMetadata(
+    pdfCompressTargetCopy.title(target.label),
+    pdfCompressTargetCopy.metaDescription(target.label),
+    pdfCompressTargetPath(target.slug),
+    pdfCompressTargetCopy.keywords(target.label, target.slug),
+    { kind: "compress-pdf-to", slug: target.slug, name: pdfCompressTargetCopy.name(target.label) },
   );
 }
 

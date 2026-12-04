@@ -259,6 +259,11 @@ export const optionsCopy = {
     strong: { label: "Strong", hint: "Smallest file, photos softer" },
   } satisfies Record<CompressionLevel, { label: string; hint: string }>,
   pdfCompressHint: "Text and drawings stay sharp and selectable. Only the photos inside are shrunk, and document metadata is removed.",
+  pdfTargetHint: "Photos inside are shrunk only as much as needed to fit. Text stays sharp, so PDFs with few photos may not get much smaller.",
+  pdfCompressModeHints: {
+    level: "Light, Balanced or Strong",
+    target: "Under 200 KB, 500 KB…",
+  } satisfies Record<CompressMode, string>,
   compressBy: "Compress by",
   compressModes: {
     level: "Level",
@@ -577,6 +582,7 @@ export const resultCopy = {
   targetMissed: (target: string) => `Over ${target}`,
   targetMissedHint: (target: string, smallest: string) => `Couldn't reach ${target}, smallest is ${smallest}.`,
   tryResize: "Try resizing first",
+  trySplit: "Try splitting it into parts",
 };
 
 export const revealCopy = {

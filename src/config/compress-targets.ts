@@ -28,3 +28,23 @@ export function getCompressTarget(slug: string) {
 export const compressTargetIconSrc = "/icons/tools/compress-to-size.svg";
 
 export const compressTargetPath =(slug: string) => `${routes.compressTo}/${slug}`;
+
+export const PDF_COMPRESS_TARGET_PAGES_KB = [100, 200, 300, 500, 1024, 2048] as const;
+
+export const DEFAULT_PDF_COMPRESS_TARGET_KB = 200;
+
+export const FEATURED_PDF_COMPRESS_TARGETS_KB = [200, 500, 1024] as const;
+
+export const pdfCompressTargets: CompressTarget[] = PDF_COMPRESS_TARGET_PAGES_KB.map(toTarget);
+
+export const featuredPdfCompressTargets: CompressTarget[] = FEATURED_PDF_COMPRESS_TARGETS_KB.map(toTarget);
+
+export const defaultPdfCompressTarget = toTarget(DEFAULT_PDF_COMPRESS_TARGET_KB);
+
+export const pdfCompressTargetIconSrc = "/icons/tools/compress-pdf-to-size.svg";
+
+export function getPdfCompressTarget(slug: string) {
+  return pdfCompressTargets.find((target) => target.slug === slug);
+}
+
+export const pdfCompressTargetPath = (slug: string) => `${routes.compressPdfTo}/${slug}`;

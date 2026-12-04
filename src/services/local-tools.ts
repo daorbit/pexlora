@@ -57,11 +57,19 @@ export async function rotatePdfFile(file: File, angle: RotateAngle) {
   return finish(blob, withExtension(file.name, "pdf", "-rotated"));
 }
 
-export async function compressPdfFile(file: File, { level }: PdfCompressOptions) {
-  const { compressPdf } = await import("@/lib/files/pdf/pdf-compress");
+export async function compressPdfFile(file: File, { mode, level, targetKb }: PdfCompressOptions) {
+  const { compressPdf, compressPdfToTarget } = await import("@/lib/files/pdf/pdf-compress");
+  const name = withExtension(file.name, "pdf", "-compressed");
+
+  if (mode === "target" && targetKb !== null) {
+    const bytes = targetKb * 1024;
+    const { blob, met } = await guard(() => compressPdfToTarget(file, bytes));
+    return finish(blob, name, { target: { bytes, met } });
+  }
+
   const blob = await guard(() => compressPdf(file, level));
   if (!blob) throw new UnreadableFileError(localToolsCopy.pdfAlreadySmall);
-  return finish(blob, withExtension(file.name, "pdf", "-compressed"));
+  return finish(blob, name);
 }
 
 export async function splitPdfFile(file: File) {

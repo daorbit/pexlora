@@ -1,5 +1,6 @@
 import "server-only";
-import { compressTargetPath, compressTargets } from "@/config/compress-targets";
+import { compressTargetPath, compressTargets, pdfCompressTargetPath, pdfCompressTargets } from "@/config/compress-targets";
+import { pdfCompressTargetCopy } from "@/content/pdf-compress-targets";
 import { conversionPath, conversions } from "@/config/conversions";
 import { formPresetPath, formPresets } from "@/config/form-presets";
 import { imagePdfPath, imagePdfVariants } from "@/config/image-pdf-variants";
@@ -41,10 +42,16 @@ export function buildLlmsText() {
     })),
   ];
 
-  const compressLinks = compressTargets.map((target) => ({
-    name: toolPageCopy.compressTargetName(target.label),
-    path: compressTargetPath(target.slug),
-  }));
+  const compressLinks = [
+    ...compressTargets.map((target) => ({
+      name: toolPageCopy.compressTargetName(target.label),
+      path: compressTargetPath(target.slug),
+    })),
+    ...pdfCompressTargets.map((target) => ({
+      name: pdfCompressTargetCopy.name(target.label),
+      path: pdfCompressTargetPath(target.slug),
+    })),
+  ];
 
   const presetLinks = formPresets.map((preset) => ({
     name: formPresetCopy.title(preset),

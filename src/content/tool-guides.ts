@@ -26,7 +26,7 @@ export type ToolGuide = {
   relatedGuides: string[];
 };
 
-const pdfGuides = ["remove-pdf-metadata", "remove-office-metadata", "remove-exif-data", "ai-metadata-checker"];
+export const pdfGuides = ["remove-pdf-metadata", "remove-office-metadata", "remove-exif-data", "ai-metadata-checker"];
 
 const imageFormats = extensions(["image"], false);
 const allImageFormats = extensions(["image"]);
@@ -60,18 +60,18 @@ const mostlyInBrowser: SeoFaq = {
     "JPG, PNG, WebP and HEIC images are processed in your browser, so they stay on your device. AVIF, TIFF and GIF are sent over HTTPS to our server, processed in memory and returned to you. Pexlora doesn't save them.",
 };
 
-const inBrowser: SeoFaq = {
+export const inBrowser: SeoFaq = {
   question: "Are my files uploaded?",
   answer:
     "No. This tool runs entirely in your browser, so the files stay on your device. Pexlora only counts how many files you process each day.",
 };
 
-const pdfLimit: SeoFaq = {
+export const pdfLimit: SeoFaq = {
   question: "Is there a limit?",
   answer: `PDFs can be up to ${sizeLimit("pdf")} and ${PDF_PAGE_LIMIT} pages each, and you can add ${MAX_FILES_PER_BATCH} files at a time. You can process ${DAILY_LIMITS.anonymous} files a day without an account, or ${DAILY_LIMITS.user} with a free account.`,
 };
 
-const passwordPdf: SeoFaq = {
+export const passwordPdf: SeoFaq = {
   question: "Can I use a password-protected PDF?",
   answer: "Not yet. Remove the password in your PDF reader first, then add the file again.",
 };
@@ -888,7 +888,10 @@ export const toolGuides: Record<WorkspaceToolSlug, ToolGuide> = {
     },
     steps: [
       { title: "Add your PDFs", body: `Choose up to ${MAX_FILES_PER_BATCH} PDF files.` },
-      { title: "Pick a level", body: "Light keeps photos sharp, Balanced suits most uploads, Strong makes the smallest file." },
+      {
+        title: "Pick a level or a size",
+        body: "Light keeps photos sharp, Balanced suits most uploads, Strong makes the smallest file. Or choose Target Size, such as 200 KB, to fit a form's limit.",
+      },
       { title: "Compress and save", body: "Check the new size on each file, then save it." },
     ],
     faqs: [

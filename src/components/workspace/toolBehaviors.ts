@@ -417,6 +417,7 @@ export const toolBehaviors: Record<WorkspaceToolSlug, ToolBehavior> = {
       doneLabel: "Compressed",
       note: localToolsCopy.onDevice,
       run: (file, { pdfCompress }) => compressPdfFile(file, pdfCompress),
+      validate: ({ pdfCompress }) => getCompressError(pdfCompress),
       zipName: "compressed-pdfs.zip",
     },
   },

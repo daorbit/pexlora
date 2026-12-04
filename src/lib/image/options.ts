@@ -1,4 +1,4 @@
-import { DEFAULT_COMPRESS_TARGET_KB } from "@/config/compress-targets";
+import { DEFAULT_COMPRESS_TARGET_KB, DEFAULT_PDF_COMPRESS_TARGET_KB } from "@/config/compress-targets";
 import {
   COMPRESS_TARGET_KB_RANGE,
   DPI_RANGE,
@@ -144,7 +144,8 @@ export const PDF_SHEET_LAYOUTS = ["single", "page"] as const;
 export type PdfSheetLayout = (typeof PDF_SHEET_LAYOUTS)[number];
 
 export type ConvertOptions = { format: OutputFormat };
-export type PdfCompressOptions = { level: CompressionLevel };
+export type CompressChoice = { mode: CompressMode; level: CompressionLevel; targetKb: number | null };
+export type PdfCompressOptions = CompressChoice;
 export type SignPdfOptions = {
   signature: string | null;
   position: PageNumberPosition;
@@ -176,12 +177,7 @@ export type RotateOptions = { angle: RotateAngle };
 export type SvgRasterOptions = { format: SvgOutputFormat; size: SvgSize };
 export type TraceOptions = { detail: TraceDetail; colors: TraceColors };
 export type FormPhotoOptions = { width: number | null; height: number | null; minKb: number | null; maxKb: number | null };
-export type CompressOptions = {
-  mode: CompressMode;
-  level: CompressionLevel;
-  targetKb: number | null;
-  allowFormatChange: boolean;
-};
+export type CompressOptions = CompressChoice & { allowFormatChange: boolean };
 export type ResizeOptions = {
   mode: ResizeMode;
   percent: number;
@@ -244,7 +240,7 @@ export const DEFAULT_TOOL_OPTIONS: ToolOptions = {
   palette: { size: "8" },
   pdfPage: { size: "a4", orientation: "auto" },
   pdfSheet: { layout: "single" },
-  pdfCompress: { level: "balanced" },
+  pdfCompress: { mode: "level", level: "balanced", targetKb: DEFAULT_PDF_COMPRESS_TARGET_KB },
   imageWatermark: { text: "© Your Name", position: "corner", opacity: "medium", color: "white" },
   photoSign: { layout: "below", maxKb: "50" },
   signPdf: { signature: null, position: "bottom-right", size: "medium", pages: "last", ink: "black" },
@@ -304,7 +300,7 @@ export function getCompressTargetError(targetKb: number | null) {
   return inRange(targetKb, min, max) ? null : `Enter a target size between ${min} and ${max} KB.`;
 }
 
-export function getCompressError(options: CompressOptions) {
+export function getCompressError(options: CompressChoice) {
   return options.mode === "target" ? getCompressTargetError(options.targetKb) : null;
 }
 

@@ -1,4 +1,11 @@
-import { compressTargetIconSrc, compressTargetPath, defaultCompressTarget } from "@/config/compress-targets";
+import {
+  compressTargetIconSrc,
+  compressTargetPath,
+  defaultCompressTarget,
+  defaultPdfCompressTarget,
+  pdfCompressTargetIconSrc,
+  pdfCompressTargetPath,
+} from "@/config/compress-targets";
 import { toolPageCopy } from "@/content/tool-pages";
 import { conversionIconSrc, conversionPath, popularConversions, type Conversion } from "@/config/conversions";
 import { imagePdfPath, imagePdfVariants } from "@/config/image-pdf-variants";
@@ -60,6 +67,23 @@ const compressTargetItem: HubItem = {
   shortName: toolPageCopy.compressTargetHub.name,
 };
 
+export const pdfCompressTargetHubKey = "compress-pdf-to-size";
+
+const pdfCompressTargetItem: HubItem = {
+  key: pdfCompressTargetHubKey,
+  name: toolPageCopy.pdfCompressTargetHub.name,
+  description: toolPageCopy.pdfCompressTargetHub.description,
+  href: pdfCompressTargetPath(defaultPdfCompressTarget.slug),
+  iconSrc: pdfCompressTargetIconSrc,
+  category: "pdf",
+  shortName: toolPageCopy.pdfCompressTargetHub.shortName,
+};
+
+const sizeItemAfter: Record<string, HubItem> = {
+  "compress-image": compressTargetItem,
+  "compress-pdf": pdfCompressTargetItem,
+};
+
 const toolItems: HubItem[] = [
   ...workspaceTools.flatMap((tool) => {
     const item: HubItem = {
@@ -71,7 +95,8 @@ const toolItems: HubItem[] = [
       category: tool.category,
       shortName: tool.shortName,
     };
-    return tool.slug === "compress-image" ? [item, compressTargetItem] : [item];
+    const sizeItem = sizeItemAfter[tool.slug];
+    return sizeItem ? [item, sizeItem] : [item];
   }),
   ...textToolItems,
   ...utilityItems,

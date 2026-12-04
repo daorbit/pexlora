@@ -22,6 +22,14 @@ export const changelogCopy = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-04",
+    title: "Compress a PDF to an exact size",
+    changes: [
+      { type: "new", text: "Compress PDF now has a Target Size option that gets a PDF under 200 KB, 500 KB or any size you need.", href: routes.compressPdf },
+      { type: "new", text: "Ready-made pages for 100 KB, 200 KB, 300 KB, 500 KB, 1 MB and 2 MB.", href: `${routes.compressPdfTo}/200kb` },
+    ],
+  },
+  {
     date: "2026-11-30",
     title: "Guides for Android, Mac and AI videos",
     changes: [

@@ -1,22 +1,14 @@
 "use client";
 
+import { COMPRESS_TARGET_PRESETS_KB } from "@/config/compress-targets";
 import { optionsCopy } from "@/content/workspace";
-import {
-  COMPRESS_MODES,
-  COMPRESSION_LEVELS,
-  getCompressError,
-  type CompressOptions,
-} from "@/lib/image/options";
+import { COMPRESSION_LEVELS, getCompressError, type CompressOptions } from "@/lib/image/options";
+import { CheckboxOption } from "@/components/workspace/options/CheckboxOption";
+import { CompressModeGroup } from "@/components/workspace/options/CompressModeGroup";
 import { CompressTargetOptions } from "@/components/workspace/options/CompressTargetOptions";
 import { OptionGroup, OptionHint, OptionsBar } from "@/components/workspace/options/OptionsBar";
 import { OptionTiles } from "@/components/workspace/options/OptionTiles";
 import type { OptionsBarProps } from "@/components/workspace/options/types";
-
-const modeOptions = COMPRESS_MODES.map((mode) => ({
-  value: mode,
-  label: optionsCopy.compressModes[mode],
-  hint: optionsCopy.compressModeHints[mode],
-}));
 
 const levelOptions = COMPRESSION_LEVELS.map((level) => ({
   value: level,
@@ -35,15 +27,7 @@ export function CompressOptionsBar({ options, onChange, disabled }: OptionsBarPr
         error ? <OptionHint tone="danger">{error}</OptionHint> : !byLevel && <OptionHint>{optionsCopy.targetHint}</OptionHint>
       }
     >
-      <OptionGroup label={optionsCopy.compressBy}>
-        <OptionTiles
-          label={optionsCopy.compressBy}
-          value={options.mode}
-          options={modeOptions}
-          onChange={(mode) => set({ mode })}
-          disabled={disabled}
-        />
-      </OptionGroup>
+      <CompressModeGroup value={options.mode} hints={optionsCopy.compressModeHints} onChange={(mode) => set({ mode })} disabled={disabled} />
 
       {byLevel ? (
         <OptionGroup label={optionsCopy.level}>
@@ -57,7 +41,20 @@ export function CompressOptionsBar({ options, onChange, disabled }: OptionsBarPr
           />
         </OptionGroup>
       ) : (
-        <CompressTargetOptions options={options} onChange={set} disabled={disabled} />
+        <>
+          <CompressTargetOptions
+            targetKb={options.targetKb}
+            presets={COMPRESS_TARGET_PRESETS_KB}
+            onChange={(targetKb) => set({ targetKb })}
+            disabled={disabled}
+          />
+          <CheckboxOption
+            label={optionsCopy.allowFormatChange}
+            checked={options.allowFormatChange}
+            disabled={disabled}
+            onChange={(allowFormatChange) => set({ allowFormatChange })}
+          />
+        </>
       )}
     </OptionsBar>
   );

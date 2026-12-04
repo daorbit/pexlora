@@ -42,6 +42,20 @@ export function hindiCompressTargetFaq(label: string): SeoFaq {
   };
 }
 
+export function hinglishPdfTargetFaq(label: string): SeoFaq {
+  return {
+    question: `PDF ka size ${label} kaise kare?`,
+    answer: `PDF upar daaliye, target pehle se ${label} par set hai. Compress PDF dabaiye, Pexlora PDF ke andar ki photos aur scan utne hi chhote karta hai jitna zaroori ho. Phir file save karke form par upload kijiye.`,
+  };
+}
+
+export function hindiPdfTargetFaq(label: string): SeoFaq {
+  return {
+    question: `पीडीएफ को ${label} में कैसे करें?`,
+    answer: `ऊपर पीडीएफ डालें, टारगेट पहले से ${label} पर सेट है। Compress PDF दबाएं, Pexlora पीडीएफ के अंदर की फोटो और स्कैन उतने ही छोटे करता है जितना ज़रूरी हो। फिर फाइल सेव करके फॉर्म पर अपलोड करें। पीडीएफ आपके फोन या कंप्यूटर पर ही छोटी होती है, अपलोड नहीं होती।`,
+  };
+}
+
 export function hinglishFormPresetFaq(presetName: string, specs: string): SeoFaq {
   return {
     question: `${presetName} ka size kaise kam kare?`,

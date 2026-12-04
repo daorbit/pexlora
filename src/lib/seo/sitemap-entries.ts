@@ -1,5 +1,5 @@
 import "server-only";
-import { compressTargetPath, compressTargets } from "@/config/compress-targets";
+import { compressTargetPath, compressTargets, pdfCompressTargetPath, pdfCompressTargets } from "@/config/compress-targets";
 import { conversionPath, conversions } from "@/config/conversions";
 import { formPresetPath, formPresets } from "@/config/form-presets";
 import { imagePdfPath, imagePdfVariants } from "@/config/image-pdf-variants";
@@ -51,6 +51,14 @@ export function sitemapEntries(): SitemapEntry[] {
         "src/content/compress-measurements.ts",
         "src/components/tools/CompressTargetPage.tsx",
         ...shared.variantPage,
+      ],
+    })),
+    ...pdfCompressTargets.map((target) => ({
+      path: pdfCompressTargetPath(target.slug),
+      sources: [
+        "src/config/compress-targets.ts",
+        "src/content/pdf-compress-targets.ts",
+        "src/components/tools/PdfCompressTargetPage.tsx",
       ],
     })),
     ...formPresets.map((preset) => ({

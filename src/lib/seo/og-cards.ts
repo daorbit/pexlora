@@ -1,5 +1,6 @@
 import "server-only";
-import { compressTargetIconSrc, compressTargets } from "@/config/compress-targets";
+import { compressTargetIconSrc, compressTargets, pdfCompressTargetIconSrc, pdfCompressTargets } from "@/config/compress-targets";
+import { pdfCompressTargetCopy } from "@/content/pdf-compress-targets";
 import { conversionIconSrc, conversions } from "@/config/conversions";
 import { formPresetIconSrc, formPresets } from "@/config/form-presets";
 import { imagePdfVariants } from "@/config/image-pdf-variants";
@@ -53,6 +54,15 @@ const ogCards: Record<OgKind, Map<string, OgCard>> = {
       name: toolPageCopy.compressTargetName(target.label),
       description: toolPageCopy.compressTargetMetaDescription(target.label),
       iconSrc: compressTargetIconSrc,
+    }),
+  ),
+  "compress-pdf-to": index(
+    pdfCompressTargets,
+    (target) => target.slug,
+    (target) => ({
+      name: pdfCompressTargetCopy.name(target.label),
+      description: pdfCompressTargetCopy.metaDescription(target.label),
+      iconSrc: pdfCompressTargetIconSrc,
     }),
   ),
   form: index(
