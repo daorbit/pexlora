@@ -3,6 +3,7 @@ import { Geist_Mono, Inter } from "next/font/google";
 import { Suspense } from "react";
 import { AnalyticsScript } from "@/components/layout/AnalyticsScript";
 import { BlockingScript } from "@/components/layout/BlockingScript";
+import { GoogleTagManager } from "@/components/layout/GoogleTagManager";
 import { ConfettiHost } from "@/components/ui/ConfettiHost";
 import { Toaster } from "@/components/ui/Toaster";
 import { ConnectionToasts } from "@/components/layout/ConnectionToasts";
@@ -79,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <BlockingScript id="offer-init" code={offerInitScript} />
         <BlockingScript id="currency-init" code={currencyInitScript} />
         <AnalyticsScript />
+        <GoogleTagManager />
       </head>
       <body className="flex min-h-full flex-col">
         {children}
