@@ -6,7 +6,7 @@ import { BandEyebrow } from "@/components/landing/BandEyebrow";
 import { BandText } from "@/components/landing/BandText";
 import { BandTitle } from "@/components/landing/BandTitle";
 
-type FeatureBandProps = Pick<ComponentProps<typeof Band>, "id" | "tone"> & {
+type FeatureBandProps = Pick<ComponentProps<typeof Band>, "id" | "tone" | "className"> & {
   eyebrow: string;
   eyebrowClassName: string;
   visual: ReactNode;
@@ -15,9 +15,9 @@ type FeatureBandProps = Pick<ComponentProps<typeof Band>, "id" | "tone"> & {
   link: { label: string; href: string };
 };
 
-export function FeatureBand({ id, tone, eyebrow, eyebrowClassName, visual, title, description, link }: FeatureBandProps) {
+export function FeatureBand({ id, tone, className, eyebrow, eyebrowClassName, visual, title, description, link }: FeatureBandProps) {
   return (
-    <Band id={id} tone={tone} containerClassName="flex flex-col gap-6 sm:gap-10 lg:gap-14">
+    <Band id={id} tone={tone} className={className} containerClassName="flex flex-col gap-6 sm:gap-10 lg:gap-14">
       <BandEyebrow className={eyebrowClassName}>{eyebrow}</BandEyebrow>
       {visual}
       <div className="grid grid-cols-1 items-end gap-3 sm:gap-6 lg:grid-cols-2 lg:gap-12">

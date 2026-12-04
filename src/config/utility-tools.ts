@@ -1,7 +1,7 @@
-import { FileArchive, FolderOpen, Link2Off, ShieldCheck, type LucideIcon } from "lucide-react";
+import { FileArchive, FileCode2, FolderOpen, Link2Off, ShieldCheck, type LucideIcon } from "lucide-react";
 import { routes } from "@/config/site";
 
-export type UtilityToolSlug = "link-cleaner" | "remove-personal-info" | "zip-files" | "unzip-files";
+export type UtilityToolSlug = "link-cleaner" | "remove-personal-info" | "zip-files" | "unzip-files" | "svg-preview";
 
 export type UtilityTool = {
   slug: UtilityToolSlug;
@@ -56,6 +56,17 @@ export const utilityTools: UtilityTool[] = [
     shortName: "Unzip Files",
     headline: "Open a ZIP and see every file inside.",
     description: "Unzip in your browser, search and preview the files, then save the ones you need. Everything stays on your device.",
+  },
+  {
+    slug: "svg-preview",
+    href: routes.svgPreview,
+    dashboardHref: routes.dashboardSvgPreview,
+    icon: FileCode2,
+    name: "SVG Preview",
+    shortName: "SVG Preview",
+    headline: "View, edit and convert SVG online.",
+    description:
+      "Free SVG viewer and editor. Open an SVG file or paste code to see it live, optimize it, change colours, and convert SVG to React, JSX, PNG or a data URI.",
   },
 ];
 

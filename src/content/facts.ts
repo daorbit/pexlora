@@ -215,4 +215,10 @@ export const toolFactsCopy = {
     highlight: formatMegabytes(megabytes),
     value: `ZIPs up to ${formatMegabytes(megabytes)}. Encrypted ZIPs aren't supported.`,
   }),
+  svgLimit: (megabytes: number): FactRow => ({
+    label: "Size limit",
+    icon: "size",
+    highlight: formatMegabytes(megabytes),
+    value: `SVG files up to ${formatMegabytes(megabytes)}, read in your browser.`,
+  }),
 };

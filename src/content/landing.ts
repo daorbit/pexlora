@@ -112,6 +112,23 @@ export const featureBands = {
   },
 };
 
+export const svgBandCopy = {
+  eyebrow: "New · SVG Preview",
+  title: "Paste the code. Watch it draw.",
+  description:
+    "See any SVG instantly, then optimize it, change its colours, rotate or flip it, and copy it as a React or React Native component, a data URI or a PNG. Everything runs in your browser.",
+  cta: "Open SVG Preview",
+  codeLines: 12,
+  previewLabel: "Preview",
+  outputsLabel: "Copy as",
+  outputSamples: {
+    react: "<Pexlora />",
+    "react-native": '<Svg viewBox="0 0 512 512">',
+    png: "512 × 512 px",
+    "data-uri": "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27",
+  },
+};
+
 export const differenceCopy = {
   title: "See the",
   titleMarker: "difference.",

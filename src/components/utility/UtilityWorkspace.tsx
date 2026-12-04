@@ -5,6 +5,9 @@ const LinkCleanerWorkspace = dynamic(() => import("@/components/utility/LinkClea
 const PiiRedactorWorkspace = dynamic(() => import("@/components/utility/PiiRedactorWorkspace").then((module) => module.PiiRedactorWorkspace));
 const ZipCreator = dynamic(() => import("@/components/utility/zip/ZipCreator").then((module) => module.ZipCreator));
 const ZipExtractor = dynamic(() => import("@/components/utility/zip/ZipExtractor").then((module) => module.ZipExtractor));
+const SvgPreviewWorkspace = dynamic(() =>
+  import("@/components/utility/svg/SvgPreviewWorkspace").then((module) => module.SvgPreviewWorkspace),
+);
 
 export function UtilityWorkspace({ slug }: { slug: UtilityToolSlug }) {
   switch (slug) {
@@ -16,5 +19,7 @@ export function UtilityWorkspace({ slug }: { slug: UtilityToolSlug }) {
       return <ZipCreator />;
     case "unzip-files":
       return <ZipExtractor />;
+    case "svg-preview":
+      return <SvgPreviewWorkspace />;
   }
 }

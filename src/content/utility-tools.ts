@@ -9,6 +9,7 @@ export const utilityTitles: Record<UtilityToolSlug, string> = {
   "remove-personal-info": "Remove Personal Info from Text Free",
   "zip-files": "ZIP Files Online Free: Make a ZIP",
   "unzip-files": "Unzip Files Online Free: Open a ZIP",
+  "svg-preview": "SVG Viewer: Preview, Edit & Convert SVG Free",
 };
 
 export const utilityShortLabels: Record<UtilityToolSlug, string> = {
@@ -16,6 +17,7 @@ export const utilityShortLabels: Record<UtilityToolSlug, string> = {
   "remove-personal-info": "Redact",
   "zip-files": "ZIP",
   "unzip-files": "Unzip",
+  "svg-preview": "SVG",
 };
 
 export const linkCleanerCopy = {
@@ -220,6 +222,49 @@ export const utilityFaqs: Record<UtilityToolSlug, Faq[]> = {
     },
     inBrowser,
   ],
+  "svg-preview": [
+    {
+      question: "How do I view an SVG file online?",
+      answer:
+        "Open the SVG with Open SVG, drop it on the editor or paste its code. The preview updates as you type, and you can zoom, fit it to the view and switch the background to check transparent areas.",
+    },
+    {
+      question: "Is it safe to open an SVG someone sent me?",
+      answer:
+        "The preview draws the SVG as an image, the same way a browser shows it in an img tag. Scripts inside the file don't run, and it can't load anything from the internet.",
+    },
+    {
+      question: "What does Optimize change?",
+      answer:
+        "It removes comments, editor data from apps like Inkscape, Illustrator and Sketch, unused namespaces and empty groups, and rounds numbers to three decimal places. Titles and text are kept. Check the preview afterwards, and press Undo on the message if anything looks different.",
+    },
+    {
+      question: "How do I change the colours of an SVG?",
+      answer:
+        "Open Colours to see every fill, stroke and gradient colour in the file. Pick a new one and every place that colour is used changes at once, in the code and the preview.",
+    },
+    {
+      question: "Can I use the SVG in React or React Native?",
+      answer:
+        "Yes. The React tab turns it into a typed component with props passed through to the svg. The React Native tab uses react-native-svg and leaves out titles, styles and elements that library doesn't support.",
+    },
+    {
+      question: "How do I convert SVG to JSX or TSX?",
+      answer:
+        "Open the React tab. Attributes such as stroke-width and class become strokeWidth and className, inline styles become objects, and the result is a typed component you can copy into a .tsx file.",
+    },
+    {
+      question: "How do I convert SVG to a data URI or base64?",
+      answer:
+        "Open the Data URI tab and pick URL-encoded or Base64. URL-encoded is usually smaller for CSS; Base64 works everywhere. A ready CSS background-image line is shown too.",
+    },
+    {
+      question: "How do I convert an SVG to PNG?",
+      answer:
+        "Open the PNG tab, pick PNG, JPG or WebP and a size such as 2× or 1024 px, then save. For many files at once, use SVG to PNG.",
+    },
+    inBrowser,
+  ],
 };
 
 export const utilityRelatedGuides: Record<UtilityToolSlug, string[]> = {
@@ -227,4 +272,5 @@ export const utilityRelatedGuides: Record<UtilityToolSlug, string[]> = {
   "remove-personal-info": ["remove-exif-data", "remove-gps-from-photo", "remove-location-from-iphone-photos", "exif-viewer"],
   "zip-files": ["remove-exif-data", "remove-gps-from-photo", "exif-viewer", "remove-location-from-iphone-photos"],
   "unzip-files": ["exif-viewer", "remove-exif-data", "remove-gps-from-photo", "remove-location-from-iphone-photos"],
+  "svg-preview": ["exif-viewer", "remove-exif-data", "remove-c2pa-content-credentials", "ai-metadata-checker"],
 };

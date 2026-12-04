@@ -40,6 +40,12 @@ export const FOLDER_PARALLEL_WRITES = 6;
 
 export const UTILITY_TEXT_MAX_CHARACTERS = 50000;
 
+export const SVG_PREVIEW_MAX_MB = 5;
+
+export const SVG_NUMBER_PRECISION = 3;
+
+export const SVG_ZOOM = { min: 10, max: 800, step: 25, default: 100 } as const;
+
 export const MAX_METADATA_TEXT_LENGTH = 300;
 
 export const MAX_WATERMARK_LENGTH = 50;

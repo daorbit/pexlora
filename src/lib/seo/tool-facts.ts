@@ -1,6 +1,6 @@
 import "server-only";
 import { formatsOfKinds, type FileFormat, type FileKind } from "@/config/file-formats";
-import { UTILITY_TEXT_MAX_CHARACTERS, ZIP_MAX_TOTAL_MB } from "@/config/limits";
+import { SVG_PREVIEW_MAX_MB, UTILITY_TEXT_MAX_CHARACTERS, ZIP_MAX_TOTAL_MB } from "@/config/limits";
 import { getWorkspaceTool, type WorkspaceToolSlug } from "@/config/tools";
 import type { UtilityToolSlug } from "@/config/utility-tools";
 import { toolFactsCopy, type FactRow } from "@/content/facts";
@@ -48,6 +48,7 @@ const utilityLimits: Record<UtilityToolSlug, FactRow> = {
   "remove-personal-info": toolFactsCopy.textLimit(UTILITY_TEXT_MAX_CHARACTERS),
   "zip-files": toolFactsCopy.zipLimit(ZIP_MAX_TOTAL_MB),
   "unzip-files": toolFactsCopy.unzipLimit(ZIP_MAX_TOTAL_MB),
+  "svg-preview": toolFactsCopy.svgLimit(SVG_PREVIEW_MAX_MB),
 };
 
 export function utilityToolFacts(slug: UtilityToolSlug): FactRow[] {

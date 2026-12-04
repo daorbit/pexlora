@@ -10,6 +10,7 @@ import { PrivacySection } from "@/components/landing/PrivacySection";
 import { RisksSection } from "@/components/landing/RisksSection";
 import { StatsSection } from "@/components/landing/StatsSection";
 import { StepsSection } from "@/components/landing/StepsSection";
+import { SvgPreviewSection } from "@/components/landing/SvgPreviewSection";
 import { UseCasesSection } from "@/components/landing/UseCasesSection";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ToolHubSection } from "@/components/home/ToolHubSection";
@@ -33,6 +34,7 @@ export default function HomePage() {
       <HomeHero />
       <ToolHubSection />
       <DifferenceSection />
+      <SvgPreviewSection />
       <FeaturesSection />
       <StepsSection />
       <RisksSection />
