@@ -3,36 +3,30 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { googleAuth } from "@/config/google-auth";
 import { armGoogleButton, getGoogleBusy, initGoogleIdentity, subscribeGoogleBusy } from "@/lib/google-identity/identity";
-import { onPageLoaded } from "@/lib/utils/on-page-loaded";
 
 const notBusy = () => false;
 
-function untabbable(holder: HTMLElement) {
-  holder.querySelectorAll("iframe").forEach((frame) => {
-    frame.tabIndex = -1;
-  });
-}
-
-export function useGoogleIdentityButton<T extends HTMLElement>(target: string) {
-  const frame = useRef<T>(null);
+export function useGoogleIdentityButton(target: string) {
+  const frame = useRef<HTMLDivElement>(null);
   const holder = useRef<HTMLDivElement>(null);
   const [identity, setIdentity] = useState<GoogleIdentity | null>(null);
+  const [failed, setFailed] = useState(!googleAuth.clientId);
   const [width, setWidth] = useState(0);
   const busy = useSyncExternalStore(subscribeGoogleBusy, getGoogleBusy, notBusy);
 
   useEffect(() => {
     if (!googleAuth.clientId) return;
     let active = true;
-    const stop = onPageLoaded(() => {
-      initGoogleIdentity()
-        .then((loaded) => {
-          if (active) setIdentity(loaded);
-        })
-        .catch(() => undefined);
-    });
+    initGoogleIdentity()
+      .then((loaded) => {
+        if (active) setIdentity(loaded);
+      })
+      .catch((error: unknown) => {
+        console.warn("Google sign-in button unavailable, using the redirect flow", error);
+        if (active) setFailed(true);
+      });
     return () => {
       active = false;
-      stop();
     };
   }, []);
 
@@ -42,17 +36,13 @@ export function useGoogleIdentityButton<T extends HTMLElement>(target: string) {
     const observer = new ResizeObserver(() => setWidth(Math.round(element.getBoundingClientRect().width)));
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [failed]);
 
   useEffect(() => {
     const element = holder.current;
     if (!identity || !element || !width) return;
     element.replaceChildren();
     identity.renderButton(element, { ...googleAuth.button, width: Math.min(width, googleAuth.buttonMaxWidth) });
-    untabbable(element);
-    const observer = new MutationObserver(() => untabbable(element));
-    observer.observe(element, { childList: true, subtree: true });
-    return () => observer.disconnect();
   }, [identity, width]);
 
   useEffect(() => {
@@ -65,5 +55,5 @@ export function useGoogleIdentityButton<T extends HTMLElement>(target: string) {
     return () => window.removeEventListener("blur", arm);
   }, [target]);
 
-  return { frame, holder, busy };
+  return { frame, holder, busy, failed };
 }
