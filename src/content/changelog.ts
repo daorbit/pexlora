@@ -23,6 +23,17 @@ export const changelogCopy = {
 export const changelog: ChangelogEntry[] = [
   {
     date: "2026-12-06",
+    title: "Small things that save clicks",
+    changes: [
+      { type: "new", text: "Rename a finished file before you save it. Tap the pencil next to its name." },
+      { type: "new", text: "On Android, share a result straight to WhatsApp, Gmail or any app." },
+      { type: "new", text: "On a computer, copy a finished image and paste it straight into a chat or document." },
+      { type: "improved", text: "Each tool remembers the settings you used last time on this device." },
+      { type: "improved", text: "Drop areas now show that you can paste images with Ctrl V." },
+    ],
+  },
+  {
+    date: "2026-12-06",
     title: "Find your tools faster",
     changes: [
       { type: "new", text: "Search all tools right on the homepage. Type what you want to do, like “make photo smaller” or “join PDFs”.", href: "/#all-tools" },

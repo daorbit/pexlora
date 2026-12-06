@@ -86,6 +86,7 @@ export function RowsLayout({ controller, conversion, panelFooter }: LayoutProps)
                 disabled={queue.isProcessing}
                 onDevice={localCapable && isLocalFormat(item.format) && !item.result?.uploaded}
                 onMove={action?.orderable && queue.items.length > 1 ? queue.move : undefined}
+                onRename={queue.renameResult}
                 position={{ first: index === 0, last: index === queue.items.length - 1 }}
               />
             ))}

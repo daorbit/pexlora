@@ -50,7 +50,8 @@ const nounFor = (kinds: FileKind[]) =>
 
 export const dropzoneCopy = {
   dragging: "Release to add",
-  paste: "or paste from your clipboard",
+  paste: "or paste with",
+  pasteKeys: (apple: boolean) => (apple ? "⌘ V" : "Ctrl V"),
   browseTitle: (kinds: FileKind[]) => `Drop ${nounFor(kinds).lower} or click to browse`,
   mobileTitle: (kinds: FileKind[]) => `Tap to add ${nounFor(kinds).lower}`,
   button: (kinds: FileKind[]) => `Choose ${nounFor(kinds).title}`,
@@ -186,6 +187,18 @@ export const saveCopy = {
     if (count > 1) return toPhotos ? this.photosAll : this.downloadAll;
     return toPhotos ? this.photos : this.download;
   },
+};
+
+export const resultActionsCopy = {
+  share: (name: string) => `Share ${name}`,
+  shareFailed: "Sharing isn't available here. Use Download instead.",
+  copy: (name: string) => `Copy ${name}`,
+  copied: "Image copied. Paste it anywhere.",
+  copyFailed: "Couldn't copy this image. Use Download instead.",
+  rename: (name: string) => `Rename ${name}`,
+  saveName: "Save Name",
+  savesAs: "Saves as",
+  nameLabel: "File name",
 };
 
 export const optionsCopy = {

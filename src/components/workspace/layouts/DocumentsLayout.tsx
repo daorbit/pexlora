@@ -73,7 +73,14 @@ export function DocumentsLayout({ controller, panelFooter }: LayoutProps) {
         {finished.length > 0 && (
           <ul className={cn("flex flex-col gap-1 p-2.5", workspaceCard)}>
             {finished.map((item) => (
-              <FileRow key={item.id} item={item} onRemove={queue.remove} disabled={queue.isProcessing} onDevice />
+              <FileRow
+                key={item.id}
+                item={item}
+                onRemove={queue.remove}
+                onRename={queue.renameResult}
+                disabled={queue.isProcessing}
+                onDevice
+              />
             ))}
           </ul>
         )}

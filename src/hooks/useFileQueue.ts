@@ -299,6 +299,12 @@ export function useFileQueue({ inspectOnAdd, accepts, formats, localCapable, per
     [inspect, inspectOnAdd],
   );
 
+  const renameResult = useCallback((id: string, name: string) => {
+    setItems((current) =>
+      current.map((item) => (item.id === id && item.result ? { ...item, result: { ...item.result, name } } : item)),
+    );
+  }, []);
+
   const resetResults = useCallback(() => {
     setItems((current) =>
       current.map((item) => {
@@ -322,6 +328,7 @@ export function useFileQueue({ inspectOnAdd, accepts, formats, localCapable, per
     combine,
     move,
     remove,
+    renameResult,
     reset,
     resetResults,
     restore,

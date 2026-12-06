@@ -14,6 +14,13 @@ export function extensionOf(fileName: string) {
   return dot > 0 ? fileName.slice(dot + 1).toLowerCase() : "";
 }
 
+export function renameBase(fileName: string, nextBase: string) {
+  const base = safeFileName(nextBase).replace(/^\.+/, "");
+  if (!base) return fileName;
+  const extension = extensionOf(fileName);
+  return extension ? `${base}.${extension}` : base;
+}
+
 export function withExtension(fileName: string, extension: string, suffix = "") {
   return `${baseName(fileName)}${suffix}.${extension}`;
 }

@@ -21,7 +21,7 @@ export function NextSteps({ current, results }: NextStepsProps) {
         <p className="text-[13px] font-semibold text-secondary">{nextStepsCopy.title}</p>
         <p className="text-xs text-tertiary">{nextStepsCopy.files(images.length)}</p>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-2 gap-2 max-sm:[&>:last-child:nth-child(odd)]:col-span-2 sm:grid-cols-[repeat(auto-fit,minmax(9rem,1fr))]">
         {tools.map((slug) => (
           <button
             key={slug}

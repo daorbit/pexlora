@@ -10,6 +10,7 @@ import { describeAccepted } from "@/lib/files/detect";
 import { cn } from "@/lib/utils/cn";
 import { Button } from "@/components/ui/Button";
 import { ImportSources } from "@/components/import/ImportSources";
+import { PasteHint } from "@/components/workspace/PasteHint";
 import { SampleChips } from "@/components/workspace/SampleChips";
 
 type DropzoneProps = {
@@ -84,6 +85,11 @@ export function Dropzone({
             {describeAccepted(accepts, localCapable, perks, override?.formats, formats)}
             {override?.batch !== false && <span className="hidden sm:inline"> · {perks.filesPerBatch} at a time</span>}
           </p>
+          {!isDragging && (
+            <div className="flex justify-center">
+              <PasteHint />
+            </div>
+          )}
         </div>
       </div>
       <Button variant="ink" size="md" arrow onClick={onBrowse} className="sr-only">

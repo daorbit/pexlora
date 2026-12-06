@@ -1,10 +1,8 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useClientCheck } from "@/hooks/useClientCheck";
 import { canSaveToPhotos } from "@/lib/utils/save-file";
 
-const subscribe = () => () => undefined;
-
 export function useCanSaveToPhotos() {
-  return useSyncExternalStore(subscribe, canSaveToPhotos, () => false);
+  return useClientCheck(canSaveToPhotos);
 }

@@ -9,7 +9,7 @@ import { formatBytes, sizeChangePercent } from "@/lib/utils/format-bytes";
 import { cn } from "@/lib/utils/cn";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/workspace/ProgressBar";
-import { SaveFileButton } from "@/components/workspace/SaveFileButton";
+import { ResultFileActions } from "@/components/workspace/ResultFileActions";
 
 type GalleryCardProps = {
   item: QueueItem;
@@ -61,21 +61,22 @@ function CardStatus({ item }: { item: QueueItem }) {
 
   const change = sizeChangePercent(item.file.size, item.result.blob.size);
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 motion-safe:animate-fade-up motion-safe:[animation-duration:0.4s]">
+    <div className="flex flex-col items-start gap-2 motion-safe:animate-fade-up motion-safe:[animation-duration:0.4s]">
       <Badge tone={change <= 0 ? "success" : "neutral"} className="tabular-nums">
         {galleryCopy.change(change)}
       </Badge>
-      <div className="flex items-center gap-1">
+      <div className="flex w-full min-w-0 items-center gap-1">
         <a
           href={item.result.url}
           target="_blank"
           rel="noopener"
-          className="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-[13px] font-semibold text-secondary transition-colors hover:bg-fill hover:text-foreground"
+          aria-label={galleryCopy.view}
+          title={galleryCopy.view}
+          className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg text-secondary transition-colors hover:bg-fill hover:text-foreground"
         >
-          <ExternalLink className="size-3.5" aria-hidden />
-          {galleryCopy.view}
+          <ExternalLink className="size-4" aria-hidden />
         </a>
-        <SaveFileButton file={item.result} />
+        <ResultFileActions file={item.result} saveClassName="ml-auto min-w-0 flex-1" />
       </div>
     </div>
   );

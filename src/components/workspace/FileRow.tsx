@@ -17,7 +17,8 @@ import { FileStatus } from "@/components/workspace/FileStatus";
 import { LocationCard } from "@/components/workspace/LocationCard";
 import { FileThumb } from "@/components/workspace/FileThumb";
 import { ProgressBar } from "@/components/workspace/ProgressBar";
-import { SaveFileButton } from "@/components/workspace/SaveFileButton";
+import { ResultFileActions } from "@/components/workspace/ResultFileActions";
+import { ResultNameEditor } from "@/components/workspace/ResultNameEditor";
 import { MetadataDetails } from "@/components/workspace/report/MetadataDetails";
 import { ReorderButtons } from "@/components/workspace/ReorderButtons";
 import { RevealSummary } from "@/components/workspace/RevealSummary";
@@ -36,6 +37,7 @@ type FileRowProps = {
   disabled: boolean;
   onDevice?: boolean;
   onMove?: (id: string, offset: number) => void;
+  onRename?: (id: string, name: string) => void;
   position?: { first: boolean; last: boolean };
 };
 
@@ -58,6 +60,7 @@ export function FileRow({
   disabled,
   onDevice = false,
   onMove,
+  onRename,
   position = { first: true, last: true },
 }: FileRowProps) {
   const [expanded, setExpanded] = useState(true);
@@ -86,6 +89,7 @@ export function FileRow({
         <div className="flex min-w-0 flex-1 basis-40 flex-col gap-1">
           <p translate="no" className="notranslate truncate text-[15px] font-medium">{file.name}</p>
           <p className="text-[13px] tabular-nums text-secondary">{fileDetails(item)}</p>
+          {result && onRename && <ResultNameEditor name={result.name} onRename={(name) => onRename(item.id, name)} />}
           <div className="text-[13px]">
             <FileStatus item={item} onDevice={onDevice && item.status === "done"} />
           </div>
@@ -115,7 +119,7 @@ export function FileRow({
           {report && (
             <RowToggle label={compareCopy.details} open={expanded} onToggle={() => setExpanded((value) => !value)} />
           )}
-          {result && <SaveFileButton file={result} />}
+          {result && <ResultFileActions file={result} />}
           <Button
             variant="icon"
             size="sm"

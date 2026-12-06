@@ -1,6 +1,6 @@
 "use client";
 
-import { Star } from "lucide-react";
+import { Heart } from "lucide-react";
 import { favoritesCopy } from "@/content/tool-finder";
 import { useFavoriteTools } from "@/hooks/useFavoriteTools";
 import { toast } from "@/lib/toast/store";
@@ -10,8 +10,7 @@ type FavoriteButtonProps = { toolKey: string; name: string; labelled?: boolean; 
 
 const shapes = {
   icon: "size-8 justify-center rounded-full text-tertiary hover:text-foreground",
-  labelled:
-    "h-8 gap-1.5 rounded-md border border-separator bg-surface px-2.5 text-[12.5px] font-semibold text-secondary hover:border-border-strong hover:text-foreground",
+  labelled: "h-8 gap-1.5 text-[13px] font-medium text-secondary hover:text-foreground",
 };
 
 export function FavoriteButton({ toolKey, name, labelled, className }: FavoriteButtonProps) {
@@ -37,7 +36,7 @@ export function FavoriteButton({ toolKey, name, labelled, className }: FavoriteB
         className,
       )}
     >
-      <Star className={cn("size-4 shrink-0", saved && "fill-primary motion-safe:animate-pop")} strokeWidth={2.2} aria-hidden />
+      <Heart className={cn("size-4 shrink-0", saved && "fill-primary motion-safe:animate-pop")} strokeWidth={2.2} aria-hidden />
       {labelled && <span>{saved ? favoritesCopy.savedShort : favoritesCopy.saveShort}</span>}
     </button>
   );

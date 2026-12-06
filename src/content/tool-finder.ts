@@ -1,12 +1,12 @@
 export const favoritesCopy = {
-  add: (name: string) => `Save ${name} to your tools`,
-  remove: (name: string) => `Remove ${name} from your tools`,
-  added: (name: string) => `${name} saved. It now shows first on the homepage and in search.`,
-  removed: (name: string) => `${name} removed from your tools.`,
-  saveShort: "Save Tool",
-  savedShort: "Saved",
-  title: "Your tools",
-  hint: "Saved on this device. Tap the star on any tool to add it.",
+  add: (name: string) => `Add ${name} to favourites`,
+  remove: (name: string) => `Remove ${name} from favourites`,
+  added: (name: string) => `${name} added to favourites. It now shows first on the homepage and in search.`,
+  removed: (name: string) => `${name} removed from favourites.`,
+  saveShort: "Add to Favourites",
+  savedShort: "In Favourites",
+  title: "Your favourites",
+  hint: "Saved on this device. Tap the heart on any tool to add it.",
 };
 
 export const hubSearchCopy = {
@@ -19,7 +19,7 @@ export const hubSearchCopy = {
 };
 
 export const searchGroupCopy = {
-  saved: "Your tools",
+  saved: "Your favourites",
   recent: "Recently used",
   best: "Best matches",
 };
