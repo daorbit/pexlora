@@ -57,6 +57,7 @@ export const metadata: Metadata = {
   twitter: { ...twitterDefaults, title: seo.defaultTitle, description: seo.description },
   verification: {
     google: siteConfig.googleSiteVerification,
+    yandex: siteConfig.yandexSiteVerification,
     other: { "msvalidate.01": siteConfig.bingSiteVerification },
   },
   other: {

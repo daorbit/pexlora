@@ -35,8 +35,7 @@ export const env = {
   },
   get indexNowKey() {
     return process.env.INDEXNOW_KEY ?? null;
-  },
-  get catalogUrl() {
+  },  get catalogUrl() {
     return process.env.CATALOG_URL || CATALOG_DEFAULT_URL;
   },
   get cronSecret() {
