@@ -8,6 +8,7 @@ import {
 } from "@/config/compress-targets";
 import { toolPageCopy } from "@/content/tool-pages";
 import { conversionIconSrc, conversionPath, popularConversions, type Conversion } from "@/config/conversions";
+import { formPresetPath } from "@/config/form-presets";
 import { imagePdfPath, imagePdfVariants } from "@/config/image-pdf-variants";
 import { textToolIconSrc, textTools } from "@/config/text-tools";
 import { toolIconSrc, workspaceTools, type ToolCategory } from "@/config/tools";
@@ -34,6 +35,10 @@ export const hubCategories: { id: HubCategory | "all"; label: string }[] = [
   { id: "utility", label: "Utilities" },
   { id: "convert", label: "Convert" },
 ];
+
+export function hubCategoryLabel(id: HubCategory) {
+  return hubCategories.find((category) => category.id === id)?.label ?? "";
+}
 
 const utilityItems: HubItem[] = utilityTools.map((tool) => ({
   key: tool.slug,
@@ -130,6 +135,10 @@ const imagePdfItems: HubItem[] = imagePdfVariants.map((variant) => ({
 
 export const hubItems: HubItem[] = [...toolItems, ...imagePdfItems, ...popularConversions.map(conversionItem)];
 
+export function hubItemsByKeys(keys: readonly string[]) {
+  return keys.flatMap((key) => hubItems.find((item) => item.key === key) ?? []);
+}
+
 export function hubItemsIn(category: HubCategory) {
   return hubItems.filter((item) => item.category === category);
 }
@@ -182,7 +191,16 @@ function menuItemsFor(category: HubCategory) {
   return chosen.slice(0, MENU_ITEMS_PER_GROUP);
 }
 
-export const allToolsHref = (category?: HubCategory) => (category ? `/?tools=${category}#all-tools` : "/#all-tools");
+const toolPathPrefixes = [conversionPath(""), compressTargetPath(""), pdfCompressTargetPath(""), formPresetPath("")];
+
+export function isHubToolPath(pathname: string) {
+  return (
+    hubItems.some((item) => item.href.split(/[?#]/)[0] === pathname) ||
+    toolPathPrefixes.some((prefix) => pathname.startsWith(prefix))
+  );
+}
+
+export const allToolsHref =(category?: HubCategory) => (category ? `/?tools=${category}#all-tools` : "/#all-tools");
 
 export const menuGroups = hubCategories
   .filter((category): category is { id: HubCategory; label: string } => category.id !== "all")

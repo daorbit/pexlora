@@ -13,6 +13,7 @@ import {
 } from "@/config/tools";
 
 export type DashboardNavItem = {
+  key?: string;
   label: string;
   description: string;
   subtitle: string;
@@ -102,6 +103,7 @@ function toolSection(category: ToolCategory): DashboardNavSection {
   return {
     title: toolCategories[category],
     items: dashboardTools(category).map((tool) => ({
+      key: tool.slug,
       label: tool.shortName,
       description: tool.name,
       subtitle: tool.headline,

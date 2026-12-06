@@ -22,6 +22,16 @@ export const changelogCopy = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-06",
+    title: "Find your tools faster",
+    changes: [
+      { type: "new", text: "Search all tools right on the homepage. Type what you want to do, like “make photo smaller” or “join PDFs”.", href: "/#all-tools" },
+      { type: "new", text: "Star any tool to save it. Your saved tools show first on the homepage, in search and in the shortcuts." },
+      { type: "new", text: "On phones, a bottom bar takes you home, to all tools, to search or to your account in one tap." },
+      { type: "improved", text: "Search understands everyday words and small typos, and shows your saved and recent tools before you type." },
+    ],
+  },
+  {
     date: "2026-12-04",
     title: "Compress a PDF to an exact size",
     changes: [

@@ -6,9 +6,12 @@ import { createPortal } from "react-dom";
 import { Search, X } from "lucide-react";
 import { dashboardSearchItems, type DashboardNavItem } from "@/config/dashboard";
 import { shellCopy } from "@/content/dashboard";
+import { searchGroupCopy } from "@/content/tool-finder";
+import { useFavoriteTools } from "@/hooks/useFavoriteTools";
 import { useOverlayLock } from "@/hooks/useOverlayLock";
+import { useRecentTools } from "@/hooks/useRecentTools";
 import { groupResults } from "@/lib/search/group-results";
-import { matchesQuery } from "@/lib/utils/match-query";
+import { buildSearchList } from "@/lib/search/search-list";
 import { Kbd } from "@/components/ui/Kbd";
 import { SearchEmptyState } from "@/components/dashboard/SearchEmptyState";
 import { SearchFooter } from "@/components/dashboard/search/SearchFooter";
@@ -24,10 +27,16 @@ export function ToolSearchDialog({ onClose, items = dashboardSearchItems }: Tool
   const [active, setActive] = useState(0);
   useOverlayLock(true, onClose);
 
-  const { ordered, grouped } = useMemo(
-    () => groupResults(items.filter((item) => matchesQuery(query, [item.label, item.description, item.group ?? ""]))),
-    [items, query],
-  );
+  const { favorites } = useFavoriteTools();
+  const recent = useRecentTools();
+
+  const { ordered, grouped } = useMemo(() => {
+    const pinned = [
+      { title: searchGroupCopy.saved, keys: favorites },
+      { title: searchGroupCopy.recent, keys: recent.filter((key) => !favorites.includes(key)) },
+    ];
+    return groupResults(buildSearchList(items, query, pinned, searchGroupCopy.best));
+  }, [items, query, favorites, recent]);
   const optionId = (index: number) => `${listId}-option-${index}`;
 
   useEffect(() => {
