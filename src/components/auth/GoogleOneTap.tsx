@@ -5,9 +5,9 @@ import { useState } from "react";
 import { GOOGLE_IDENTITY_SCRIPT } from "@/config/google-drive";
 import { useGoogleOneTap } from "@/hooks/useGoogleOneTap";
 
-export function GoogleOneTap({ clientId }: { clientId: string }) {
+export function GoogleOneTap() {
   const [scriptReady, setScriptReady] = useState(false);
-  useGoogleOneTap(clientId, scriptReady);
+  useGoogleOneTap(scriptReady);
 
   return <Script src={GOOGLE_IDENTITY_SCRIPT} strategy="lazyOnload" onReady={() => setScriptReady(true)} />;
 }

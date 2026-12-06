@@ -8,7 +8,24 @@ type GoogleIdConfiguration = {
   cancel_on_tap_outside?: boolean;
   itp_support?: boolean;
   use_fedcm_for_prompt?: boolean;
+  use_fedcm_for_button?: boolean;
   context?: "signin" | "signup" | "use";
+};
+
+type GoogleButtonConfiguration = {
+  type: "standard" | "icon";
+  theme: "outline" | "filled_blue" | "filled_black";
+  size: "small" | "medium" | "large";
+  text: "signin_with" | "signup_with" | "continue_with";
+  shape: "rectangular" | "pill";
+  width?: number;
+};
+
+type GoogleIdentity = {
+  initialize: (config: GoogleIdConfiguration) => void;
+  renderButton: (parent: HTMLElement, options: GoogleButtonConfiguration) => void;
+  prompt: () => void;
+  cancel: () => void;
 };
 
 type TranslateElementOptions = {
@@ -68,11 +85,7 @@ interface Window {
     };
     picker?: GooglePickerNamespace;
     accounts: {
-      id: {
-        initialize: (config: GoogleIdConfiguration) => void;
-        prompt: () => void;
-        cancel: () => void;
-      };
+      id?: GoogleIdentity;
       oauth2?: {
         initTokenClient: (config: GoogleTokenClientConfig) => GoogleTokenClient;
       };

@@ -5,6 +5,7 @@ export type AuthMode = "signin" | "signup";
 export const authCopy = {
   backToTools: "Back to tools",
   google: "Continue with Google",
+  googleFailed: "Google sign-in didn't go through. Try again in a moment.",
   signin: {
     title: "Welcome back",
     description: "Sign in to pick up where you left off.",
