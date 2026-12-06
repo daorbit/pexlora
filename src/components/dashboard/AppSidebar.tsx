@@ -7,6 +7,7 @@ import { useSidebarCollapsed } from "@/hooks/useSidebarCollapsed";
 import { cn } from "@/lib/utils/cn";
 import { SidebarPanel } from "@/components/dashboard/SidebarPanel";
 import { SidebarRail } from "@/components/dashboard/SidebarRail";
+import { FeedbackButton } from "@/components/user-feedback/FeedbackButton";
 
 type AppSidebarProps = {
   usage: ReactNode;
@@ -59,6 +60,7 @@ export function AppSidebar({ usage, account, collapsible = true, className }: Ap
           section={section}
           footer={
             <>
+              <FeedbackButton className="h-9 w-full rounded-xl px-2.5 text-[13px] font-medium text-secondary transition-colors hover:bg-fill hover:text-foreground" />
               {usage}
               {account}
             </>

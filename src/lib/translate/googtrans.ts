@@ -1,4 +1,5 @@
 import { DEFAULT_LANGUAGE } from "@/config/languages";
+import { rememberLanguageChoice } from "@/lib/translate/language-choice";
 
 const COOKIE_NAME = "googtrans";
 const ONE_YEAR = 60 * 60 * 24 * 365;
@@ -21,10 +22,15 @@ function clearTranslateCookie() {
   });
 }
 
-export function setTranslateLanguage(code: string) {
+export function writeTranslateCookie(code: string) {
   clearTranslateCookie();
   if (code !== DEFAULT_LANGUAGE) {
     document.cookie = `${COOKIE_NAME}=/${DEFAULT_LANGUAGE}/${code}; path=/; max-age=${ONE_YEAR}; SameSite=Lax`;
   }
+}
+
+export function setTranslateLanguage(code: string) {
+  rememberLanguageChoice(code);
+  writeTranslateCookie(code);
   window.location.reload();
 }

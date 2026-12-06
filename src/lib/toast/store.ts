@@ -48,6 +48,7 @@ export const toast = {
   success: (message: string) => push("success", message),
   error: (message: string) => push("error", message),
   info: (message: string) => push("info", message),
+  action: (message: string, label: string, onAction: () => void) => push("info", message, { label, onAction }),
   undo: (message: string, onUndo: () => void) => push("info", message, { label: UNDO_LABEL, onAction: onUndo }),
   link: (message: string, label: string, href: string) =>
     push("success", message, { label, onAction: () => window.open(href, "_blank", "noopener,noreferrer") }),

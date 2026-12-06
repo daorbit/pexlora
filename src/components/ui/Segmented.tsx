@@ -16,6 +16,7 @@ type SegmentedProps<T extends string> = {
   disabled?: boolean;
   size?: "sm" | "md";
   layout?: "track" | "chips";
+  stretch?: boolean;
   className?: string;
 };
 
@@ -27,12 +28,17 @@ export function Segmented<T extends string>({
   disabled,
   size = "md",
   layout = "track",
+  stretch = false,
   className,
 }: SegmentedProps<T>) {
   const chips = layout === "chips";
 
   return (
-    <div role="radiogroup" aria-label={label} className={cn(chips ? segmentedChipsTrack : segmentedTrack, className)}>
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={cn(chips ? segmentedChipsTrack : segmentedTrack, stretch && "flex w-full", className)}
+    >
       {options.map((option) => (
         <button
           key={option.value}
@@ -41,7 +47,10 @@ export function Segmented<T extends string>({
           aria-checked={option.value === value}
           disabled={disabled}
           onClick={() => onChange(option.value)}
-          className={chips ? segmentedChip(option.value === value) : segmentedItem(option.value === value, size)}
+          className={cn(
+            chips ? segmentedChip(option.value === value) : segmentedItem(option.value === value, size),
+            stretch && "min-w-0 flex-1 px-2",
+          )}
         >
           {option.label}
         </button>

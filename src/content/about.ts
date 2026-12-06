@@ -7,7 +7,7 @@ import type { LegalSection } from "@/content/legal/types";
 const { name } = siteConfig;
 
 export const aboutCopy = {
-  metaTitle: `About ${name}`,
+  metaTitle: "About Us: Free, Private File Tools",
   description: `${name} is a free toolkit for removing photo metadata and working with images, PDFs and documents, built by ${company.legalName} in ${company.country}.`,
   eyebrow: "About",
   title: "Free file tools that",

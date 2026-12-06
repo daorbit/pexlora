@@ -18,6 +18,7 @@ export const RATE_LIMITS = {
   urlImport: { limit: 20, windowSeconds: MINUTE },
   createOrder: { limit: 10, windowSeconds: HOUR },
   review: { limit: 10, windowSeconds: HOUR },
+  feedback: { limit: 5, windowSeconds: HOUR },
   verifyPayment: { limit: 30, windowSeconds: HOUR },
 } satisfies Record<string, RateLimitRule>;
 

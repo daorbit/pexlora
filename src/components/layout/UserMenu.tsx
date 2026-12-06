@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils/cn";
 import { UserAvatar } from "@/components/ui/UserAvatar";
 import { ProGem } from "@/components/plan/ProGem";
 import { SignOutMenuItem } from "@/components/auth/SignOutMenuItem";
+import { FeedbackButton } from "@/components/user-feedback/FeedbackButton";
 
 type UserMenuProps = { name: string; email: string; avatarUrl?: string; plan: ActivePlan | null };
 
@@ -68,6 +69,12 @@ export function UserMenu({ name, email, avatarUrl, plan }: UserMenuProps) {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <FeedbackButton
+                    onOpen={hide}
+                    className={cn(itemClass, "text-foreground hover:bg-fill focus-visible:bg-fill [&>svg]:text-secondary")}
+                  />
+                </li>
               </ul>
               <div className="my-1.5 h-px bg-separator" aria-hidden />
               <SignOutMenuItem className={itemClass} confirmClassName="px-2.5 pt-1 pb-1.5" />

@@ -5,6 +5,7 @@ import { AnalyticsScript } from "@/components/layout/AnalyticsScript";
 import { BlockingScript } from "@/components/layout/BlockingScript";
 import { GoogleTagManager } from "@/components/layout/GoogleTagManager";
 import { ConfettiHost } from "@/components/ui/ConfettiHost";
+import { FeedbackHost } from "@/components/user-feedback/FeedbackHost";
 import { Toaster } from "@/components/ui/Toaster";
 import { ConnectionToasts } from "@/components/layout/ConnectionToasts";
 import { ServiceWorkerRegistrar } from "@/components/layout/ServiceWorkerRegistrar";
@@ -89,6 +90,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Toaster />
         </Suspense>
         <ConfettiHost />
+        <Suspense fallback={null}>
+          <FeedbackHost />
+        </Suspense>
         <ConnectionToasts />
         <ServiceWorkerRegistrar />
         <GoogleTranslate />

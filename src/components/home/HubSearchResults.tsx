@@ -1,7 +1,9 @@
 import { SearchX } from "lucide-react";
 import type { HubItem } from "@/config/tool-hub";
+import { feedbackCopy } from "@/content/feedback";
 import { hubSearchCopy } from "@/content/tool-finder";
-import { Button } from "@/components/ui/Button";
+import { Button, buttonClasses } from "@/components/ui/Button";
+import { FeedbackButton } from "@/components/user-feedback/FeedbackButton";
 import { HubTileList } from "@/components/home/HubTileList";
 
 type HubSearchResultsProps = { query: string; results: HubItem[]; onClear: () => void };
@@ -21,9 +23,17 @@ export function HubSearchResults({ query, results, onClear }: HubSearchResultsPr
           </p>
           <p className="text-[13px] leading-relaxed text-secondary">{hubSearchCopy.noResultsHint}</p>
         </div>
-        <Button variant="secondary" size="md" onClick={onClear}>
-          {hubSearchCopy.clear}
-        </Button>
+        <div className="flex flex-wrap justify-center gap-2">
+          <FeedbackButton
+            kind="tool"
+            message={feedbackCopy.requestToolPrefill(query.trim())}
+            label={feedbackCopy.requestTool}
+            className={buttonClasses({ variant: "primary", size: "md" })}
+          />
+          <Button variant="secondary" size="md" onClick={onClear}>
+            {hubSearchCopy.clear}
+          </Button>
+        </div>
       </div>
     );
   }

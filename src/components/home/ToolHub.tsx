@@ -22,37 +22,43 @@ export function ToolHub() {
   const search = useHubSearch();
   const items = filter === "all" ? hubItems : hubItems.filter((item) => item.category === filter);
 
+  const chooseFilter = (value: Filter) => {
+    search.clear();
+    setFilter(value);
+  };
+
   return (
     <div className="flex flex-col items-center gap-4 sm:gap-8">
-      <SearchInput
-        size="lg"
-        value={search.query}
-        onChange={search.setQuery}
-        label={hubSearchCopy.label}
-        placeholder={hubSearchCopy.placeholder}
-        className="w-full max-w-2xl"
-      />
+      <div className="flex w-full items-center gap-2 sm:gap-4 lg:justify-between">
+        <SelectSheet<Filter>
+          label={hubCopy.filterShortLabel}
+          value={filter}
+          options={filterOptions}
+          onChange={chooseFilter}
+          closeLabel={hubCopy.filterClose}
+          className="h-11 w-auto max-w-[48%] shrink-0 gap-2 px-3 lg:hidden"
+        />
+        <Segmented<Filter>
+          label={hubCopy.filterLabel}
+          value={filter}
+          options={filterOptions}
+          onChange={chooseFilter}
+          layout="chips"
+          className="max-lg:hidden"
+        />
+        <SearchInput
+          value={search.query}
+          onChange={search.setQuery}
+          label={hubSearchCopy.label}
+          placeholder={hubSearchCopy.placeholder}
+          className="h-11 min-w-0 flex-1 bg-surface lg:max-w-72 lg:flex-none lg:basis-72"
+        />
+      </div>
       {search.searching ? (
         <HubSearchResults query={search.query} results={search.results} onClear={search.clear} />
       ) : (
         <>
-          <SavedToolsStrip />
-          <SelectSheet<Filter>
-            label={hubCopy.filterShortLabel}
-            value={filter}
-            options={filterOptions}
-            onChange={setFilter}
-            closeLabel={hubCopy.filterClose}
-            className="sm:hidden"
-          />
-          <Segmented<Filter>
-            label={hubCopy.filterLabel}
-            value={filter}
-            options={filterOptions}
-            onChange={setFilter}
-            layout="chips"
-            className="max-sm:hidden"
-          />
+          {filter === "all" && <SavedToolsStrip />}
           <HubTileList key={filter} items={items} />
         </>
       )}

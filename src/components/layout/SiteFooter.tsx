@@ -7,6 +7,7 @@ import { FooterColumn } from "@/components/layout/FooterColumn";
 import { Logo } from "@/components/layout/Logo";
 import { HousePromoCard } from "@/components/promo/HousePromoCard";
 import { LanguageMenu } from "@/components/language/LanguageMenu";
+import { FeedbackButton } from "@/components/user-feedback/FeedbackButton";
 import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
 import { housePromos } from "@/config/house-promos";
 
@@ -73,6 +74,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <FeedbackButton className="rounded-lg text-[13px] font-medium text-secondary transition-colors hover:text-foreground" />
           <LanguageMenu className="-ml-2.5" />
           <div className="flex items-center gap-3">
             <span className="text-[13px] font-medium text-secondary">{footerCopy.darkMode}</span>

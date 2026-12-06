@@ -11,7 +11,7 @@ export const favoritesCopy = {
 
 export const hubSearchCopy = {
   label: "Search tools",
-  placeholder: "What do you want to do? Try “compress to 50 KB”",
+  placeholder: "Search tools, e.g. merge PDF",
   results: (count: number) => `${count} ${count === 1 ? "tool" : "tools"} found`,
   noResults: (query: string) => `No tools match “${query}”.`,
   noResultsHint: "Try a file type like PDF or HEIC, or an action like compress, crop or merge.",

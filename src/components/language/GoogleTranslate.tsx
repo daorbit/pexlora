@@ -2,7 +2,10 @@
 
 import { useEffect } from "react";
 import { DEFAULT_LANGUAGE, languages } from "@/config/languages";
-import { readTranslateLanguage } from "@/lib/translate/googtrans";
+import { languageCopy } from "@/content/language";
+import { toast } from "@/lib/toast/store";
+import { applyBrowserLanguage } from "@/lib/translate/auto-language";
+import { readTranslateLanguage, setTranslateLanguage } from "@/lib/translate/googtrans";
 import { patchDomForTranslate } from "@/lib/translate/patch-dom";
 
 const ELEMENT_ID = "google_translate_element";
@@ -11,7 +14,13 @@ const SCRIPT_SRC = "https://translate.google.com/translate_a/element.js?cb=googl
 
 export function GoogleTranslate() {
   useEffect(() => {
+    const auto = applyBrowserLanguage();
     if (readTranslateLanguage() === DEFAULT_LANGUAGE || document.getElementById(SCRIPT_ID)) return;
+    if (auto) {
+      toast.action(languageCopy.autoTranslated(auto.native), languageCopy.showEnglish, () =>
+        setTranslateLanguage(DEFAULT_LANGUAGE),
+      );
+    }
 
     patchDomForTranslate();
     window.googleTranslateElementInit = () => {

@@ -1,7 +1,10 @@
 import { SearchX } from "lucide-react";
 import type { DashboardNavItem } from "@/config/dashboard";
 import { shellCopy } from "@/content/dashboard";
+import { feedbackCopy } from "@/content/feedback";
+import { buttonClasses } from "@/components/ui/Button";
 import { NavIcon } from "@/components/dashboard/NavIcon";
+import { FeedbackButton } from "@/components/user-feedback/FeedbackButton";
 
 const SUGGESTION_COUNT = 4;
 
@@ -9,9 +12,10 @@ type SearchEmptyStateProps = {
   query: string;
   items: DashboardNavItem[];
   onSelect: (item: DashboardNavItem) => void;
+  onRequest?: () => void;
 };
 
-export function SearchEmptyState({ query, items, onSelect }: SearchEmptyStateProps) {
+export function SearchEmptyState({ query, items, onSelect, onRequest }: SearchEmptyStateProps) {
   const suggestions = items.filter((item) => item.iconSrc).slice(0, SUGGESTION_COUNT);
 
   return (
@@ -26,6 +30,13 @@ export function SearchEmptyState({ query, items, onSelect }: SearchEmptyStatePro
         </p>
         <p className="text-[13px] leading-relaxed text-secondary">{shellCopy.noResultsHint}</p>
       </div>
+      <FeedbackButton
+        kind="tool"
+        message={feedbackCopy.requestToolPrefill(query.trim())}
+        label={feedbackCopy.requestTool}
+        onOpen={onRequest}
+        className={buttonClasses({ variant: "secondary", size: "md" })}
+      />
       {suggestions.length > 0 && (
         <div className="flex w-full flex-col gap-2">
           <span className="text-[11px] font-semibold tracking-[0.12em] text-tertiary uppercase">{shellCopy.popularTools}</span>

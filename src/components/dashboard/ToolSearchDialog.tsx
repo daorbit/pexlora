@@ -106,7 +106,7 @@ export function ToolSearchDialog({ onClose, items = dashboardSearchItems }: Tool
         {ordered.length > 0 ? (
           <SearchResults id={listId} groups={grouped} active={active} listRef={listRef} optionId={optionId} onHover={setActive} onSelect={go} />
         ) : (
-          <SearchEmptyState query={query} items={items} onSelect={go} />
+          <SearchEmptyState query={query} items={items} onSelect={go} onRequest={onClose} />
         )}
         <SearchFooter count={ordered.length} />
       </div>

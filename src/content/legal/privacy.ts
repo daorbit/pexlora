@@ -105,11 +105,15 @@ export const privacyPolicy: LegalDocument = {
     },
     {
       id: "ratings",
-      heading: "Ratings and comments",
+      heading: "Ratings, comments and feedback",
       blocks: [
         {
           type: "p",
           text: "After you use a tool you can rate it. If you do, we keep the star rating, the tool, the time and, if you add them, your comment and name. Ratings aren't linked to your account. Your comment is shown on the site only if you tick the box that allows it. Email us to have a comment removed.",
+        },
+        {
+          type: "p",
+          text: "If you send feedback, we keep your message, its type, the page you were on (without any query string), the time, your email if you add one and, if you're signed in, your account. Feedback is never shown on the site. We use the email only to reply to that message. Email us to have your feedback deleted.",
         },
         {
           type: "p",

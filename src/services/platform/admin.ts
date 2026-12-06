@@ -2,12 +2,14 @@ import "server-only";
 import { revalidateTag } from "next/cache";
 import { AI_DAILY_LIMITS, DAILY_LIMITS } from "@/config/limits";
 import { PRO_LIMITS } from "@/config/plans";
+import { ADMIN_FEEDBACK_FILTERS, type AdminFeedbackFilter } from "@/config/feedback";
 import { ADMIN_REVIEW_FILTERS, type AdminReviewFilter } from "@/config/reviews";
 import { SOCIAL_PROOF_TAG } from "@/config/social-proof";
 import { ApiError } from "@/lib/api/errors";
 import { hasProPerks } from "@/lib/auth/roles";
 import { perksFor } from "@/lib/plan/perks";
 import { limitsSchema, roleSchema } from "@/lib/validations/admin";
+import { feedbackIdsSchema, feedbackStatusSchema } from "@/lib/validations/feedback";
 import { reviewIdsSchema, reviewIntentSchema } from "@/lib/validations/reviews";
 import {
   deleteUserAccount,
@@ -20,6 +22,12 @@ import {
   setUserStatus,
   type AdminUser,
 } from "@/services/admin.service";
+import {
+  countAdminFeedback,
+  deleteFeedback,
+  listAdminFeedback,
+  setFeedbackStatus,
+} from "@/services/feedback.service";
 import { countAdminReviews, listAdminReviews, moderateReviews } from "@/services/review.service";
 
 type Body = Record<string, unknown>;
@@ -111,6 +119,27 @@ function reviewFilter(value: string | null): AdminReviewFilter {
 export async function reviewsPage(url: URL) {
   const [page, counts] = await Promise.all([listAdminReviews({ filter: reviewFilter(url.searchParams.get("filter")), page: pageOf(url) }), countAdminReviews()]);
   return { ...page, counts };
+}
+
+function feedbackFilter(value: string | null): AdminFeedbackFilter {
+  return ADMIN_FEEDBACK_FILTERS.find((filter) => filter === value) ?? "all";
+}
+
+export async function feedbackPage(url: URL) {
+  const [page, counts] = await Promise.all([
+    listAdminFeedback({ filter: feedbackFilter(url.searchParams.get("filter")), page: pageOf(url) }),
+    countAdminFeedback(),
+  ]);
+  return { ...page, counts };
+}
+
+export async function updateFeedback(body: Body) {
+  const ids = feedbackIdsSchema.safeParse(body.ids);
+  if (!ids.success) throw new ApiError("choose feedback to update");
+  if (body.intent === "delete") return { changed: await deleteFeedback(ids.data), intent: "delete" };
+  const status = feedbackStatusSchema.safeParse(body.intent);
+  if (!status.success) throw new ApiError("intent must be new, done or delete");
+  return { changed: await setFeedbackStatus(ids.data, status.data), intent: status.data };
 }
 
 export async function moderate(body: Body) {
