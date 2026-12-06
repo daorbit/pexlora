@@ -4,10 +4,11 @@ import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { showFlashToast } from "@/hooks/useFlashToast";
 import { initGoogleIdentity, onGooglePromptSignIn } from "@/lib/google-identity/identity";
+import { onPageLoaded } from "@/lib/utils/on-page-loaded";
 
 let started = false;
 
-export function useGoogleOneTap(scriptReady: boolean) {
+export function useGoogleOneTap() {
   const router = useRouter();
 
   useEffect(() => {
@@ -18,13 +19,14 @@ export function useGoogleOneTap(scriptReady: boolean) {
   }, [router]);
 
   useEffect(() => {
-    if (!scriptReady || started) return;
-    started = true;
-
-    initGoogleIdentity()
-      .then((identity) => identity.prompt())
-      .catch(() => {
-        started = false;
-      });
-  }, [scriptReady]);
+    if (started) return;
+    return onPageLoaded(() => {
+      started = true;
+      initGoogleIdentity()
+        .then((identity) => identity.prompt())
+        .catch(() => {
+          started = false;
+        });
+    });
+  }, []);
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { googleAuth } from "@/config/google-auth";
 import { armGoogleButton, getGoogleBusy, initGoogleIdentity, subscribeGoogleBusy } from "@/lib/google-identity/identity";
+import { onPageLoaded } from "@/lib/utils/on-page-loaded";
 
 const notBusy = () => false;
 
@@ -22,18 +23,16 @@ export function useGoogleIdentityButton<T extends HTMLElement>(target: string) {
   useEffect(() => {
     if (!googleAuth.clientId) return;
     let active = true;
-    const start = () => {
+    const stop = onPageLoaded(() => {
       initGoogleIdentity()
         .then((loaded) => {
           if (active) setIdentity(loaded);
         })
         .catch(() => undefined);
-    };
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
+    });
     return () => {
       active = false;
-      window.removeEventListener("load", start);
+      stop();
     };
   }, []);
 
