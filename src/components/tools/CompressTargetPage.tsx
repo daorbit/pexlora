@@ -53,7 +53,7 @@ export function CompressTargetPage({ target }: { target: CompressTarget }) {
       <CompressTargetLinksSection current={target.slug} />
       <ToolFactsSection name={name} description={description} path={path} rows={workspaceToolFacts("compress-image")} />
       <FaqSection items={faqs} />
-      <ToolPostsSection tool="compress-image" />
+      <ToolPostsSection tool="compress-image" page="compress-to-size" />
       <RelatedToolsSection pages={seoPagesBySlug(compressTargetGuides)} />
       <MoreToolsSection current={compressTargetHubKey} />
       <AccountBand />

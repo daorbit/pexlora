@@ -37,7 +37,7 @@ export function SeoToolPage({ page }: { page: SeoPage }) {
       <ChecklistSection eyebrow={page.list.eyebrow} title={page.list.title} items={page.list.items} />
       <ToolFactsSection name={page.name} description={page.description} path={seoPagePath(page)} rows={workspaceToolFacts(page.tool, page.kinds)} />
       <FaqSection items={page.faqs} />
-      <ToolPostsSection tool={page.tool} />
+      <ToolPostsSection tool={page.tool} page={page.slug} />
       <RelatedToolsSection leading={toolItem(page.tool)} pages={relatedSeoPages(page)} />
       <AccountBand />
     </>

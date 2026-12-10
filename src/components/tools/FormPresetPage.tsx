@@ -56,7 +56,7 @@ export function FormPresetPage({ preset }: { preset: FormPreset }) {
       <FormPresetLinksSection current={preset.slug} />
       <ToolFactsSection name={name} description={description} path={path} rows={workspaceToolFacts("form-photo")} />
       <FaqSection items={faqs} />
-      <ToolPostsSection tool="form-photo" />
+      <ToolPostsSection tool="form-photo" page={preset.slug} />
       <RelatedToolsSection pages={seoPagesBySlug(formPresetGuides)} />
       <MoreToolsSection current="form-photo" />
       <AccountBand />

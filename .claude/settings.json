@@ -15,7 +15,11 @@
       "Bash(curl -s https://pexlora.daorbit.in/sitemap.xml)",
       "mcp__claude_ai_Vercel__get_bulk_availability",
       "mcp__claude_ai_Vercel__get_bulk_price",
-      "mcp__claude_ai_Vercel__search_vercel_documentation"
+      "mcp__claude_ai_Vercel__search_vercel_documentation",
+      "mcp__claude_ai_DA_CMS__get_writing_guide",
+      "mcp__claude_ai_DA_CMS__get_workspace_context",
+      "mcp__claude_ai_DA_CMS__generate_image",
+      "mcp__claude_ai_DA_CMS__create_page"
     ]
   }
 }
