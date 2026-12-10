@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__claude_ai_Analytics__auth_status",
+      "mcp__claude_ai_Analytics__list_workspaces",
+      "mcp__claude_ai_Analytics__get_playbook",
+      "mcp__claude_ai_Analytics__run_search_console_query",
+      "mcp__claude_ai_Analytics__inspect_url",
+      "mcp__claude_ai_DA_CMS__list_pages",
+      "mcp__claude_ai_DA_CMS__get_page",
+      "mcp__claude_ai_DA_CMS__update_page",
+      "Bash(node -e 'require\\(\"./blog-pages.json\"\\).filter\\(r=>!r.heroAlt\\).forEach\\(r=>console.log\\(r.id,r.slug,r.hero\\)\\)')",
+      "ClaudeInChromeDomain(pagespeed.web.dev)",
+      "ClaudeInChromeDomain(pexlora.daorbit.in)",
+      "Bash(curl -s https://pexlora.daorbit.in/sitemap.xml)",
+      "mcp__claude_ai_Vercel__get_bulk_availability",
+      "mcp__claude_ai_Vercel__get_bulk_price",
+      "mcp__claude_ai_Vercel__search_vercel_documentation"
+    ]
+  }
+}

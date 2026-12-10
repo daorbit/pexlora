@@ -22,11 +22,11 @@ export function PostHeader({ post }: { post: Post }) {
           ))}
         </div>
       )}
-      <h1 className="text-[28px] leading-[1.1] font-bold tracking-[-0.035em] motion-safe:animate-fade-up sm:text-[50px] sm:leading-[1.05]">
+      <h1 className="text-[28px] leading-[1.1] font-bold tracking-[-0.035em] motion-safe:animate-rise sm:text-[50px] sm:leading-[1.05]">
         {post.title}
       </h1>
       {post.description && (
-        <p className="max-w-2xl text-[15.5px] leading-relaxed text-secondary motion-safe:animate-fade-up motion-safe:[animation-delay:80ms] sm:text-[19px]">
+        <p className="max-w-2xl text-[15.5px] leading-relaxed text-secondary motion-safe:animate-rise sm:text-[19px]">
           {post.description}
         </p>
       )}

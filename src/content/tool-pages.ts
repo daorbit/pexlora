@@ -126,9 +126,9 @@ export const toolPageCopy = {
   compressTargetHeadline: (size: string) => `Compress images to ${size}.`,
   compressTargetDescription: (size: string) =>
     `Get any photo under ${size} for job portals, exam forms and ID uploads. Quality is lowered only as much as needed, and every metadata tag is removed.`,
-  compressTargetTitle: (size: string) => `Compress Image to ${size}: Free Photo Size Converter`,
+  compressTargetTitle: (size: string) => `Compress Image to ${size}: Free JPG & Photo Reducer`,
   compressTargetMetaDescription: (size: string) =>
-    `Convert any photo to under ${size} online for free. JPG, PNG, WebP and iPhone HEIC, on phone or PC, many at once, metadata removed. No sign-up.`,
+    `Reduce any photo or JPG to under ${size} in seconds, free. See the width and height that fit ${size} for exam, job and ID forms. Phone or PC, no sign-up.`,
   compressTargetKeywords: (size: string, slug: string) => [
     `compress image to ${size}`,
     `image to ${size} converter`,

@@ -7,7 +7,7 @@ export function BlogHeader() {
     <header className="flex flex-col gap-3 sm:gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
       <div className="flex flex-col items-start gap-3 sm:gap-4">
         <Eyebrow>{blogCopy.eyebrow}</Eyebrow>
-        <h1 className="max-w-3xl text-[30px] leading-[1.08] font-bold tracking-[-0.035em] motion-safe:animate-fade-up sm:text-[56px] sm:leading-[1.05]">
+        <h1 className="max-w-3xl text-[30px] leading-[1.08] font-bold tracking-[-0.035em] motion-safe:animate-rise sm:text-[56px] sm:leading-[1.05]">
           {blogCopy.headline} <Highlight>{blogCopy.headlineMarker}</Highlight>
         </h1>
       </div>
