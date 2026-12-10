@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type DragEvent } from "react";
 
-export function useFileDrop(onFiles: (files: File[]) => void, enabled = true) {
+export function useFileDrop(onFiles: (files: File[]) => void, enabled = true, listenPaste = true) {
   const [isDragging, setIsDragging] = useState(false);
   const depth = useRef(0);
 
@@ -36,14 +36,14 @@ export function useFileDrop(onFiles: (files: File[]) => void, enabled = true) {
   );
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || !listenPaste) return;
     const onPaste = (event: ClipboardEvent) => {
       const files = Array.from(event.clipboardData?.files ?? []);
       if (files.length) onFiles(files);
     };
     window.addEventListener("paste", onPaste);
     return () => window.removeEventListener("paste", onPaste);
-  }, [enabled, onFiles]);
+  }, [enabled, listenPaste, onFiles]);
 
   return { isDragging, dropProps: { onDragEnter, onDragLeave, onDragOver, onDrop } };
 }

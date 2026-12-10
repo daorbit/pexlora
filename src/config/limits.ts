@@ -28,6 +28,12 @@ export const COMPRESS_TARGET_KB_RANGE = { min: 5, max: 4096 } as const;
 
 export const FORM_PHOTO_KB_RANGE = { min: 2, max: 2048 } as const;
 
+export const FORM_KIT_NOTICE_LIMITS = { minCharacters: 40, maxCharacters: 6000 } as const;
+
+export const FORM_KIT_MAX_UPLOADS = 6;
+
+export const FORM_KIT_DECLARATION_MAX_CHARACTERS = 1200;
+
 export const DPI_RANGE = { min: 10, max: 2400 } as const;
 
 export const ZIP_MAX_TOTAL_MB = 500;

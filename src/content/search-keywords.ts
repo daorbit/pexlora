@@ -47,6 +47,25 @@ export const toolKeywords: Record<string, string[]> = {
   "zip-files": ["compress files", "create zip", "archive", "zip folder"],
   "unzip-files": ["extract zip", "open zip", "unpack", "unzip"],
   "svg-preview": ["svg viewer", "svg optimizer", "svg to jsx", "edit svg"],
+  "form-kit": [
+    "exam form photo",
+    "photo and signature size",
+    "ibps photo signature",
+    "thumb impression",
+    "handwritten declaration",
+    "form ke liye photo",
+    "photo signature kaise upload kare",
+    "notice size",
+  ],
+  "exam-photo-checker": [
+    "photo rejected",
+    "check photo size",
+    "signature not valid",
+    "photo kb check",
+    "photo sahi hai ya nahi",
+    "form photo check",
+    "is my photo ok",
+  ],
 };
 
 export const searchSynonyms: Record<string, string[]> = {

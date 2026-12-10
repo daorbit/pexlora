@@ -233,6 +233,25 @@ export const utilityToolKeywords: Record<UtilityToolSlug, string[]> = {
     "svg to base64",
     "svg to css background",
   ],
+  "form-kit": [
+    "exam form photo and signature resizer",
+    "photo and signature size for online form",
+    "resize photo signature thumb impression",
+    "handwritten declaration size",
+    "ibps photo signature thumb declaration",
+    "photo signature size as per notice",
+    "form ke liye photo signature size",
+    "फोटो और सिग्नेचर का साइज",
+  ],
+  "exam-photo-checker": [
+    "exam photo checker",
+    "check photo size for online form",
+    "photo rejected in online form",
+    "signature not valid online form",
+    "check photo kb size",
+    "photo sahi size me hai ya nahi",
+    "फोटो का साइज चेक करें",
+  ],
 };
 
 export const compressTargetLocalKeywords = (size: string, slug: string) => [

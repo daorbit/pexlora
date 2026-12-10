@@ -1,3 +1,4 @@
+import { AI_NAME } from "@/config/brand";
 import type { UtilityToolSlug } from "@/config/utility-tools";
 import { ZIP_MAX_TOTAL_MB } from "@/config/limits";
 import type { MaskStyle, PiiKind } from "@/lib/utility/pii-redact";
@@ -10,6 +11,8 @@ export const utilityTitles: Record<UtilityToolSlug, string> = {
   "zip-files": "ZIP Files Online Free: Make a ZIP",
   "unzip-files": "Unzip Files Online Free: Open a ZIP",
   "svg-preview": "SVG Viewer: Preview, Edit & Convert SVG Free",
+  "form-kit": "Exam Form Kit: Photo & Signature Size from Notice",
+  "exam-photo-checker": "Exam Photo Checker: Is Your Photo Form-Ready?",
 };
 
 export const utilityShortLabels: Record<UtilityToolSlug, string> = {
@@ -18,6 +21,8 @@ export const utilityShortLabels: Record<UtilityToolSlug, string> = {
   "zip-files": "ZIP",
   "unzip-files": "Unzip",
   "svg-preview": "SVG",
+  "form-kit": "Form Kit",
+  "exam-photo-checker": "Check",
 };
 
 export const linkCleanerCopy = {
@@ -265,6 +270,62 @@ export const utilityFaqs: Record<UtilityToolSlug, Faq[]> = {
     },
     inBrowser,
   ],
+  "form-kit": [
+    {
+      question: "How does the Form Kit work?",
+      answer: `Paste the part of the notice that lists the photo and signature rules. ${AI_NAME} reads the pixel sizes and KB limits for each upload, you check the numbers, then add a file to each card. Every file is cropped to the exact size and saved as the best-quality JPG inside the KB range.`,
+    },
+    {
+      question: "Which uploads can it prepare?",
+      answer:
+        "Photo, signature, left thumb impression and handwritten declaration, up to six uploads from one notice. If the notice includes the declaration text, you can copy it and write it out by hand.",
+    },
+    {
+      question: "Are my photos uploaded?",
+      answer: `No. Only the notice text you paste goes to ${AI_NAME}. Your photos are resized in your browser and never leave your device. The saved JPGs have no EXIF or GPS data inside.`,
+    },
+    {
+      question: "Can I trust the sizes it reads?",
+      answer:
+        "Check them. AI can misread a notice, and rules change between years, so every number stays editable. Compare the table with the official notice before you submit, and change anything that differs.",
+    },
+    {
+      question: "What do the checks mean?",
+      answer:
+        "Each file is checked for the exact size, a file size inside the KB range, a light background for photos, and dark ink on light paper for signatures, thumbs and declarations. The checks are a quick guide, not a guarantee that a form will accept the file.",
+    },
+    {
+      question: "What if my exam is already listed?",
+      answer:
+        "Pick it under Or start from an exam to load the common sizes for that exam without using AI. Check the latest notice anyway, since sizes change.",
+    },
+  ],
+  "exam-photo-checker": [
+    {
+      question: "What does the photo checker look at?",
+      answer:
+        "The pixel size, the file size in KB, whether it's a JPG, and the tones: a light background for photos, and dark ink on light paper for signatures, thumb impressions and declarations.",
+    },
+    {
+      question: "Why was my photo rejected by the form?",
+      answer:
+        "Most rejections come from a file over the KB limit, the wrong pixel size, a PNG or HEIC file where JPG is asked for, or a dark or busy background. Add your photo here, set the numbers from the notice, and every problem is listed.",
+    },
+    {
+      question: "What does Fix It do?",
+      answer:
+        "It crops a copy to the exact size from the centre and saves the best-quality JPG inside the KB range, then checks the copy again. Your original isn't changed. It can't fix a dark background or faint ink; retake the photo for those.",
+    },
+    {
+      question: "Does a green result mean the form will accept it?",
+      answer:
+        "No. The checks cover size, type and tone only. Rules change between years, so compare the numbers with the latest notice, and some exams now ask for a live photo taken on their own site.",
+    },
+    {
+      question: "Is my photo uploaded?",
+      answer: "No. The photo is checked and fixed in your browser and never leaves your device. Checking is free; each fixed copy counts as one file in your daily limit.",
+    },
+  ],
 };
 
 export const utilityRelatedGuides: Record<UtilityToolSlug, string[]> = {
@@ -273,4 +334,6 @@ export const utilityRelatedGuides: Record<UtilityToolSlug, string[]> = {
   "zip-files": ["remove-exif-data", "remove-gps-from-photo", "exif-viewer", "remove-location-from-iphone-photos"],
   "unzip-files": ["exif-viewer", "remove-exif-data", "remove-gps-from-photo", "remove-location-from-iphone-photos"],
   "svg-preview": ["exif-viewer", "remove-exif-data", "remove-c2pa-content-credentials", "ai-metadata-checker"],
+  "form-kit": ["remove-exif-data", "remove-gps-from-photo", "exif-viewer", "remove-location-from-iphone-photos"],
+  "exam-photo-checker": ["exif-viewer", "remove-exif-data", "remove-gps-from-photo", "remove-location-from-iphone-photos"],
 };

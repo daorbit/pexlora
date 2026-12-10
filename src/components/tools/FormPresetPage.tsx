@@ -14,6 +14,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { GuideSection } from "@/components/tools/GuideSection";
 import { FormPresetLinksSection } from "@/components/tools/FormPresetLinksSection";
 import { MoreToolsSection } from "@/components/tools/MoreToolsSection";
+import { PhotoCheckerLink } from "@/components/tools/PhotoCheckerLink";
 import { RelatedToolsSection } from "@/components/tools/RelatedToolsSection";
 import { SeoStepsSection } from "@/components/tools/SeoStepsSection";
 import { ToolPostsSection } from "@/components/tools/ToolPostsSection";
@@ -42,6 +43,7 @@ export function FormPresetPage({ preset }: { preset: FormPreset }) {
         description={description}
         tool="form-photo"
         initialOptions={{ form: formPresetOptions(preset) }}
+        after={<PhotoCheckerLink preset={preset} />}
       />
       <SeoStepsSection title={formPresetCopy.stepsTitle(preset)} steps={formPresetSteps(preset)} />
       <FactsSection

@@ -1,7 +1,9 @@
-import { FileArchive, FileCode2, FolderOpen, Link2Off, ShieldCheck, type LucideIcon } from "lucide-react";
+import { FileArchive, FileCode2, FolderOpen, IdCard, Link2Off, ScanFace, ShieldCheck, type LucideIcon } from "lucide-react";
+import { AI_NAME } from "@/config/brand";
 import { routes } from "@/config/site";
+import type { ToolCategory } from "@/config/tools";
 
-export type UtilityToolSlug = "link-cleaner" | "remove-personal-info" | "zip-files" | "unzip-files" | "svg-preview";
+export type UtilityToolSlug = "link-cleaner" | "remove-personal-info" | "zip-files" | "unzip-files" | "svg-preview" | "form-kit" | "exam-photo-checker";
 
 export type UtilityTool = {
   slug: UtilityToolSlug;
@@ -12,6 +14,8 @@ export type UtilityTool = {
   headline: string;
   description: string;
   icon: LucideIcon;
+  category?: ToolCategory;
+  after?: string;
 };
 
 export const utilityTools: UtilityTool[] = [
@@ -68,7 +72,34 @@ export const utilityTools: UtilityTool[] = [
     description:
       "Free SVG viewer and editor. Open an SVG file or paste code to see it live, optimize it, change colours, and convert SVG to React, JSX, PNG or a data URI.",
   },
+  {
+    slug: "form-kit",
+    href: routes.formKit,
+    dashboardHref: routes.dashboardFormKit,
+    icon: IdCard,
+    category: "image",
+    after: "form-photo",
+    name: "Exam Form Kit",
+    shortName: "Form Kit",
+    headline: "Paste the notice. Get every upload at the right size.",
+    description: `Paste the upload rules from an exam or job notice. ${AI_NAME} reads the sizes, then your photo, signature, thumb and declaration are resized on your device.`,
+  },
+  {
+    slug: "exam-photo-checker",
+    href: routes.photoChecker,
+    dashboardHref: routes.dashboardPhotoChecker,
+    icon: ScanFace,
+    category: "image",
+    after: "form-photo",
+    name: "Exam Photo Checker",
+    shortName: "Photo Checker",
+    headline: "Check your form photo before you upload it.",
+    description:
+      "See if a photo or signature fits an exam form: pixel size, KB, file type, background and ink. Fix it in one tap. Runs on your device.",
+  },
 ];
+
+export const utilityCategory = (tool: UtilityTool): ToolCategory => tool.category ?? "utility";
 
 export const utilityToolIconSrc = (slug: UtilityToolSlug) => `/icons/tools/${slug}.svg`;
 

@@ -2,7 +2,7 @@ import { History, LayoutGrid, Settings } from "lucide-react";
 import type { IconComponent } from "@/components/icons/types";
 import { routes } from "@/config/site";
 import { textToolIconSrc, textTools } from "@/config/text-tools";
-import { utilityToolIconSrc, utilityTools } from "@/config/utility-tools";
+import { utilityCategory, utilityToolIconSrc, utilityTools, type UtilityTool } from "@/config/utility-tools";
 import type { HubItem } from "@/config/tool-hub";
 import {
   toolCategories,
@@ -82,15 +82,19 @@ type DashboardTool = {
   href: string;
 };
 
+const utilityDashboardTool = (tool: UtilityTool): DashboardTool => ({
+  ...tool,
+  iconSrc: utilityToolIconSrc(tool.slug),
+  href: tool.dashboardHref,
+});
+
 function dashboardTools(category: ToolCategory): DashboardTool[] {
-  const tools = toolsInCategory(category).map((tool) => ({
-    ...tool,
-    iconSrc: toolIconSrc(tool.slug),
-    href: dashboardHrefs[tool.slug],
-  }));
-  if (category === "utility") {
-    return utilityTools.map((tool) => ({ ...tool, iconSrc: utilityToolIconSrc(tool.slug), href: tool.dashboardHref }));
-  }
+  const extras = utilityTools.filter((tool) => utilityCategory(tool) === category);
+  if (category === "utility") return extras.map(utilityDashboardTool);
+  const tools = toolsInCategory(category).flatMap((tool) => [
+    { ...tool, iconSrc: toolIconSrc(tool.slug), href: dashboardHrefs[tool.slug] },
+    ...extras.filter((extra) => extra.after === tool.slug).map(utilityDashboardTool),
+  ]);
   if (category !== "ai") return tools;
 
   return [

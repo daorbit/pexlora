@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { AI_TEXT_LIMITS } from "@/config/limits";
+import { AI_TEXT_LIMITS, FORM_KIT_NOTICE_LIMITS } from "@/config/limits";
 import { countWords } from "@/lib/ai/text-stats";
 import { HUMANIZE_STRENGTHS, HUMANIZE_TONES } from "@/lib/ai/types";
 
@@ -16,6 +16,14 @@ export const aiTextSchema = z.object({
 export const humanizeSchema = aiTextSchema.extend({
   tone: z.enum(HUMANIZE_TONES).default("natural"),
   strength: z.enum(HUMANIZE_STRENGTHS).default("balanced"),
+});
+
+export const formNoticeSchema = z.object({
+  notice: z
+    .string()
+    .trim()
+    .min(FORM_KIT_NOTICE_LIMITS.minCharacters, `Paste at least ${FORM_KIT_NOTICE_LIMITS.minCharacters} characters of the notice.`)
+    .max(FORM_KIT_NOTICE_LIMITS.maxCharacters, `Keep the notice under ${FORM_KIT_NOTICE_LIMITS.maxCharacters} characters.`),
 });
 
 export const metadataReportSchema = z.object({

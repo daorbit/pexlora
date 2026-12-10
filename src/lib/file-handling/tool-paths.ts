@@ -9,6 +9,7 @@ import { fileHandlingCopy, type HandlingPath } from "@/content/file-handling";
 export type HandledTool = { key: string; name: string; href: string; iconSrc: string; note?: string };
 
 const mixedNotes: Partial<Record<string, string>> = fileHandlingCopy.mixedNotes;
+const utilityNotes: Partial<Record<string, string>> = fileHandlingCopy.utilityNotes;
 
 export function pathOf(tool: WorkspaceTool): HandlingPath {
   if (tool.category === "ai") return "ai";
@@ -36,7 +37,8 @@ export function toolsByPath(): Record<HandlingPath, HandledTool[]> {
     });
   }
   for (const tool of utilityTools) {
-    groups.device.push({ key: tool.slug, name: tool.name, href: tool.href, iconSrc: utilityToolIconSrc(tool.slug) });
+    const note = utilityNotes[tool.slug];
+    groups[note ? "ai" : "device"].push({ key: tool.slug, name: tool.name, href: tool.href, iconSrc: utilityToolIconSrc(tool.slug), note });
   }
   for (const tool of textTools) {
     groups.ai.push({ key: tool.slug, name: tool.name, href: tool.href, iconSrc: textToolIconSrc(tool.slug) });

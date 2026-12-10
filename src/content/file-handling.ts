@@ -2,6 +2,7 @@ import { AI_NAME } from "@/config/brand";
 import { SERVER_IMAGE_SIZE_MB, SESSION_RETENTION_HOURS } from "@/config/limits";
 import { siteConfig } from "@/config/site";
 import type { WorkspaceToolSlug } from "@/config/tools";
+import type { UtilityToolSlug } from "@/config/utility-tools";
 
 const { name } = siteConfig;
 
@@ -49,6 +50,9 @@ export const fileHandlingCopy = {
     "compress-image": `Runs in your browser. If your browser can't handle the image, files up to ${SERVER_IMAGE_SIZE_MB} MB go through our server.`,
     "resize-image": `Runs in your browser. If your browser can't handle the image, files up to ${SERVER_IMAGE_SIZE_MB} MB go through our server.`,
   } satisfies Partial<Record<WorkspaceToolSlug, string>>,
+  utilityNotes: {
+    "form-kit": `Only the notice text you paste goes to ${AI_NAME}. Your photo, signature, thumb and declaration are resized in your browser.`,
+  } satisfies Partial<Record<UtilityToolSlug, string>>,
   extrasTitle: "Importing and saving",
   extras: [
     "Google Drive and Dropbox files are downloaded straight into your browser. Saving to Google Drive uploads from your browser to your Drive.",

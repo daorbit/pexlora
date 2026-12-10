@@ -197,6 +197,36 @@ export const toolFactsCopy = {
     highlight: "On your device",
     value: "Entirely in your browser. Nothing you paste or add is sent to our server.",
   } satisfies FactRow,
+  formKitPrice: {
+    label: "Price",
+    icon: "price",
+    highlight: "Free",
+    value: `Free. Reading a notice uses ${AI_NAME}: ${AI_DAILY_LIMITS.anonymous} reads a day without an account, ${AI_DAILY_LIMITS.user} with a free account. Each resized file counts towards the daily file limit (${DAILY_LIMITS.anonymous}, or ${DAILY_LIMITS.user} with an account).`,
+  } satisfies FactRow,
+  formKitProcessing: {
+    label: "Where it runs",
+    icon: "privacy",
+    highlight: "Photos stay on your device",
+    value: `Only the notice text you paste is sent to Cloudflare Workers AI for ${AI_NAME}. Your photo, signature, thumb and declaration are resized in your browser and never uploaded.`,
+  } satisfies FactRow,
+  formKitLimit: (characters: number): FactRow => ({
+    label: "Notice and photos",
+    icon: "size",
+    highlight: `${size("image")} photos`,
+    value: `Notices up to ${characters.toLocaleString("en-IN")} characters. Photos up to ${size("image")} each, in JPG, PNG, WebP or HEIC.`,
+  }),
+  checkerPrice: {
+    label: "Price",
+    icon: "price",
+    highlight: "Free",
+    value: `Free. Checking has no limit and needs no account. Each fixed copy counts towards the daily file limit (${DAILY_LIMITS.anonymous}, or ${DAILY_LIMITS.user} with an account).`,
+  } satisfies FactRow,
+  checkerLimit: {
+    label: "Photos",
+    icon: "size",
+    highlight: size("image"),
+    value: `JPG, PNG, WebP or HEIC up to ${size("image")}. Fixed copies are saved as JPG with no EXIF or GPS inside.`,
+  } satisfies FactRow,
   textLimit: (characters: number): FactRow => ({
     label: "Text length",
     icon: "text",

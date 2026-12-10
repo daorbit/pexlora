@@ -29,6 +29,18 @@ export const toolPostSlugs: Record<string, string[]> = {
     "pan-card-photo-signature-size",
     "join-photo-and-signature-one-image",
   ],
+  "form-kit": [
+    "pan-card-photo-signature-size",
+    "resize-signature-for-online-form",
+    "join-photo-and-signature-one-image",
+    "resize-photo-to-20kb",
+  ],
+  "exam-photo-checker": [
+    "resize-photo-to-20kb",
+    "resize-signature-for-online-form",
+    "ssc-upsc-live-photo-rules",
+    "pan-card-photo-signature-size",
+  ],
   "pan-card-photo": ["pan-card-photo-signature-size", "resize-photo-to-20kb", "what-is-dpi-72-vs-300"],
   "pan-card-signature": ["pan-card-photo-signature-size", "resize-signature-for-online-form", "what-is-dpi-72-vs-300"],
   "photo-signature": [

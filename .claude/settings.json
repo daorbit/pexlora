@@ -20,7 +20,16 @@
       "mcp__claude_ai_DA_CMS__get_workspace_context",
       "mcp__claude_ai_DA_CMS__generate_image",
       "mcp__claude_ai_DA_CMS__create_page",
-      "mcp__claude-artifacts__create_from_type"
+      "mcp__claude-artifacts__create_from_type",
+      "mcp__claude-artifacts__publish_files",
+      "mcp__claude-artifacts__read_artifact",
+      "WebFetch(domain:ccb5c680-ec9f-4761-86ac-e11ad3afdd89.frame.claudeusercontent.com)",
+      "ClaudeInChromeDomain(claude.ai)",
+      "PowerShell(npx eslint src/components/utility/form-kit; if \\($?\\) { \"LINT OK\" }; npx tsc --noEmit; if \\($?\\) { \"TSC OK\" })",
+      "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/components/utility src/components/ui/ChipButtons.tsx src/components/workspace/layouts src/hooks/usePhotoChecker.ts src/hooks/useFormKit.ts src/lib/form-kit src/content/photo-checker.ts src/config; if \\($?\\) { \"LINT OK\" })",
+      "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/hooks/usePhotoChecker.ts src/config/form-presets.ts src/components/utility/photo-checker; if \\($?\\) { \"LINT OK\" })",
+      "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/components/tools src/content/tool-pages.ts; if \\($?\\) { \"LINT OK\" })",
+      "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/components/utility src/components/workspace/SettingsPanel.tsx src/hooks src/lib/form-kit src/content/form-kit.ts src/content/photo-checker.ts src/config/form-presets.ts; if \\($?\\) { \"LINT OK\" })"
     ]
   }
 }

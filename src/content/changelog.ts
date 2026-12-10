@@ -22,6 +22,22 @@ export const changelogCopy = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-10",
+    title: "Exam Form Kit and Photo Checker",
+    changes: [
+      {
+        type: "new",
+        text: `Paste the upload rules from an exam notice and ${AI_NAME} reads the sizes. Then add your photo, signature, thumb and declaration and save them all at the right size.`,
+        href: routes.formKit,
+      },
+      {
+        type: "new",
+        text: "Exam Photo Checker: see if a photo or signature fits a form's size, KB, file type and background, then fix it in one tap.",
+        href: routes.photoChecker,
+      },
+    ],
+  },
+  {
     date: "2026-12-06",
     title: "Small things that save clicks",
     changes: [

@@ -1,6 +1,6 @@
 import "server-only";
 import { formatsOfKinds, type FileFormat, type FileKind } from "@/config/file-formats";
-import { SVG_PREVIEW_MAX_MB, UTILITY_TEXT_MAX_CHARACTERS, ZIP_MAX_TOTAL_MB } from "@/config/limits";
+import { FORM_KIT_NOTICE_LIMITS, SVG_PREVIEW_MAX_MB, UTILITY_TEXT_MAX_CHARACTERS, ZIP_MAX_TOTAL_MB } from "@/config/limits";
 import { getWorkspaceTool, type WorkspaceToolSlug } from "@/config/tools";
 import type { UtilityToolSlug } from "@/config/utility-tools";
 import { toolFactsCopy, type FactRow } from "@/content/facts";
@@ -49,8 +49,12 @@ const utilityLimits: Record<UtilityToolSlug, FactRow> = {
   "zip-files": toolFactsCopy.zipLimit(ZIP_MAX_TOTAL_MB),
   "unzip-files": toolFactsCopy.unzipLimit(ZIP_MAX_TOTAL_MB),
   "svg-preview": toolFactsCopy.svgLimit(SVG_PREVIEW_MAX_MB),
+  "form-kit": toolFactsCopy.formKitLimit(FORM_KIT_NOTICE_LIMITS.maxCharacters),
+  "exam-photo-checker": toolFactsCopy.checkerLimit,
 };
 
 export function utilityToolFacts(slug: UtilityToolSlug): FactRow[] {
+  if (slug === "form-kit") return [toolFactsCopy.formKitPrice, toolFactsCopy.formKitProcessing, utilityLimits[slug]];
+  if (slug === "exam-photo-checker") return [toolFactsCopy.checkerPrice, toolFactsCopy.utilityProcessing, utilityLimits[slug]];
   return [toolFactsCopy.utilityPrice, toolFactsCopy.utilityProcessing, utilityLimits[slug]];
 }

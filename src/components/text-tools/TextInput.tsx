@@ -4,6 +4,7 @@ import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { ClipboardPaste, X } from "lucide-react";
 import { textToolCopy } from "@/content/ai";
 import { countWords } from "@/lib/ai/text-stats";
+import { cn } from "@/lib/utils/cn";
 import { readClipboardText } from "@/lib/utils/text-actions";
 import { Button } from "@/components/ui/Button";
 import { TextPane } from "@/components/text-tools/TextPane";
@@ -17,6 +18,7 @@ type TextInputProps = {
   sampleText?: string;
   maxLength?: number;
   meta?: ReactNode;
+  compact?: boolean;
 };
 
 export function TextInput({
@@ -28,6 +30,7 @@ export function TextInput({
   sampleText = textToolCopy.sampleText,
   maxLength = textToolCopy.maxCharacters,
   meta,
+  compact = false,
 }: TextInputProps) {
   const [pasteFailed, setPasteFailed] = useState(false);
 
@@ -47,6 +50,7 @@ export function TextInput({
   return (
     <TextPane
       title={label}
+      className={cn(compact && "min-h-75")}
       meta={
         value && (
           <>
@@ -67,7 +71,7 @@ export function TextInput({
         placeholder={value ? undefined : " "}
         maxLength={maxLength}
         disabled={disabled}
-        className="min-h-[340px] w-full flex-1 resize-none bg-transparent px-5 py-4 text-[15.5px] leading-relaxed outline-none disabled:opacity-60"
+        className={cn(compact ? "min-h-55" : "min-h-85", "w-full flex-1 resize-none bg-transparent px-5 py-4 text-[15.5px] leading-relaxed outline-none disabled:opacity-60")}
       />
       {!value && (
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 text-center">

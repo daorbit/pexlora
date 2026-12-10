@@ -55,6 +55,10 @@ export const formPresetCopy = {
     formatValue: "JPG, without EXIF or GPS data.",
   },
   noun: (preset: FormPreset) => presetNouns[preset.kind],
+  checker: {
+    lead: (preset: FormPreset) => `Already have a ${presetNouns[preset.kind]}? See if it fits ${preset.name} rules before you upload.`,
+    action: "Check It",
+  },
   specs: (preset: FormPreset) => `${presetDimensions(preset)} · ${presetKilobytes(preset)} · JPG`,
   section: { eyebrow: "Form presets", title: "Ready-made sizes for popular forms." },
   headline: (preset: FormPreset) => `${preset.name} resizer.`,

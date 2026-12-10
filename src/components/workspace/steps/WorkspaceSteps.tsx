@@ -11,6 +11,7 @@ type WorkspaceStepsProps = {
   fileCount: number;
   doneCount: number;
   total: number;
+  firstLabel?: string;
   chooseLabel?: string;
   doneLabel?: string;
   className?: string;
@@ -30,9 +31,9 @@ const circle: Record<StepState, string> = {
   upcoming: "bg-fill text-secondary",
 };
 
-export function WorkspaceSteps({ phase, fileCount, doneCount, total, chooseLabel, doneLabel, className }: WorkspaceStepsProps) {
+export function WorkspaceSteps({ phase, fileCount, doneCount, total, firstLabel, chooseLabel, doneLabel, className }: WorkspaceStepsProps) {
   const labels = [
-    fileCount ? stepsCopy.added(fileCount) : stepsCopy.add,
+    firstLabel ?? (fileCount ? stepsCopy.added(fileCount) : stepsCopy.add),
     phase === "working" ? queueCopy.working(doneCount, total) : phase === "done" ? (doneLabel ?? stepsCopy.done) : (chooseLabel ?? stepsCopy.choose),
     phase === "done" ? stepsCopy.saveActive : stepsCopy.save,
   ];

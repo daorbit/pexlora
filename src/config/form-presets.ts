@@ -42,6 +42,14 @@ export const formPresetIconSrc = "/icons/tools/form-photo.svg";
 
 export const formPresetPath = (slug: string) => `${routes.formPhoto}/${slug}`;
 
+const KIND_WORD = /\s+(Photo|Signature|Thumb Impression|Handwritten Declaration)$/;
+
+export const presetShortName = (preset: FormPreset) => preset.name.replace(KIND_WORD, "");
+
+export const PHOTO_CHECKER_PRESET_PARAM = "preset";
+
+export const photoCheckerPath = (slug: string) => `${routes.photoChecker}?${PHOTO_CHECKER_PRESET_PARAM}=${slug}`;
+
 export function getFormPreset(slug: string) {
   return formPresets.find((preset) => preset.slug === slug);
 }

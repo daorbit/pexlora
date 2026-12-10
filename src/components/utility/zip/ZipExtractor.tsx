@@ -17,7 +17,7 @@ import { canSaveToPhotos, isGalleryMedia, saveFiles } from "@/lib/utils/save-fil
 import { Alert } from "@/components/ui/Alert";
 import { workspaceCard } from "@/components/workspace/layouts/styles";
 import { ZipArchiveCard } from "@/components/utility/zip/ZipArchiveCard";
-import { ZipDropCard } from "@/components/utility/zip/ZipDropCard";
+import { StandaloneDropCard } from "@/components/workspace/layouts/StandaloneDropCard";
 import { ZipFilesPanel } from "@/components/utility/zip/ZipFilesPanel";
 import { ZipFilesPlaceholder } from "@/components/utility/zip/ZipFilesPlaceholder";
 import { ZipPreviewCard } from "@/components/utility/zip/ZipPreviewCard";
@@ -97,7 +97,7 @@ export function ZipExtractor() {
               </div>
             </>
           ) : (
-            <ZipDropCard
+            <StandaloneDropCard
               isDragging={isDragging}
               onBrowse={open}
               onFiles={openZip}

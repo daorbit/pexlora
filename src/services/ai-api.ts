@@ -7,6 +7,7 @@ import type {
   ImageInsights,
   MetadataExplanation,
 } from "@/lib/ai/types";
+import type { FormKitRules } from "@/lib/form-kit/rules";
 import type { MetadataReport, ProcessedFile } from "@/lib/metadata/types";
 import { extensionOf } from "@/lib/utils/file-name";
 import { apiRequest } from "@/services/api-client";
@@ -42,6 +43,10 @@ export async function generateAltText(file: File): Promise<ProcessedFile> {
 
 export function explainReport(report: MetadataReport) {
   return postJson<AiResponse<MetadataExplanation>>("/api/ai/explain-metadata", { report });
+}
+
+export function readFormRules(notice: string) {
+  return postJson<AiResponse<FormKitRules>>("/api/ai/form-rules", { notice });
 }
 
 export function detectAiText(text: string) {

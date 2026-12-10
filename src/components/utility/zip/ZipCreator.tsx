@@ -11,7 +11,7 @@ import { mobileActionBar } from "@/components/workspace/layouts/styles";
 import { ANIMATED_ROWS } from "@/components/utility/zip/row-delays";
 import { ZipActions } from "@/components/utility/zip/ZipActions";
 import { ZipCreatePanel } from "@/components/utility/zip/ZipCreatePanel";
-import { ZipDropCard } from "@/components/utility/zip/ZipDropCard";
+import { StandaloneDropCard } from "@/components/workspace/layouts/StandaloneDropCard";
 import { ZipFileRow } from "@/components/utility/zip/ZipFileRow";
 import { ZipSteps } from "@/components/utility/zip/ZipSteps";
 
@@ -68,7 +68,7 @@ export function ZipCreator() {
               ))}
             </FilesCard>
           ) : (
-            <ZipDropCard isDragging={isDragging} onBrowse={open} onFiles={add} override={zipCreateCopy.drop} />
+            <StandaloneDropCard isDragging={isDragging} onBrowse={open} onFiles={add} override={zipCreateCopy.drop} />
           )}
         </div>
         <ZipCreatePanel builder={builder} />

@@ -12,7 +12,7 @@ import { formPresetPath } from "@/config/form-presets";
 import { imagePdfPath, imagePdfVariants } from "@/config/image-pdf-variants";
 import { textToolIconSrc, textTools } from "@/config/text-tools";
 import { toolIconSrc, workspaceTools, type ToolCategory } from "@/config/tools";
-import { utilityToolIconSrc, utilityTools } from "@/config/utility-tools";
+import { utilityCategory, utilityToolIconSrc, utilityTools, type UtilityTool } from "@/config/utility-tools";
 
 export type HubCategory = ToolCategory;
 
@@ -40,15 +40,21 @@ export function hubCategoryLabel(id: HubCategory) {
   return hubCategories.find((category) => category.id === id)?.label ?? "";
 }
 
-const utilityItems: HubItem[] = utilityTools.map((tool) => ({
-  key: tool.slug,
-  name: tool.name,
-  description: tool.description,
-  href: tool.href,
-  iconSrc: utilityToolIconSrc(tool.slug),
-  category: "utility",
-  shortName: tool.shortName,
-}));
+function utilityItem(tool: UtilityTool): HubItem {
+  return {
+    key: tool.slug,
+    name: tool.name,
+    description: tool.description,
+    href: tool.href,
+    iconSrc: utilityToolIconSrc(tool.slug),
+    category: utilityCategory(tool),
+    shortName: tool.shortName,
+  };
+}
+
+const utilityItems = utilityTools.filter((tool) => !tool.after).map(utilityItem);
+
+const utilityItemsAfter = (slug: string) => utilityTools.filter((tool) => tool.after === slug).map(utilityItem);
 
 const textToolItems: HubItem[] = textTools.map((tool) => ({
   key: tool.slug,
@@ -101,7 +107,7 @@ const toolItems: HubItem[] = [
       shortName: tool.shortName,
     };
     const sizeItem = sizeItemAfter[tool.slug];
-    return sizeItem ? [item, sizeItem] : [item];
+    return [item, ...(sizeItem ? [sizeItem] : []), ...utilityItemsAfter(tool.slug)];
   }),
   ...textToolItems,
   ...utilityItems,
