@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { BLOG_FOOTER_HIDDEN_PREFIXES } from "@/config/blog";
+import { seoPagePath, seoPages } from "@/content/seo-pages";
 import { OneTapGate } from "@/components/auth/OneTapGate";
 import { BlogFooterPosts } from "@/components/blog/BlogFooterPosts";
 import { HideOnPaths } from "@/components/layout/HideOnPaths";
@@ -18,7 +19,7 @@ export function MarketingFrame({ children, oneTap = true }: { children: ReactNod
         <BlogFooterPosts />
       </HideOnPaths>
       <SiteFooter />
-      <SiteTabBar />
+      <SiteTabBar guidePaths={seoPages.map(seoPagePath)} />
       {oneTap && (
         <Suspense fallback={null}>
           <OneTapGate />

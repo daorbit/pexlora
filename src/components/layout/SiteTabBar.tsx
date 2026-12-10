@@ -11,16 +11,17 @@ import { cn } from "@/lib/utils/cn";
 import { ToolSearchDialog } from "@/components/dashboard/ToolSearchDialog";
 import { TabBarRow, TabButton, TabLink, tabBarFrameClass } from "@/components/layout/tab-bar/TabBarItems";
 
-export function SiteTabBar() {
+export function SiteTabBar({ guidePaths }: { guidePaths: string[] }) {
   const pathname = usePathname();
   const [searching, setSearching] = useState(false);
+  const onToolPage = isHubToolPath(pathname) || guidePaths.includes(pathname);
 
   return (
     <>
       <nav aria-label={siteTabCopy.label} className={cn(tabBarFrameClass, "md:hidden")}>
         <TabBarRow>
           <TabLink href={routes.home} icon={House} label={siteTabCopy.home} active={pathname === routes.home && !searching} />
-          <TabLink href={allToolsHref()} icon={LayoutGrid} label={siteTabCopy.tools} active={isHubToolPath(pathname) && !searching} />
+          <TabLink href={allToolsHref()} icon={LayoutGrid} label={siteTabCopy.tools} active={onToolPage && !searching} />
           <TabButton
             icon={Search}
             label={siteTabCopy.search}

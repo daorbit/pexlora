@@ -43,7 +43,14 @@ import type {
 const singleKindNouns: Partial<Record<FileKind, { lower: string; title: string }>> = {
   image: { lower: "images", title: "Images" },
   vector: { lower: "SVG files", title: "SVG Files" },
+  video: { lower: "videos", title: "Videos" },
+  audio: { lower: "audio files", title: "Audio Files" },
 };
+
+const onDeviceKinds: FileKind[] = ["video", "audio"];
+
+const onDeviceNote =
+  "JPG, PNG, WebP and HEIC photos, documents, audio and video are read and cleaned on your device. They aren't uploaded.";
 
 const nounFor = (kinds: FileKind[]) =>
   (kinds.length === 1 ? singleKindNouns[kinds[0]] : undefined) ?? { lower: "files", title: "Files" };
@@ -55,7 +62,10 @@ export const dropzoneCopy = {
   browseTitle: (kinds: FileKind[]) => `Drop ${nounFor(kinds).lower} or click to browse`,
   mobileTitle: (kinds: FileKind[]) => `Tap to add ${nounFor(kinds).lower}`,
   button: (kinds: FileKind[]) => `Choose ${nounFor(kinds).title}`,
-  onDevice: "JPG, PNG, WebP and HEIC photos, documents, audio and video are read and cleaned on your device. They aren't uploaded.",
+  onDeviceFor: (kinds: FileKind[]) =>
+    kinds.length === 1 && onDeviceKinds.includes(kinds[0])
+      ? `${nounFor(kinds).title} are read and cleaned on your device, even large ones. They aren't uploaded.`
+      : onDeviceNote,
   samples: "No file handy? Try a sample:",
   samplesShort: "Try:",
 };
@@ -718,10 +728,25 @@ export const nextStepsCopy = {
   files: (count: number) => `Send ${count} ${count === 1 ? "file" : "files"} to another tool`,
 };
 
-export const panelNotes: Partial<Record<WorkspaceToolSlug, { title: string; items: string[] }>> = {
+type PanelNote = { title: string; items: string[] };
+
+export function panelNoteFor(tool: WorkspaceToolSlug, kinds: FileKind[]): PanelNote | undefined {
+  const kindNote = kinds.length === 1 ? panelNotes[`${tool}:${kinds[0]}`] : undefined;
+  return kindNote ?? panelNotes[tool];
+}
+
+const panelNotes: Partial<Record<WorkspaceToolSlug | `${WorkspaceToolSlug}:${FileKind}`, PanelNote>> = {
   "remove-metadata": {
     title: "What's removed",
     items: ["EXIF, GPS and camera details", "AI tags and C2PA credentials", "Author names in documents"],
+  },
+  "remove-metadata:video": {
+    title: "What's removed",
+    items: ["GPS location and recording dates", "Camera, phone and encoder tags", "C2PA credentials from AI video tools"],
+  },
+  "remove-metadata:audio": {
+    title: "What's removed",
+    items: ["ID3 tags, artist and album details", "Cover art and comments", "Encoder and AI music tool tags"],
   },
   "image-alt-text": {
     title: "What you get",

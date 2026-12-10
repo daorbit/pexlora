@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { Plus } from "lucide-react";
-import { batchTitleCopy, documentsCopy, dropzoneOverrides, panelNotes, queueCopy } from "@/content/workspace";
+import { batchTitleCopy, documentsCopy, dropzoneOverrides, panelNoteFor, queueCopy } from "@/content/workspace";
 import { useWorkspacePerks } from "@/hooks/useWorkspacePerks";
 import { describeAccepted } from "@/lib/files/detect";
 import { formatBytes } from "@/lib/utils/format-bytes";
@@ -40,7 +40,7 @@ export function DocumentsLayout({ controller, panelFooter }: LayoutProps) {
   const totalPages = documents.reduce((sum, doc) => sum + doc.pages, 0);
   const counted = documents.every((doc) => doc.pages > 0);
   const pendingBytes = pending.reduce((sum, item) => sum + item.file.size, 0);
-  const note = panelNotes[tool];
+  const note = panelNoteFor(tool, controller.accepts);
 
   const actionBar = (className: string) =>
     action && (

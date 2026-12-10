@@ -19,7 +19,8 @@
       "mcp__claude_ai_DA_CMS__get_writing_guide",
       "mcp__claude_ai_DA_CMS__get_workspace_context",
       "mcp__claude_ai_DA_CMS__generate_image",
-      "mcp__claude_ai_DA_CMS__create_page"
+      "mcp__claude_ai_DA_CMS__create_page",
+      "mcp__claude-artifacts__create_from_type"
     ]
   }
 }

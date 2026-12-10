@@ -49,7 +49,7 @@ export function Dropzone({
   className,
 }: DropzoneProps) {
   const perks = useWorkspacePerks();
-  const note = override?.note ?? dropzoneCopy.onDevice;
+  const note = override?.note ?? dropzoneCopy.onDeviceFor(accepts);
   const showSamples = accepts.includes("image") && override?.samples !== false;
   const onClick = (event: MouseEvent<HTMLDivElement>) => {
     if (!isOwnControl(event.target)) onBrowse();

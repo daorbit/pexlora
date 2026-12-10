@@ -19,7 +19,7 @@ type ToolHeroProps = {
 export function ToolHero({ tool, accepts, initialOptions, conversion, ...intro }: ToolHeroProps) {
   const meta = (
     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-      <ToolProof tool={tool} />
+      <ToolProof tool={tool} kinds={accepts} />
       <FavoriteButton toolKey={tool} name={getWorkspaceTool(tool).name} labelled />
     </div>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { batchTitleCopy, dropzoneOverrides, panelNotes } from "@/content/workspace";
+import { batchTitleCopy, dropzoneOverrides, panelNoteFor } from "@/content/workspace";
 import { isLocalFormat } from "@/lib/files/detect";
 import { cn } from "@/lib/utils/cn";
 import { UpsellAlert } from "@/components/ui/UpsellAlert";
@@ -23,7 +23,7 @@ import type { LayoutProps } from "@/components/workspace/layouts/types";
 export function RowsLayout({ controller, conversion, panelFooter }: LayoutProps) {
   const { tool, action, queue, options, changeOptions, picker, isDragging, dropProps, hasItems, localCapable } = controller;
   const hasPanel = Boolean(action || panelFooter);
-  const note = panelNotes[tool];
+  const note = panelNoteFor(tool, controller.accepts);
   const staged = alwaysStagedTools.includes(tool);
 
   const actionBar = (className: string) =>
