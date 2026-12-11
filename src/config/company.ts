@@ -1,7 +1,7 @@
 export const company = {
   legalName: "DA Orbit",
   country: "India",
-  email: "daorbit2k25@gmail.com",
+  email: "ask@daorbit.in",
   linkedin: "https://www.linkedin.com/in/da-orbit-32865b388/",
   instagram: "https://www.instagram.com/daorbit/",
   instagramHandle: "@daorbit",
