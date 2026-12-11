@@ -12,6 +12,7 @@ import { clientId } from "@/lib/security/client";
 import { hasAiBudget } from "@/services/ai-budget.service";
 import { hitRateLimit } from "@/services/rate-limit.service";
 import { incrementUsage, usageKeys } from "@/services/usage.service";
+import { recordUsage } from "@/services/usage-history.service";
 import { countProcessedFile } from "@/services/site-stats.service";
 import { findUserLimits, touchLastActive } from "@/services/user.service";
 
@@ -82,7 +83,10 @@ async function consumeQuota(request: Request, kind: QuotaKind) {
   }
 
   if (kind === "files") after(countProcessedFile);
-  if (session) after(() => touchLastActive(session.userId).catch((error) => console.warn("Activity update failed", error)));
+  if (session) {
+    after(() => touchLastActive(session.userId).catch((error) => console.warn("Activity update failed", error)));
+    after(() => recordUsage(session.userId, kind).catch((error) => console.warn("Usage history update failed", error)));
+  }
   return limit - used;
 }
 

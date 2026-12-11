@@ -22,6 +22,7 @@ import {
   getUsageTodayByKey,
   usageKeys,
 } from "@/services/usage.service";
+import { clearUsageHistory, getUsageTotals, type UsageCounts } from "@/services/usage-history.service";
 
 export type AdminUser = {
   id: string;
@@ -34,6 +35,7 @@ export type AdminUser = {
   hasPassword: boolean;
   joined: string;
   usage: UserLimits;
+  totals: UsageCounts;
   limits: UserLimits;
   custom: CustomLimits;
   plan: ActivePlan | null;
@@ -63,7 +65,7 @@ const ROW_FIELDS = "name email avatarUrl googleId role limits plan status create
 
 const usageKeysFor = (id: string) => [usageKeys.user(id), aiUsageKey(usageKeys.user(id))];
 
-function toAdminUser(user: UserRow, usage: Map<string, number>): AdminUser {
+function toAdminUser(user: UserRow, usage: Map<string, number>, totals: Map<string, UsageCounts>): AdminUser {
   const id = user._id.toString();
   const [filesKey, aiKey] = usageKeysFor(id);
   return {
@@ -77,6 +79,7 @@ function toAdminUser(user: UserRow, usage: Map<string, number>): AdminUser {
     hasPassword: Boolean(user.passwordHash),
     joined: new Date(user.createdAt).toISOString(),
     usage: { files: usage.get(filesKey) ?? 0, ai: usage.get(aiKey) ?? 0 },
+    totals: totals.get(id) ?? { files: 0, ai: 0 },
     limits: effectiveLimits(user),
     custom: customLimits(user),
     plan: activePlan(user),
@@ -86,8 +89,9 @@ function toAdminUser(user: UserRow, usage: Map<string, number>): AdminUser {
 }
 
 async function withUsage(users: UserRow[]) {
-  const usage = await getUsageTodayByKey(users.flatMap((user) => usageKeysFor(user._id.toString())));
-  return users.map((user) => toAdminUser(user, usage));
+  const ids = users.map((user) => user._id.toString());
+  const [usage, totals] = await Promise.all([getUsageTodayByKey(ids.flatMap(usageKeysFor)), getUsageTotals(ids)]);
+  return users.map((user) => toAdminUser(user, usage, totals));
 }
 
 function searchFilter(query: string): Record<string, unknown> {
@@ -166,5 +170,5 @@ export async function setUserStatus(id: string, status: AccountStatus, reason: s
 
 export async function deleteUserAccount(id: string) {
   await connectToDatabase();
-  await Promise.all([User.deleteOne({ _id: id }), clearAllUsage(usageKeysFor(id))]);
+  await Promise.all([User.deleteOne({ _id: id }), clearAllUsage(usageKeysFor(id)), clearUsageHistory(id)]);
 }

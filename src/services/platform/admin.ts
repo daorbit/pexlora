@@ -29,6 +29,7 @@ import {
   setFeedbackStatus,
 } from "@/services/feedback.service";
 import { countAdminReviews, listAdminReviews, moderateReviews } from "@/services/review.service";
+import { getUsageHistory } from "@/services/usage-history.service";
 
 type Body = Record<string, unknown>;
 
@@ -84,6 +85,23 @@ export async function changeUserLimits(id: string, body: Body) {
   }
   await setUserLimits(id, parsed.data);
   return { id, limits: parsed.data };
+}
+
+const DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+function dayParam(url: URL, name: string) {
+  const value = url.searchParams.get(name);
+  if (!value) return null;
+  if (!DAY_PATTERN.test(value) || Number.isNaN(Date.parse(value))) throw new ApiError(`${name} must be a date like 2026-01-31`);
+  return value;
+}
+
+export async function adminUserUsage(id: string, url: URL) {
+  await target(id);
+  const from = dayParam(url, "from");
+  const to = dayParam(url, "to") ?? new Date().toISOString().slice(0, 10);
+  if (from && from > to) throw new ApiError("from must be on or before to");
+  return getUsageHistory(id, { from, to });
 }
 
 export async function resetUserUsage(id: string) {
