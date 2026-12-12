@@ -127,7 +127,7 @@ export const toolPageCopy = {
     description: "Get a PDF under 200 KB, 500 KB or any size a form or portal asks for.",
   },
   pdfCompressTargetName: (size: string) => `Compress PDF to ${size}`,
-  compressTargetHeadline: (size: string) => `Compress images to ${size}.`,
+  compressTargetHeadline: (size: string) => `Compress an image or JPG to ${size}.`,
   compressTargetDescription: (size: string) =>
     `Get any photo under ${size} for job portals, exam forms and ID uploads. Quality is lowered only as much as needed, and every metadata tag is removed.`,
   compressTargetTitle: (size: string) => `Compress Image to ${size}: Free ${size} Photo Converter`,

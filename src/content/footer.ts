@@ -1,12 +1,13 @@
 import { company } from "@/config/company";
 import {
   compressTargetPath,
-  featuredCompressTargets,
+  compressTargets,
   featuredPdfCompressTargets,
   pdfCompressTargetPath,
 } from "@/config/compress-targets";
 import { legalDocuments } from "@/content/legal";
 import { conversionPath, popularConversions } from "@/config/conversions";
+import { FOOTER_FORM_PRESET_SLUGS, formPresetPath, getFormPreset } from "@/config/form-presets";
 import { toolPageCopy } from "@/content/tool-pages";
 import { routes } from "@/config/site";
 import { allToolsHref, compressTargetHubKey, hubItemsIn, pdfCompressTargetHubKey, type HubCategory } from "@/config/tool-hub";
@@ -49,7 +50,7 @@ export const footerColumns = [
   {
     title: "Compress to size",
     links: [
-      ...featuredCompressTargets.map((target) => ({
+      ...compressTargets.map((target) => ({
         label: toolPageCopy.compressTargetName(target.label),
         href: compressTargetPath(target.slug),
       })),
@@ -58,6 +59,13 @@ export const footerColumns = [
         href: pdfCompressTargetPath(target.slug),
       })),
     ],
+  },
+  {
+    title: "Exam and ID photos",
+    links: FOOTER_FORM_PRESET_SLUGS.flatMap((slug) => {
+      const preset = getFormPreset(slug);
+      return preset ? [{ label: preset.name, href: formPresetPath(preset.slug) }] : [];
+    }),
   },
   { title: "AI cleaners", links: pageLinks(seoPagesIn("ai")) },
   {

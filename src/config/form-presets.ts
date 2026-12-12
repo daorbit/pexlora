@@ -40,6 +40,19 @@ export const formPresets: FormPreset[] = [
 
 export const formPresetIconSrc = "/icons/tools/form-photo.svg";
 
+export const FOOTER_FORM_PRESET_SLUGS = [
+  "pan-card-photo",
+  "pan-card-signature",
+  "passport-size-photo",
+  "ibps-photo",
+  "ibps-signature",
+  "ssc-signature",
+  "upsc-photo",
+  "neet-photo",
+  "driving-licence-photo",
+  "us-visa-photo",
+] as const;
+
 export const formPresetPath = (slug: string) => `${routes.formPhoto}/${slug}`;
 
 const KIND_WORD = /\s+(Photo|Signature|Thumb Impression|Handwritten Declaration)$/;
