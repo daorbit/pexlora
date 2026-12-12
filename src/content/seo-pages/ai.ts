@@ -437,10 +437,10 @@ export const aiPages: SeoPage[] = [
     kinds: ["image", "video"],
     icon: Tags,
     name: "Instagram AI Info Label Guide",
-    title: "Remove AI Info on Instagram Posts, Reels & Stories",
+    title: "How to Remove AI Info on Instagram Posts, Reels, Stories",
     headline: "Why Instagram says “AI info”.",
     description:
-      "Instagram says AI info but you didn't use AI? See the hidden fields that trigger the label on posts, Reels and Stories, and remove them before you upload.",
+      "Instagram post says AI info when you didn't use AI? See the hidden tags that add the label to posts, Reels and Stories, and remove them free before you upload.",
     keywords: [
       "remove ai info instagram",
       "instagram made with ai label",

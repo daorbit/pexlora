@@ -126,11 +126,13 @@ export const viewerPages: SeoPage[] = [
     kinds: ["image"],
     icon: MapPinned,
     name: "Photo Location Finder",
-    title: "Photo Location Finder: Where Was This Photo Taken?",
+    title: "Photo Location Finder: Find Where a Photo Was Taken",
     headline: "Find where a photo was taken.",
     description:
-      "Read the GPS coordinates saved in a photo and open the spot on a map, if the file still has its location data.",
+      "Find the location of a photo for free: read the GPS saved in the picture and open the exact spot on a map. Works on phone and PC if the file has location data.",
     keywords: [
+      "find location from photo",
+      "find location by image",
       "where was this photo taken",
       "photo location finder",
       "find location of photo",

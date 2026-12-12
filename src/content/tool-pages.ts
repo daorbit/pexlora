@@ -25,7 +25,7 @@ function presetTitle(preset: FormPreset) {
   const { name, width, height, minKb, maxKb } = preset;
   const pixels = width || height ? `${presetDimensions(preset).replace(" × ", "×")}, ` : "";
   const size = `${pixels}${minKb ? `${minKb}–${maxKb}` : maxKb} KB`;
-  const full = `${name} Resizer: ${size}`;
+  const full = `${name} Resize Online: ${size}`;
   return full.length > PRESET_TITLE_LIMIT ? `${name}: ${size}` : full;
 }
 
@@ -110,7 +110,7 @@ export const toolPageCopy = {
     `combine ${from} images into one PDF`,
     `multiple ${from} to one PDF`,
   ],
-  imagePdfTitle: (from: string) => `${from} to PDF: Combine ${from} Images into One PDF`,
+  imagePdfTitle: (from: string) => `${from} to PDF Converter: Combine ${from} Images into One PDF`,
   imagePdfMetaDescription: (from: string) =>
     `Free ${from} to PDF converter. Combine ${from} images into a single PDF in your browser, one image per page, with no upload and no sign-up.`,
   imagePdfLinks: { eyebrow: "Image to PDF", title: "Pick an image format." },
@@ -130,9 +130,9 @@ export const toolPageCopy = {
   compressTargetHeadline: (size: string) => `Compress images to ${size}.`,
   compressTargetDescription: (size: string) =>
     `Get any photo under ${size} for job portals, exam forms and ID uploads. Quality is lowered only as much as needed, and every metadata tag is removed.`,
-  compressTargetTitle: (size: string) => `Compress Image to ${size}: Free JPG & Photo Reducer`,
+  compressTargetTitle: (size: string) => `Compress Image to ${size}: Free ${size} Photo Converter`,
   compressTargetMetaDescription: (size: string) =>
-    `Reduce any photo or JPG to under ${size} in seconds, free. See the width and height that fit ${size} for exam, job and ID forms. Phone or PC, no sign-up.`,
+    `Compress any photo or JPG to under ${size} in seconds at the sharpest quality that fits. See the pixel size for ${size} exam and job forms. Free, no sign-up.`,
   compressTargetKeywords: (size: string, slug: string) => [
     `compress image to ${size}`,
     `image to ${size} converter`,
