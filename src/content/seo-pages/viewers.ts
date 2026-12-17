@@ -11,7 +11,7 @@ export const viewerPages: SeoPage[] = [
     kinds: ["image"],
     icon: FileSearch,
     name: "EXIF Viewer",
-    title: "EXIF Viewer Online: See Photo EXIF, GPS & AI Tags",
+    title: "EXIF Data Viewer Online: Check Photo EXIF, GPS & AI Tags",
     headline: "View EXIF data online.",
     description:
       "See every EXIF, XMP, IPTC and GPS field a photo carries, with AI tags flagged first. Free, with no sign-up.",
@@ -126,7 +126,7 @@ export const viewerPages: SeoPage[] = [
     kinds: ["image"],
     icon: MapPinned,
     name: "Photo Location Finder",
-    title: "Photo Location Finder: Find Where a Photo Was Taken",
+    title: "Where Was This Photo Taken? Free Photo Location Finder",
     headline: "Find where a photo was taken.",
     description:
       "Find the location of a photo for free: read the GPS saved in the picture and open the exact spot on a map. Works on phone and PC if the file has location data.",

@@ -149,8 +149,8 @@ export function imagePdfSteps({ from }: ImagePdfVariant): ToolStep[] {
 export function imagePdfFaqs({ from }: ImagePdfVariant): SeoFaq[] {
   return [
     {
-      question: `Can I combine several ${from} images into one PDF?`,
-      answer: `Yes. Add as many as ${MAX_FILES_PER_BATCH} images, put them in order, and they're saved as one PDF with one image per page.`,
+      question: `How do I merge multiple ${from} files into one PDF?`,
+      answer: `Drop up to ${MAX_FILES_PER_BATCH} ${from} images above, set the order with the arrows and save. You get one PDF with one image per page, free and without uploading.`,
     },
     {
       question: "What page size is used?",

@@ -13,10 +13,12 @@ const internal = [
   { label: links.pricing, href: routes.pricing },
 ];
 
-const external = [
-  { label: links.linkedin, href: company.linkedin },
-  { label: links.instagram, href: company.instagram },
-];
+const external = company.showSocialLinks
+  ? [
+      { label: links.linkedin, href: company.linkedin },
+      { label: links.instagram, href: company.instagram },
+    ]
+  : [];
 
 export function AboutLinks() {
   return (

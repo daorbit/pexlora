@@ -110,7 +110,7 @@ export function homeStructuredData() {
         parentOrganization: {
           "@type": "Organization",
           name: company.legalName,
-          sameAs: [company.linkedin, company.instagram],
+          ...(company.showSocialLinks && { sameAs: [company.linkedin, company.instagram] }),
         },
       },
       {

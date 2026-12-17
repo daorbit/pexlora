@@ -29,7 +29,14 @@
       "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/components/utility src/components/ui/ChipButtons.tsx src/components/workspace/layouts src/hooks/usePhotoChecker.ts src/hooks/useFormKit.ts src/lib/form-kit src/content/photo-checker.ts src/config; if \\($?\\) { \"LINT OK\" })",
       "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/hooks/usePhotoChecker.ts src/config/form-presets.ts src/components/utility/photo-checker; if \\($?\\) { \"LINT OK\" })",
       "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/components/tools src/content/tool-pages.ts; if \\($?\\) { \"LINT OK\" })",
-      "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/components/utility src/components/workspace/SettingsPanel.tsx src/hooks src/lib/form-kit src/content/form-kit.ts src/content/photo-checker.ts src/config/form-presets.ts; if \\($?\\) { \"LINT OK\" })"
+      "PowerShell(npx tsc --noEmit; if \\($?\\) { \"TSC OK\" }; npx eslint src/components/utility src/components/workspace/SettingsPanel.tsx src/hooks src/lib/form-kit src/content/form-kit.ts src/content/photo-checker.ts src/config/form-presets.ts; if \\($?\\) { \"LINT OK\" })",
+      "Bash(nslookup pexlora.daorbit.in)",
+      "Bash(curl -sS -o /dev/null -w \"%{http_code} %{remote_ip} %{time_total}s\\\\n\" -m 20 https://pexlora.daorbit.in/)",
+      "Bash(curl -sSI -m 20 https://pexlora.daorbit.in/)",
+      "mcp__claude_ai_Vercel__list_project_domains",
+      "mcp__claude_ai_Vercel__get_domain_config",
+      "mcp__claude_ai_Vercel__get_records",
+      "ClaudeInChromeDomain(www.instagram.com)"
     ]
   }
 }

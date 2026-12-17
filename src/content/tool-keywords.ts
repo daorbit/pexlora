@@ -157,7 +157,7 @@ export const toolKeywords: Partial<Record<WorkspaceToolSlug, string[]>> = {
   "svg-to-image": ["svg to png", "svg to jpg", "svg to png converter", "svg to webp"],
   "image-to-svg": ["png to svg", "image to svg converter", "jpg to svg", "convert image to vector", "logo to svg"],
   "crop-image": ["crop image online", "crop image to square", "crop photo for instagram", "photo crop kaise kare", "photo ko square kaise banaye"],
-  "change-dpi": ["change dpi of image", "convert image to 300 dpi", "dpi converter", "photo ka dpi kaise badle", "photo ko 300 dpi kaise kare"],
+  "change-dpi": ["change dpi", "change dpi of image", "convert image to 300 dpi", "300 dpi", "dpi converter", "increase dpi online", "photo ka dpi kaise badle", "photo ko 300 dpi kaise kare"],
   "rotate-image": ["rotate image online", "flip image", "rotate photo", "mirror image online", "photo ko seedha kaise kare", "photo rotate kaise kare"],
   "organize-pdf": ["delete pages from pdf", "remove pages from pdf", "reorder pdf pages", "pdf se page kaise delete kare", "pdf ke pages ka order kaise badle"],
   "compress-pdf": [
@@ -180,6 +180,9 @@ export const toolKeywords: Partial<Record<WorkspaceToolSlug, string[]>> = {
     "join photo and signature",
     "merge photo and signature",
     "photo and signature in one image",
+    "photo and signature merge",
+    "combine photo and signature",
+    "photo signature joiner",
     "photo aur signature ek sath kaise jode",
     "photo ke niche signature kaise lagaye",
   ],

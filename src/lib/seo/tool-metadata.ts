@@ -29,7 +29,7 @@ const toolTitles: Record<WorkspaceToolSlug, string> = {
   "image-alt-text": "AI Alt Text Generator: Alt Text & SEO File Names",
   "heic-to-jpg": "HEIC to JPG Converter: Convert iPhone Photos Free",
   "form-photo": "Photo & Signature Resizer for Forms in KB",
-  "photo-signature": "Merge Photo and Signature into One Image Online Free",
+  "photo-signature": "Merge Photo and Signature Online: Join Photo & Sign Free",
   "merge-pdf": "Merge PDF Online: Combine PDF Files Free",
   "split-pdf": "Split PDF Online: Separate PDF Pages Free",
   "rotate-pdf": "Rotate PDF Online: Turn PDF Pages and Save Free",

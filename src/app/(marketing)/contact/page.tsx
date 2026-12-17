@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { embeddedForms } from "@/config/forms";
 import { routes } from "@/config/site";
 import { contactPage } from "@/content/contact";
 import { pageMetadata } from "@/lib/seo/page-metadata";
@@ -7,7 +6,6 @@ import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Highlight } from "@/components/ui/Highlight";
 import { ContactDetails } from "@/components/forms/ContactDetails";
-import { EmbeddedForm } from "@/components/forms/EmbeddedForm";
 
 export const metadata: Metadata = pageMetadata(contactPage.metaTitle, contactPage.description, routes.contact);
 
@@ -23,7 +21,6 @@ export default function ContactPage() {
           </h1>
           <p className="max-w-lg text-[17px] leading-relaxed text-secondary">{contactPage.description}</p>
         </div>
-        <EmbeddedForm form={embeddedForms.contact} />
         <ContactDetails />
         </div>
       </Container>

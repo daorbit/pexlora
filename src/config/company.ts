@@ -5,6 +5,7 @@ export const company = {
   linkedin: "https://www.linkedin.com/in/da-orbit-32865b388/",
   instagram: "https://www.instagram.com/daorbit/",
   instagramHandle: "@daorbit",
+  showSocialLinks: false,
   analyticsName: "Quantalog",
   analyticsUrl: "https://quantalog.daorbit.in",
   formsHost: "forms.daorbit.in",

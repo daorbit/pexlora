@@ -9,8 +9,12 @@ const rowClasses =
 
 const externalLinks = [
   { label: contactDetails.email, value: company.email, href: `mailto:${company.email}` },
-  { label: contactDetails.linkedin, value: company.legalName, href: company.linkedin },
-  { label: contactDetails.instagram, value: company.instagramHandle, href: company.instagram },
+  ...(company.showSocialLinks
+    ? [
+        { label: contactDetails.linkedin, value: company.legalName, href: company.linkedin },
+        { label: contactDetails.instagram, value: company.instagramHandle, href: company.instagram },
+      ]
+    : []),
 ];
 
 export function ContactDetails() {
