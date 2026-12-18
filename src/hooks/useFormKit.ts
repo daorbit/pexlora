@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { formKitCopy } from "@/content/form-kit";
 import { useAiAction } from "@/hooks/useAiAction";
 import { useWorkspacePerks } from "@/hooks/useWorkspacePerks";
+import { describeRun } from "@/lib/activity/describe-run";
 import type { Upsell } from "@/lib/api/upsell";
 import { getFileError } from "@/lib/files/detect";
 import { formKitChecks, readImageTones, type FormKitCheck } from "@/lib/form-kit/checks";
@@ -12,6 +13,7 @@ import { getFormPhotoError } from "@/lib/image/options";
 import { toast } from "@/lib/toast/store";
 import { vibrate } from "@/lib/utils/haptics";
 import { readFormRules } from "@/services/ai-api";
+import { reportFileActivity } from "@/services/activity-api";
 import { ApiRequestError } from "@/services/api-client";
 import { formPhotoFile } from "@/services/local-tools";
 
@@ -32,6 +34,7 @@ type Notice = { message: string; upsell: Upsell } | null;
 
 async function makeResult(rule: FormKitRule, file: File): Promise<FormKitResult> {
   const processed = await formPhotoFile(file, ruleOptions(rule));
+  reportFileActivity([describeRun("form-kit", [file], processed)]);
   const width = processed.dimensions?.width ?? 0;
   const height = processed.dimensions?.height ?? 0;
   const output = { blob: processed.blob, width, height };

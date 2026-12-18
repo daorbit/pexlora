@@ -1,4 +1,5 @@
 import { company } from "@/config/company";
+import { FILE_ACTIVITY_RETENTION_DAYS } from "@/config/file-activity";
 import { routes, siteConfig } from "@/config/site";
 import type { LegalDocument } from "@/content/legal/types";
 
@@ -52,7 +53,7 @@ export const privacyPolicy: LegalDocument = {
         {
           type: "list",
           items: [
-            "When you remove or view metadata, JPG, PNG, WebP and HEIC photos, PDFs, Office documents, audio and video are read and cleaned inside your browser. They are not uploaded. Only a small request that counts towards your daily limit reaches our server.",
+            "When you remove or view metadata, JPG, PNG, WebP and HEIC photos, PDFs, Office documents, audio and video are read and cleaned inside your browser. They are not uploaded. Only a small request that counts towards your daily limit reaches our server and, if you're signed in, the activity details listed under Usage and activity. Neither contains your file or its name.",
             "AVIF, GIF and TIFF images, and any image you convert, compress, resize or edit, are sent over an encrypted HTTPS connection to our server. Our code processes them in memory, doesn't write them to disk or to a database, and returns the result straight away. No person looks at them.",
             "Orbit AI features (alt text, metadata explanations, the AI text detector and Fill with Orbit AI) send what you submit to Cloudflare Workers AI to produce the result: an image preview for alt text, the list of tags found in a file for explanations, or your text. We don't keep your input or the output on our servers. Cloudflare processes it under its own terms.",
             "Like any website, our hosting provider keeps standard technical request logs (such as the time, the page address and the IP address) for a limited period to operate and secure the service. These logs don't contain your files.",
@@ -91,11 +92,19 @@ export const privacyPolicy: LegalDocument = {
     },
     {
       id: "usage",
-      heading: "Daily limits",
+      heading: "Usage and activity",
       blocks: [
         {
           type: "p",
           text: "To keep the service free and fair, we count how many files are processed each day (UTC). Signed-in use is counted against your account. Signed-out use is counted against a SHA-256 hash of your IP address combined with a secret key, so the raw IP address is never stored. These counters are deleted automatically after 48 hours.",
+        },
+        {
+          type: "p",
+          text: "If you're signed in, we also keep a daily total of files and Orbit AI requests with your account, until the account is deleted.",
+        },
+        {
+          type: "p",
+          text: `If you're signed in, each time you process files we record which tool you used, the file type before and after, the number of files, their size and the time. We never record the file itself, its name, a preview or anything inside it. Our administrators can see these records for support, to prevent abuse and to learn which tools matter. They are deleted automatically after ${FILE_ACTIVITY_RETENTION_DAYS} days, or sooner if your account is deleted. Nothing like this is recorded when you're signed out.`,
         },
         {
           type: "p",
@@ -155,7 +164,7 @@ export const privacyPolicy: LegalDocument = {
             "to apply daily limits and prevent abuse;",
             "to keep the service secure and fix problems;",
             "to answer your messages; and",
-            "to understand, in aggregate, which features are useful.",
+            "to understand which features and file types are useful.",
           ],
         },
         {
@@ -177,7 +186,7 @@ export const privacyPolicy: LegalDocument = {
           columns: ["Provider", "What it does", "Data involved"],
           rows: [
             ["Vercel", "Hosting, in the Mumbai region", "Requests, technical logs, and images sent to server-side tools while they are processed"],
-            ["MongoDB Atlas", "Database", "Account details, pending sign-ups, daily and rate-limit counters"],
+            ["MongoDB Atlas", "Database", "Account details, pending sign-ups, usage totals, signed-in activity details, daily and rate-limit counters"],
             ["Cloudflare Workers AI", "AI features", "Images and text you submit to AI tools"],
             ["Google", "Sign-in with Google and account emails (Gmail)", "Name, email, Google account ID, email contents"],
             [`${company.legalName} (${company.analyticsName}, Forms)`, "Analytics and contact forms", "Page views, form answers"],
@@ -201,6 +210,8 @@ export const privacyPolicy: LegalDocument = {
             "Pending sign-ups: deleted automatically after one hour.",
             "Rate-limit records: deleted automatically within one hour.",
             "Daily counters: deleted automatically after 48 hours.",
+            "Signed-in usage totals: until your account is deleted.",
+            `Signed-in activity details (tool, file type, number of files, size and time): deleted automatically after ${FILE_ACTIVITY_RETENTION_DAYS} days.`,
             "Account details: until you ask us to delete your account.",
           ],
         },

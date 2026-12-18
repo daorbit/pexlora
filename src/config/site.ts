@@ -128,6 +128,7 @@ export const routes = {
   googleCallback: "/api/auth/google/callback",
   googleOneTap: "/api/auth/google/one-tap",
   usageApi: "/api/usage",
+  activityApi: "/api/activity",
   pricing: "/pricing",
   blog: "/blog",
   refunds: "/refund-policy",

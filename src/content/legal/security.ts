@@ -1,4 +1,5 @@
 import { company } from "@/config/company";
+import { FILE_ACTIVITY_RETENTION_DAYS } from "@/config/file-activity";
 import { routes, siteConfig } from "@/config/site";
 import type { LegalDocument } from "@/content/legal/types";
 
@@ -78,6 +79,7 @@ export const securityPage: LegalDocument = {
             "Signed-out daily limits use a salted hash of the IP address, deleted after 48 hours.",
             `Analytics (${company.analyticsName}) sets no cookies and stores no IP addresses.`,
             "Saved work lives only in your browser for 24 hours.",
+            `For signed-in users we keep the tool used, file type, number of files, size and time for ${FILE_ACTIVITY_RETENTION_DAYS} days, and daily usage totals with the account. Never the file, its name or a preview.`,
           ],
         },
       ],

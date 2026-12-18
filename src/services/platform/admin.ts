@@ -28,8 +28,9 @@ import {
   listAdminFeedback,
   setFeedbackStatus,
 } from "@/services/feedback.service";
+import { getFileActivity } from "@/services/file-activity.service";
 import { countAdminReviews, listAdminReviews, moderateReviews } from "@/services/review.service";
-import { getUsageHistory } from "@/services/usage-history.service";
+import { getUsageHistory, type UsageRange } from "@/services/usage-history.service";
 
 type Body = Record<string, unknown>;
 
@@ -96,12 +97,21 @@ function dayParam(url: URL, name: string) {
   return value;
 }
 
-export async function adminUserUsage(id: string, url: URL) {
-  await target(id);
+function rangeParam(url: URL): UsageRange {
   const from = dayParam(url, "from");
   const to = dayParam(url, "to") ?? new Date().toISOString().slice(0, 10);
   if (from && from > to) throw new ApiError("from must be on or before to");
-  return getUsageHistory(id, { from, to });
+  return { from, to };
+}
+
+export async function adminUserUsage(id: string, url: URL) {
+  await target(id);
+  return getUsageHistory(id, rangeParam(url));
+}
+
+export async function adminUserFiles(id: string, url: URL) {
+  await target(id);
+  return getFileActivity(id, rangeParam(url));
 }
 
 export async function resetUserUsage(id: string) {

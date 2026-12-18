@@ -15,6 +15,7 @@ export const RATE_LIMITS = {
   accountNotice: { limit: 1, windowSeconds: HOUR },
   imageApi: { limit: 60, windowSeconds: MINUTE },
   aiApi: { limit: 15, windowSeconds: MINUTE },
+  fileActivity: { limit: 60, windowSeconds: MINUTE },
   urlImport: { limit: 20, windowSeconds: MINUTE },
   createOrder: { limit: 10, windowSeconds: HOUR },
   review: { limit: 10, windowSeconds: HOUR },

@@ -31,7 +31,7 @@ export const faqs = {
   onDevice: {
     question: "Is my file uploaded?",
     answer:
-      "No. The file is read and cleaned inside your browser, and the clean copy is built on your device. Only a counter for your daily limit is sent to our server.",
+      "No. The file is read and cleaned inside your browser, and the clean copy is built on your device. Our server only gets a count for your daily limit and, if you're signed in, the tool, file type and size. Never the file or its name.",
   },
   imagePrivacy: {
     question: "Are my images uploaded?",

@@ -11,4 +11,4 @@ export const company = {
   formsHost: "forms.daorbit.in",
 } as const;
 
-export const legalUpdated = "16 November 2026";
+export const legalUpdated = "18 December 2026";

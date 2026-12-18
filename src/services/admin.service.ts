@@ -22,6 +22,7 @@ import {
   getUsageTodayByKey,
   usageKeys,
 } from "@/services/usage.service";
+import { clearFileActivity } from "@/services/file-activity.service";
 import { clearUsageHistory, getUsageTotals, type UsageCounts } from "@/services/usage-history.service";
 
 export type AdminUser = {
@@ -170,5 +171,5 @@ export async function setUserStatus(id: string, status: AccountStatus, reason: s
 
 export async function deleteUserAccount(id: string) {
   await connectToDatabase();
-  await Promise.all([User.deleteOne({ _id: id }), clearAllUsage(usageKeysFor(id)), clearUsageHistory(id)]);
+  await Promise.all([User.deleteOne({ _id: id }), clearAllUsage(usageKeysFor(id)), clearUsageHistory(id), clearFileActivity(id)]);
 }

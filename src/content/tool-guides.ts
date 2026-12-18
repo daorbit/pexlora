@@ -63,7 +63,7 @@ const mostlyInBrowser: SeoFaq = {
 export const inBrowser: SeoFaq = {
   question: "Are my files uploaded?",
   answer:
-    "No. This tool runs entirely in your browser, so the files stay on your device. Pexlora only counts how many files you process each day.",
+    "No. This tool runs entirely in your browser, so the files stay on your device. Pexlora only counts how many files you process each day and, if you're signed in, notes the tool, file type and size. Never the file or its name.",
 };
 
 export const pdfLimit: SeoFaq = {

@@ -2,13 +2,17 @@
 
 import { useCallback } from "react";
 import { analyticsEvents } from "@/config/analytics";
+import type { WorkspaceToolSlug } from "@/config/tools";
 import { toastCopy } from "@/content/toasts";
 import type { BatchSummary } from "@/hooks/useFileQueue";
+import { describeRun } from "@/lib/activity/describe-run";
 import { track } from "@/lib/analytics/track";
 import type { ToolOptions } from "@/lib/image/options";
 import type { ProcessedFile } from "@/lib/metadata/types";
 import { toast } from "@/lib/toast/store";
 import { vibrate } from "@/lib/utils/haptics";
+import type { FileActivityEvent } from "@/lib/validations/file-activity";
+import { reportFileActivity } from "@/services/activity-api";
 import type { ToolAction } from "@/components/workspace/toolBehaviors";
 
 type RunnerQueue = {
@@ -18,7 +22,7 @@ type RunnerQueue = {
 };
 
 export function useToolRunner(
-  tool: string,
+  tool: WorkspaceToolSlug,
   action: ToolAction | undefined,
   options: ToolOptions,
   blocked: boolean,
@@ -30,9 +34,16 @@ export function useToolRunner(
     if (!action || blocked) return;
     const { run: runFile, combine: runAll } = action;
     track(analyticsEvents.toolRun, { tool, files: readyCount });
+    const events: FileActivityEvent[] = [];
+    const recorded = async (files: File[], result: Promise<ProcessedFile>) => {
+      const processed = await result;
+      events.push(describeRun(tool, files, processed));
+      return processed;
+    };
     let summary: BatchSummary | null = null;
-    if (runAll) summary = await combine((files) => runAll(files, options));
-    else if (runFile) summary = await process((file) => runFile(file, options));
+    if (runAll) summary = await combine((files) => recorded(files, runAll(files, options)));
+    else if (runFile) summary = await process((file) => recorded([file], runFile(file, options)));
+    reportFileActivity(events);
     if (!summary) return;
 
     const { done, failed } = summary;

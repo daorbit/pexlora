@@ -5,6 +5,7 @@ import { formPresets, PHOTO_CHECKER_PRESET_PARAM, type FormPreset } from "@/conf
 import { photoCheckerCopy, originalCheckLabels } from "@/content/photo-checker";
 import { useLocationSearch } from "@/hooks/useLocationSearch";
 import { useWorkspacePerks } from "@/hooks/useWorkspacePerks";
+import { describeRun } from "@/lib/activity/describe-run";
 import type { Upsell } from "@/lib/api/upsell";
 import { detectFormat, getFileError } from "@/lib/files/detect";
 import { formKitChecks, measureFile, photoChecks, readImageTones, type FormKitCheck, type MeasuredImage } from "@/lib/form-kit/checks";
@@ -15,6 +16,7 @@ import { replaceSearchParams } from "@/lib/url/search-params";
 import { withExtension } from "@/lib/utils/file-name";
 import { vibrate } from "@/lib/utils/haptics";
 import { workspacePhase } from "@/lib/workspace/phase";
+import { reportFileActivity } from "@/services/activity-api";
 import { ApiRequestError } from "@/services/api-client";
 import { formPhotoFile } from "@/services/local-tools";
 
@@ -100,6 +102,7 @@ export function usePhotoChecker() {
     setNotice(null);
     try {
       const processed = await formPhotoFile(file, limits);
+      reportFileActivity([describeRun("exam-photo-checker", [file], processed)]);
       const width = processed.dimensions?.width ?? 0;
       const height = processed.dimensions?.height ?? 0;
       const tones = await readImageTones(processed.blob);
