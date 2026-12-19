@@ -2,7 +2,6 @@
 
 import { useSearchParams } from "next/navigation";
 import { resetPassword } from "@/actions/password-reset";
-import { analyticsEvents } from "@/config/analytics";
 import { routes } from "@/config/site";
 import { authCopy } from "@/content/auth";
 import { Alert } from "@/components/ui/Alert";
@@ -30,7 +29,6 @@ export function ResetPasswordForm() {
       action={resetPassword}
       fields={resetPasswordFields}
       submitLabel={copy.submit}
-      submitEvent={analyticsEvents.passwordResetSubmit}
       hiddenFields={{ token }}
       afterFields={
         <AuthTextLink href={routes.forgotPassword} className="self-end px-1">

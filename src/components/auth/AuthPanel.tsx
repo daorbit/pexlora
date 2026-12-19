@@ -34,7 +34,7 @@ export function AuthPanel({ initialMode }: { initialMode: AuthMode }) {
         action={mode === "signin" ? signIn : signUp}
         fields={credentialFields[mode]}
         submitLabel={copy.submit}
-        submitEvent={mode === "signin" ? analyticsEvents.loginSubmit : analyticsEvents.signUpSubmit}
+        submitEvent={mode === "signup" ? analyticsEvents.signUpSubmit : undefined}
         defaultValues={{ email }}
         onValueChange={(name, value) => name === "email" && setEmail(value)}
         afterFields={

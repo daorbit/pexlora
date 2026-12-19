@@ -2,17 +2,17 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { analyticsConfig } from "@/config/analytics";
-import { visitPath } from "@/lib/analytics/journey";
-import { describeLinkClick } from "@/lib/analytics/link-events";
+import { analyticsConfig, analyticsEvents } from "@/config/analytics";
+import { routes } from "@/config/site";
+import { isVisitTraced, visitPath } from "@/lib/analytics/journey";
+import { readSelectedPlan } from "@/lib/analytics/link-events";
 import { traceAction } from "@/lib/analytics/trace";
 import { track } from "@/lib/analytics/track";
 
-function trackLinkClick(event: MouseEvent) {
+function trackPlanClick(event: MouseEvent) {
   const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[href]") : null;
-  if (!link || "tracked" in link.dataset) return;
-  const click = describeLinkClick(link.href);
-  if (click) track(click.event, click.props, { dest: click.dest });
+  const plan = link && readSelectedPlan(link.href);
+  if (plan) track(analyticsEvents.planSelect, { plan }, { dest: routes.signUp });
 }
 
 export function useJourneyTracing() {
@@ -22,11 +22,13 @@ export function useJourneyTracing() {
   useEffect(() => {
     if (lastPath.current === pathname) return;
     lastPath.current = pathname;
-    traceAction(analyticsConfig.pageViewAction, {}, { src: visitPath(pathname), dest: pathname });
+    const traced = isVisitTraced(pathname);
+    const src = visitPath(pathname);
+    if (!traced) traceAction(analyticsConfig.pageViewAction, {}, { src, dest: pathname });
   }, [pathname]);
 
   useEffect(() => {
-    document.addEventListener("click", trackLinkClick, true);
-    return () => document.removeEventListener("click", trackLinkClick, true);
+    document.addEventListener("click", trackPlanClick, true);
+    return () => document.removeEventListener("click", trackPlanClick, true);
   }, []);
 }

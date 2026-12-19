@@ -89,7 +89,6 @@ export function useCheckout() {
   const buy = useCallback(
     async (plan: PlanId) => {
       setPendingPlan(plan);
-      track(analyticsEvents.checkoutStart, { plan });
       const result = await createOrder(plan, currentCurrency());
       if (result.ok) return open(plan, result.order);
       setPendingPlan(null);
