@@ -2,7 +2,7 @@ export const analyticsConfig = {
   trackerSrc: "https://quantalog-be.daorbit.in/tracker.js",
   siteId: "fY0q62_Tln7senc9",
   gtmId: "GTM-5P46JHFG",
-  traceUrl: "https://analytics.fabbuilder.com/api/tenant/6ad0b2e589347a868f599ddd/trace",
+  traceUrl: "https://analytics.fabbuilder.com/api/tenant/6b1250ff7ddd8ad84d81bf3e/trace",
   pageViewAction: "page_view",
   queueLimit: 50,
   retryMs: 1500,
