@@ -2,7 +2,9 @@
 
 import { useActionState, type FormEvent, type ReactNode } from "react";
 import { LoaderCircle } from "lucide-react";
+import type { AnalyticsEvent } from "@/config/analytics";
 import { useNextPath } from "@/hooks/useNextPath";
+import { track } from "@/lib/analytics/track";
 import { NEXT_PARAM } from "@/lib/url/next-path";
 import type { AuthFieldName, AuthFormState } from "@/lib/validations/auth";
 import { Alert } from "@/components/ui/Alert";
@@ -25,6 +27,7 @@ type AuthFormProps = {
   action: (state: AuthFormState, formData: FormData) => Promise<AuthFormState>;
   fields: AuthField[];
   submitLabel: string;
+  submitEvent?: AnalyticsEvent;
   hiddenFields?: Record<string, string>;
   beforeFields?: ReactNode;
   afterFields?: ReactNode;
@@ -36,6 +39,7 @@ export function AuthForm({
   action,
   fields,
   submitLabel,
+  submitEvent,
   hiddenFields,
   beforeFields,
   afterFields,
@@ -53,7 +57,13 @@ export function AuthForm({
   };
 
   return (
-    <form action={formAction} onChange={onValueChange ? handleChange : undefined} className="flex flex-col gap-2.5 lg:gap-3" noValidate>
+    <form
+      action={formAction}
+      onSubmit={submitEvent ? () => track(submitEvent) : undefined}
+      onChange={onValueChange ? handleChange : undefined}
+      className="flex flex-col gap-2.5 lg:gap-3"
+      noValidate
+    >
       {next && <input type="hidden" name={NEXT_PARAM} value={next} />}
       {hiddenFields &&
         Object.entries(hiddenFields).map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}

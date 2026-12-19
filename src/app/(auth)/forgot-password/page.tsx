@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { requestPasswordReset } from "@/actions/password-reset";
+import { analyticsEvents } from "@/config/analytics";
 import { routes } from "@/config/site";
 import { authCopy } from "@/content/auth";
 import { AuthCard } from "@/components/auth/AuthCard";
@@ -24,7 +25,7 @@ export default function ForgotPasswordPage() {
         </AuthTextLink>
       }
     >
-      <AuthForm action={requestPasswordReset} fields={forgotPasswordFields} submitLabel={copy.submit} />
+      <AuthForm action={requestPasswordReset} fields={forgotPasswordFields} submitLabel={copy.submit} submitEvent={analyticsEvents.passwordResetRequest} />
     </AuthCard>
   );
 }

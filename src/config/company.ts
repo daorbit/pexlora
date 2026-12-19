@@ -8,7 +8,8 @@ export const company = {
   showSocialLinks: false,
   analyticsName: "Quantalog",
   analyticsUrl: "https://quantalog.daorbit.in",
+  tracingName: "FAB Builder Analytics",
   formsHost: "forms.daorbit.in",
 } as const;
 
-export const legalUpdated = "18 December 2026";
+export const legalUpdated = "19 December 2026";

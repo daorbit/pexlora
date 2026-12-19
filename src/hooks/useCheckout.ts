@@ -37,6 +37,7 @@ export function useCheckout() {
         celebrate();
         router.refresh();
       } catch {
+        track(analyticsEvents.paymentPending, { plan }, { dest: routes.dashboardSettings });
         toast.info(checkoutCopy.pending);
         router.push(routes.dashboardSettings);
       } finally {
@@ -88,6 +89,7 @@ export function useCheckout() {
   const buy = useCallback(
     async (plan: PlanId) => {
       setPendingPlan(plan);
+      track(analyticsEvents.checkoutStart, { plan });
       const result = await createOrder(plan, currentCurrency());
       if (result.ok) return open(plan, result.order);
       setPendingPlan(null);

@@ -3,6 +3,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { UserRound } from "lucide-react";
+import { analyticsEvents } from "@/config/analytics";
 import { AI_TEXT_LIMITS } from "@/config/limits";
 import { textHandoffKey } from "@/config/text-tools";
 import { textToolCopy } from "@/content/ai";
@@ -11,6 +12,7 @@ import { useScrollToResult } from "@/hooks/useScrollToResult";
 import { useTextToolSession } from "@/hooks/useTextToolSession";
 import { countWords } from "@/lib/ai/text-stats";
 import type { AiTextReport } from "@/lib/ai/types";
+import { track } from "@/lib/analytics/track";
 import { handOff } from "@/lib/utils/file-handoff";
 import { detectAiText } from "@/services/ai-api";
 import { Button } from "@/components/ui/Button";
@@ -59,6 +61,7 @@ export function AiDetectorWorkspace({ peerHref }: { peerHref: string }) {
   const run = () => {
     if (!ready || detector.pending) return;
     setCheckedText(text);
+    track(analyticsEvents.toolRun, { tool: "ai-text-detector", words });
     detector.run(text);
   };
 

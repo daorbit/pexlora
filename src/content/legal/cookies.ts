@@ -10,16 +10,16 @@ export const cookiePolicy: LegalDocument = {
   navLabel: "Cookies",
   title: "Cookie Policy",
   metaTitle: "Cookie Policy",
-  description: `${name} uses only the cookies needed to sign you in. No advertising or tracking cookies.`,
-  lead: `${name} keeps cookies to the minimum: a few that make sign-in work, and nothing that tracks or advertises. That's why you won't see a cookie banner.`,
+  description: `${name} uses only the cookies needed to sign you in and recognise your account. No advertising cookies.`,
+  lead: `${name} keeps cookies to the minimum: a few that make sign-in work, and nothing that advertises.`,
   highlights: [
     {
       title: "Essential only",
       body: "Every cookie we set is needed to sign you in or keep you signed in.",
     },
     {
-      title: "No tracking cookies",
-      body: `Our analytics, ${company.analyticsName}, is cookieless and stores no IP addresses.`,
+      title: "Analytics",
+      body: `Our analytics, ${company.analyticsName}, is cookieless and stores no IP addresses. ${company.tracingName} uses your account ID, or a random ID in your browser's storage when you're signed out.`,
     },
     {
       title: "No advertising",
@@ -36,6 +36,7 @@ export const cookiePolicy: LegalDocument = {
           columns: ["Name", "Purpose", "Lasts"],
           rows: [
             ["pexlora_session", "Keeps you signed in. HTTP-only, so page scripts can't read it.", "7 days"],
+            ["pexlora_signed_in", `Holds your account ID so pages can show you as signed in and link usage records in ${company.tracingName} to your account.`, "7 days"],
             ["pexlora_oauth", "Protects Sign in with Google from forgery while you sign in.", "10 minutes"],
             ["pexlora_one_tap", "Protects Google One Tap sign-in from forgery.", "10 minutes"],
           ],
@@ -48,7 +49,7 @@ export const cookiePolicy: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Some preferences and your saved work are kept in your browser's storage. They never leave your device:",
+          text: "Some preferences and your saved work are kept in your browser's storage. They never leave your device, except the random analytics ID (sent while you're signed out) and the last page you opened, which are part of usage records:",
         },
         {
           type: "table",
@@ -56,6 +57,8 @@ export const cookiePolicy: LegalDocument = {
           rows: [
             ["pexlora-theme", "Remembers light or dark mode.", "Until you change it"],
             ["pexlora-sidebar", "Remembers whether the dashboard sidebar is collapsed.", "Until you change it"],
+            ["pexlora-anonymous-id", `A random ID that groups your usage records in ${company.tracingName} while you're signed out.`, "Until you clear site data"],
+            ["pexlora-last-path", "Remembers the last page you opened so usage records show the order of pages.", "Until you close the tab"],
             ["Workspace sessions (IndexedDB)", "Restores queued files, results and AI outputs.", "24 hours, or until Clear All"],
           ],
         },

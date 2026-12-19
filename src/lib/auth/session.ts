@@ -31,7 +31,7 @@ export async function createSession(userId: string, version = 0) {
     path: "/",
     expires: new Date(expiresAt),
   });
-  cookieStore.set(SIGNED_IN_COOKIE, "1", { secure: env.isProduction, sameSite: "lax", path: "/", expires: new Date(expiresAt) });
+  cookieStore.set(SIGNED_IN_COOKIE, userId, { secure: env.isProduction, sameSite: "lax", path: "/", expires: new Date(expiresAt) });
 }
 
 export async function getSession() {

@@ -4,8 +4,10 @@ import { useCallback, useRef, useState } from "react";
 import { formPresets, PHOTO_CHECKER_PRESET_PARAM, type FormPreset } from "@/config/form-presets";
 import { photoCheckerCopy, originalCheckLabels } from "@/content/photo-checker";
 import { useLocationSearch } from "@/hooks/useLocationSearch";
+import { analyticsEvents } from "@/config/analytics";
 import { useWorkspacePerks } from "@/hooks/useWorkspacePerks";
 import { describeRun } from "@/lib/activity/describe-run";
+import { track } from "@/lib/analytics/track";
 import type { Upsell } from "@/lib/api/upsell";
 import { detectFormat, getFileError } from "@/lib/files/detect";
 import { formKitChecks, measureFile, photoChecks, readImageTones, type FormKitCheck, type MeasuredImage } from "@/lib/form-kit/checks";
@@ -103,6 +105,7 @@ export function usePhotoChecker() {
     try {
       const processed = await formPhotoFile(file, limits);
       reportFileActivity([describeRun("exam-photo-checker", [file], processed)]);
+      track(analyticsEvents.toolDone, { tool: "exam-photo-checker", done: 1, failed: 0 });
       const width = processed.dimensions?.width ?? 0;
       const height = processed.dimensions?.height ?? 0;
       const tones = await readImageTones(processed.blob);

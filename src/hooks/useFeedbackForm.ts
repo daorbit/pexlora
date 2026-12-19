@@ -3,8 +3,10 @@
 import { usePathname } from "next/navigation";
 import { useState, useTransition } from "react";
 import { submitFeedback } from "@/actions/feedback";
+import { analyticsEvents } from "@/config/analytics";
 import { FEEDBACK_TEXT_LIMITS, type FeedbackKind } from "@/config/feedback";
 import { feedbackCopy } from "@/content/feedback";
+import { track } from "@/lib/analytics/track";
 import { toast } from "@/lib/toast/store";
 import type { FeedbackDraft } from "@/lib/user-feedback/store";
 
@@ -27,6 +29,7 @@ export function useFeedbackForm(initial: FeedbackDraft, onDone: () => void) {
         setError(result.message);
         return;
       }
+      track(analyticsEvents.feedbackSubmit, { kind });
       toast.success(feedbackCopy.sent);
       onDone();
     });

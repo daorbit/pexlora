@@ -3,7 +3,9 @@
 import { useActionState, useState } from "react";
 import { KeyRound } from "lucide-react";
 import { updatePassword } from "@/actions/account";
+import { analyticsEvents } from "@/config/analytics";
 import { accountCopy } from "@/content/account";
+import { track } from "@/lib/analytics/track";
 import type { AccountFormState, PasswordField } from "@/lib/validations/account";
 import { Button } from "@/components/ui/Button";
 import { FormField } from "@/components/ui/FormField";
@@ -51,7 +53,12 @@ export function PasswordSettings({ hasPassword }: { hasPassword: boolean }) {
       )}
 
       {open && (
-        <form action={formAction} className="flex flex-col gap-3 px-5 pb-5" noValidate>
+        <form
+          action={formAction}
+          onSubmit={() => track(analyticsEvents.passwordChangeSubmit)}
+          className="flex flex-col gap-3 px-5 pb-5"
+          noValidate
+        >
           {state?.status === "error" && <FormStatus state={state} />}
           {passwordFields(hasPassword).map((field) => (
             <FormField

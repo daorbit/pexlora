@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { AnalyticsScript } from "@/components/layout/AnalyticsScript";
 import { BlockingScript } from "@/components/layout/BlockingScript";
 import { GoogleTagManager } from "@/components/layout/GoogleTagManager";
+import { JourneyTracer } from "@/components/layout/JourneyTracer";
 import { ConfettiHost } from "@/components/ui/ConfettiHost";
 import { FeedbackHost } from "@/components/user-feedback/FeedbackHost";
 import { Toaster } from "@/components/ui/Toaster";
@@ -85,6 +86,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GoogleTagManager />
       </head>
       <body className="flex min-h-full flex-col">
+        <Suspense fallback={null}>
+          <JourneyTracer />
+        </Suspense>
         {children}
         <Suspense fallback={null}>
           <Toaster />

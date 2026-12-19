@@ -24,8 +24,8 @@ export async function proxy(request: NextRequest) {
   }
 
   const response = NextResponse.next();
-  if (session && !request.cookies.has(SIGNED_IN_COOKIE)) {
-    response.cookies.set(SIGNED_IN_COOKIE, "1", {
+  if (session && request.cookies.get(SIGNED_IN_COOKIE)?.value !== session.userId) {
+    response.cookies.set(SIGNED_IN_COOKIE, session.userId, {
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
       path: "/",

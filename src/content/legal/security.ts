@@ -78,6 +78,7 @@ export const securityPage: LegalDocument = {
           items: [
             "Signed-out daily limits use a salted hash of the IP address, deleted after 48 hours.",
             `Analytics (${company.analyticsName}) sets no cookies and stores no IP addresses.`,
+            `${company.tracingName} records pages opened and main actions against an account ID or a random browser ID. Never files, file names, text or email addresses.`,
             "Saved work lives only in your browser for 24 hours.",
             `For signed-in users we keep the tool used, file type, number of files, size and time for ${FILE_ACTIVITY_RETENTION_DAYS} days, and daily usage totals with the account. Never the file, its name or a preview.`,
           ],

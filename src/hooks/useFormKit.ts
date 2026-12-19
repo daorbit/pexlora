@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { analyticsEvents } from "@/config/analytics";
 import { formKitCopy } from "@/content/form-kit";
 import { useAiAction } from "@/hooks/useAiAction";
 import { useWorkspacePerks } from "@/hooks/useWorkspacePerks";
 import { describeRun } from "@/lib/activity/describe-run";
+import { track } from "@/lib/analytics/track";
 import type { Upsell } from "@/lib/api/upsell";
 import { getFileError } from "@/lib/files/detect";
 import { formKitChecks, readImageTones, type FormKitCheck } from "@/lib/form-kit/checks";
@@ -35,6 +37,7 @@ type Notice = { message: string; upsell: Upsell } | null;
 async function makeResult(rule: FormKitRule, file: File): Promise<FormKitResult> {
   const processed = await formPhotoFile(file, ruleOptions(rule));
   reportFileActivity([describeRun("form-kit", [file], processed)]);
+  track(analyticsEvents.toolDone, { tool: "form-kit", done: 1, failed: 0 });
   const width = processed.dimensions?.width ?? 0;
   const height = processed.dimensions?.height ?? 0;
   const output = { blob: processed.blob, width, height };

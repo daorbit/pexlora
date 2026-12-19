@@ -1,5 +1,6 @@
 import { analyticsConfig, type AnalyticsEvent } from "@/config/analytics";
 import { pushDataLayer } from "@/lib/analytics/data-layer";
+import { traceAction, type TraceRoute } from "@/lib/analytics/trace";
 
 type Props = Record<string, string | number | boolean>;
 
@@ -24,8 +25,9 @@ function flush() {
   else pending.length = 0;
 }
 
-export function track(name: AnalyticsEvent, props: Props = {}) {
+export function track(name: AnalyticsEvent, props: Props = {}, route?: TraceRoute) {
   if (typeof window === "undefined") return;
+  traceAction(name, props, route);
   try {
     pushDataLayer(name, props);
   } catch {}

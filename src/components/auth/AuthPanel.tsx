@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { signIn, signUp } from "@/actions/auth";
+import { analyticsEvents } from "@/config/analytics";
 import { routes } from "@/config/site";
 import { authCopy, type AuthMode } from "@/content/auth";
 import { AuthForm } from "@/components/auth/AuthForm";
@@ -33,6 +34,7 @@ export function AuthPanel({ initialMode }: { initialMode: AuthMode }) {
         action={mode === "signin" ? signIn : signUp}
         fields={credentialFields[mode]}
         submitLabel={copy.submit}
+        submitEvent={mode === "signin" ? analyticsEvents.loginSubmit : analyticsEvents.signUpSubmit}
         defaultValues={{ email }}
         onValueChange={(name, value) => name === "email" && setEmail(value)}
         afterFields={

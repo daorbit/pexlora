@@ -3,6 +3,7 @@
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { RefreshCw, SearchCheck } from "lucide-react";
+import { analyticsEvents } from "@/config/analytics";
 import { AI_TEXT_LIMITS } from "@/config/limits";
 import { textHandoffKey } from "@/config/text-tools";
 import { humanizerCopy } from "@/content/ai";
@@ -13,6 +14,7 @@ import { useTextToolSession } from "@/hooks/useTextToolSession";
 import { humanScore } from "@/lib/ai/human-score";
 import { countWords } from "@/lib/ai/text-stats";
 import { HUMANIZE_STRENGTHS, HUMANIZE_TONES, type HumanizeStrength, type HumanizeTone } from "@/lib/ai/types";
+import { track } from "@/lib/analytics/track";
 import { handOff } from "@/lib/utils/file-handoff";
 import { humanizeText } from "@/services/ai-api";
 import { Button } from "@/components/ui/Button";
@@ -63,6 +65,7 @@ export function HumanizerWorkspace({ peerHref }: { peerHref: string }) {
   const run = () => {
     if (!ready || humanizer.pending) return;
     setSource(text);
+    track(analyticsEvents.toolRun, { tool: "ai-humanizer", words });
     humanizer.run(text, tone, strength);
   };
 

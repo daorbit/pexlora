@@ -24,7 +24,7 @@ export const privacyPolicy: LegalDocument = {
     },
     {
       title: "No ads, no selling",
-      body: "We don't sell data, share it with advertisers or build profiles. There are no advertising cookies.",
+      body: "We don't sell data, share it with advertisers or build advertising profiles. There are no advertising cookies.",
     },
     {
       title: "Cookieless analytics",
@@ -104,7 +104,7 @@ export const privacyPolicy: LegalDocument = {
         },
         {
           type: "p",
-          text: `If you're signed in, each time you process files we record which tool you used, the file type before and after, the number of files, their size and the time. We never record the file itself, its name, a preview or anything inside it. Our administrators can see these records for support, to prevent abuse and to learn which tools matter. They are deleted automatically after ${FILE_ACTIVITY_RETENTION_DAYS} days, or sooner if your account is deleted. Nothing like this is recorded when you're signed out.`,
+          text: `If you're signed in, each time you process files we record which tool you used, the file type before and after, the number of files, their size and the time. We never record the file itself, its name, a preview or anything inside it. Our administrators can see these records for support, to prevent abuse and to learn which tools matter. They are deleted automatically after ${FILE_ACTIVITY_RETENTION_DAYS} days, or sooner if your account is deleted. These file details are not recorded when you're signed out.`,
         },
         {
           type: "p",
@@ -137,6 +137,10 @@ export const privacyPolicy: LegalDocument = {
         {
           type: "p",
           text: `We use ${company.analyticsName}, ${company.legalName}'s own privacy-first analytics, to understand which pages are useful. It records the page address, the referring site, campaign parameters, device type and country. It sets no cookies, stores no IP addresses and doesn't follow you across websites.`,
+        },
+        {
+          type: "p",
+          text: `We also use ${company.tracingName} to understand how ${name} is used. It records the pages you open (without any query string) and the main actions you take, such as signing in, adding or processing files, which tool and how many files, saving results, sending feedback and checkout steps, with the time. If you're signed in, these records are linked to your account ID. If you're signed out, they are linked to a random ID kept in your browser's storage. We never send your files, file names, text, email address, password or payment details. These records have no automatic deletion date yet. Email us to have yours deleted.`,
         },
       ],
     },
@@ -190,6 +194,7 @@ export const privacyPolicy: LegalDocument = {
             ["Cloudflare Workers AI", "AI features", "Images and text you submit to AI tools"],
             ["Google", "Sign-in with Google and account emails (Gmail)", "Name, email, Google account ID, email contents"],
             [`${company.legalName} (${company.analyticsName}, Forms)`, "Analytics and contact forms", "Page views, form answers"],
+            [company.tracingName, "Usage analytics", "Account ID or random browser ID, pages opened, actions taken"],
           ],
         },
         {
@@ -213,6 +218,7 @@ export const privacyPolicy: LegalDocument = {
             "Signed-in usage totals: until your account is deleted.",
             `Signed-in activity details (tool, file type, number of files, size and time): deleted automatically after ${FILE_ACTIVITY_RETENTION_DAYS} days.`,
             "Account details: until you ask us to delete your account.",
+            `${company.tracingName} usage records: until you ask us to delete them.`,
           ],
         },
       ],

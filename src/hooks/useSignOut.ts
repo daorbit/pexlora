@@ -2,7 +2,9 @@
 
 import { useCallback, useState, useTransition } from "react";
 import { signOut } from "@/actions/auth";
+import { analyticsEvents } from "@/config/analytics";
 import { routes } from "@/config/site";
+import { track } from "@/lib/analytics/track";
 import { clearAllSessions, hasSavedSessions } from "@/lib/storage/session-store";
 
 export function useSignOut() {
@@ -12,6 +14,7 @@ export function useSignOut() {
   const run = useCallback(
     () =>
       startTransition(async () => {
+        track(analyticsEvents.signOut, {}, { dest: routes.home });
         await clearAllSessions();
         await signOut();
         window.location.assign(routes.home);
