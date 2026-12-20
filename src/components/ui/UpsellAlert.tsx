@@ -26,6 +26,7 @@ export function UpsellAlert({ message, upsell }: { message: string | null; upsel
           <ButtonLink
             href={upsellHref[upsell]}
             size="sm"
+            data-traced
             onClick={() => track(analyticsEvents.upsellClick, { upsell }, { dest: upsellHref[upsell] })}
           >
             {upsellCopy[upsell]}

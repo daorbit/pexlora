@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { lockScroll } from "@/lib/utils/scroll-lock";
 
 export function useOverlayLock(open: boolean, onClose: () => void, closeAtQuery?: string) {
   useEffect(() => {
@@ -10,11 +11,11 @@ export function useOverlayLock(open: boolean, onClose: () => void, closeAtQuery?
     const onResize = () => media?.matches && onClose();
     document.addEventListener("keydown", onKey);
     media?.addEventListener("change", onResize);
-    document.body.style.overflow = "hidden";
+    const unlock = lockScroll();
     return () => {
       document.removeEventListener("keydown", onKey);
       media?.removeEventListener("change", onResize);
-      document.body.style.overflow = "";
+      unlock();
     };
   }, [open, onClose, closeAtQuery]);
 }

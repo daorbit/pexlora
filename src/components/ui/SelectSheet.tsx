@@ -12,10 +12,11 @@ type SelectSheetProps<T extends string> = {
   options: { value: T; label: string }[];
   onChange: (value: T) => void;
   closeLabel: string;
+  hideLabel?: boolean;
   className?: string;
 };
 
-export function SelectSheet<T extends string>({ label, value, options, onChange, closeLabel, className }: SelectSheetProps<T>) {
+export function SelectSheet<T extends string>({ label, value, options, onChange, closeLabel, hideLabel, className }: SelectSheetProps<T>) {
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
   const titleId = useId();
@@ -40,7 +41,7 @@ export function SelectSheet<T extends string>({ label, value, options, onChange,
         )}
       >
         <span className="flex min-w-0 items-baseline gap-1.5 text-[15px]">
-          <span className="text-secondary">{label}:</span>
+          <span className={cn("text-secondary", hideLabel && "sr-only")}>{label}:</span>
           <span className="truncate font-semibold">{current?.label}</span>
         </span>
         <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-ink text-ink-foreground">
@@ -60,7 +61,7 @@ export function SelectSheet<T extends string>({ label, value, options, onChange,
               role="dialog"
               aria-modal="true"
               aria-labelledby={titleId}
-              className="relative flex max-h-[80dvh] flex-col gap-2 overflow-y-auto rounded-t-3xl bg-surface px-3 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] motion-safe:animate-fade-up"
+              className="relative flex max-h-[80dvh] flex-col gap-2 overflow-y-auto rounded-t-3xl bg-surface px-3 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] motion-safe:animate-sheet-up"
             >
               <div className="flex items-center justify-between px-2 py-1">
                 <p id={titleId} className="text-[15px] font-semibold">

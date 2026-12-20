@@ -5,6 +5,7 @@ import { signIn, signUp } from "@/actions/auth";
 import { analyticsEvents } from "@/config/analytics";
 import { routes } from "@/config/site";
 import { authCopy, type AuthMode } from "@/content/auth";
+import { traceClick } from "@/lib/analytics/track";
 import { AuthForm } from "@/components/auth/AuthForm";
 import { AuthHeading } from "@/components/auth/AuthHeading";
 import { AuthModeSwitch } from "@/components/auth/AuthModeSwitch";
@@ -22,6 +23,7 @@ export function AuthPanel({ initialMode }: { initialMode: AuthMode }) {
   const switchMode = () => {
     const next = mode === "signin" ? "signup" : "signin";
     setMode(next);
+    traceClick(modePaths[next], "auth_switch");
     window.history.replaceState(null, "", `${modePaths[next]}${window.location.search}`);
   };
 

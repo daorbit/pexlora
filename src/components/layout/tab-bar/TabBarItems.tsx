@@ -17,7 +17,7 @@ function TabIcon({ icon: Icon, active }: { icon: LucideIcon; active: boolean }) 
         active ? "bg-primary text-primary-foreground" : "text-secondary",
       )}
     >
-      <Icon className="size-5" strokeWidth={2.1} aria-hidden />
+      <Icon className={cn("size-5", active && "motion-safe:animate-pop")} strokeWidth={2.1} aria-hidden />
     </span>
   );
 }

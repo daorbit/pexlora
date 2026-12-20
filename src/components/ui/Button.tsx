@@ -8,7 +8,7 @@ type Variant = "primary" | "ink" | "secondary" | "outline" | "plain" | "nav" | "
 type Size = "sm" | "md" | "lg" | "xl" | "2xl";
 
 const base =
-  "inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40";
+  "inline-flex items-center justify-center gap-2 font-semibold whitespace-nowrap transition-[color,background-color,border-color,text-decoration-color,scale] motion-safe:not-disabled:active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:opacity-40";
 
 const variants: Record<Variant, string> = {
   primary: "bg-primary text-primary-foreground hover:bg-primary-hover",

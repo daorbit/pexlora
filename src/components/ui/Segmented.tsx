@@ -37,7 +37,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn(chips ? segmentedChipsTrack : segmentedTrack, stretch && "flex w-full", className)}
+      className={cn("slide-pill", chips ? segmentedChipsTrack : segmentedTrack, stretch && "flex w-full", className)}
     >
       {options.map((option) => (
         <button

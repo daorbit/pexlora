@@ -46,7 +46,14 @@ export function WorkspaceSteps({ phase, fileCount, doneCount, total, firstLabel,
         return (
           <Fragment key={index}>
             {index > 0 && (
-              <li aria-hidden className={cn("h-0.5 w-5 shrink-0 rounded-full sm:w-9", state === "upcoming" ? "bg-separator" : "bg-primary")} />
+              <li aria-hidden className="h-0.5 w-5 shrink-0 overflow-hidden rounded-full bg-separator sm:w-9">
+                <span
+                  className={cn(
+                    "block h-full origin-left bg-primary motion-safe:transition-[scale] motion-safe:duration-500",
+                    state === "upcoming" ? "scale-x-0" : "scale-x-100",
+                  )}
+                />
+              </li>
             )}
             <li aria-current={current ? "step" : undefined} className="flex min-w-0 items-center gap-2">
               <span
@@ -55,7 +62,7 @@ export function WorkspaceSteps({ phase, fileCount, doneCount, total, firstLabel,
                   circle[state],
                 )}
               >
-                {state === "done" && <Check className="size-3.5" strokeWidth={3.2} aria-hidden />}
+                {state === "done" && <Check className="size-3.5 motion-safe:animate-pop" strokeWidth={3.2} aria-hidden />}
                 {state === "working" && <LoaderCircle className="size-3.5 animate-spin" strokeWidth={2.8} aria-hidden />}
                 {(state === "active" || state === "upcoming") && index + 1}
               </span>

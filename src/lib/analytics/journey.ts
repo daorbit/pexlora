@@ -3,6 +3,7 @@ const STORAGE_KEY = "pexlora-last-path";
 let current: string | null = null;
 let previous: string | null = null;
 let tracedDest: string | null = null;
+let reloaded = false;
 
 function readLastPath() {
   try {
@@ -20,10 +21,11 @@ function saveLastPath(pathname: string) {
 
 export function markVisitTraced(dest: string) {
   tracedDest = dest;
+  saveLastPath(dest);
 }
 
 export function isVisitTraced(pathname: string) {
-  const traced = tracedDest === pathname;
+  const traced = reloaded || tracedDest === pathname;
   tracedDest = null;
   return traced;
 }
@@ -31,6 +33,7 @@ export function isVisitTraced(pathname: string) {
 export function visitPath(pathname: string) {
   if (pathname !== current) {
     previous = current ?? readLastPath();
+    reloaded = current === null && previous === pathname;
     current = pathname;
     saveLastPath(pathname);
   }

@@ -36,7 +36,18 @@
       "mcp__claude_ai_Vercel__list_project_domains",
       "mcp__claude_ai_Vercel__get_domain_config",
       "mcp__claude_ai_Vercel__get_records",
-      "ClaudeInChromeDomain(www.instagram.com)"
+      "ClaudeInChromeDomain(www.instagram.com)",
+      "Bash(node \"C:/Users/AJAY/AppData/Local/Temp/claude/s/890445522331/scratchpad/unfav.cjs\")",
+      "Bash(curl -s -o /dev/null -m 20 -w \"%{http_code}\\\\n\" http://localhost:5778/)",
+      "Bash(node \"C:/Users/AJAY/AppData/Local/Temp/claude/s/890445522331/scratchpad/shots.cjs\")",
+      "Bash(node \"C:/Users/AJAY/AppData/Local/Temp/claude/s/890445522331/scratchpad/errs.cjs\" compress-image remove-ai-metadata convert-image merge-pdf link-cleaner)",
+      "Bash(node \"C:/Users/AJAY/AppData/Local/Temp/claude/s/890445522331/scratchpad/errs.cjs\" compress-image link-cleaner compress-image resize-image)",
+      "Bash(sed -i 's/a 176px \"Search tools\" + shortcut box from `xl`/a 192px \"Search tools\" + shortcut box \\(\"Ctrl K\", or \"⌘ K\" on Apple\\) from `xl`/; s/`WhatsNewBadge` \\(lime \"New\" chip/`WhatsNewBadge` \\(grey \"New\" chip/; s/the homepage hub filter is a \"Category: All Tools\" dropdown button/the homepage hub filter is an \"All Tools\" dropdown button \\(`hideLabel`\\)/' CLAUDE.md)",
+      "Bash(grep -c '192px \"Search tools\"\\\\|\\(grey \"New\" chip\\\\|\\(`hideLabel`\\)' CLAUDE.md)",
+      "Bash(node \"C:/Users/AJAY/AppData/Local/Temp/claude/s/890445522331/scratchpad/lock.cjs\" edit)",
+      "Bash(node \"C:/Users/AJAY/AppData/Local/Temp/claude/s/890445522331/scratchpad/trace.cjs\")",
+      "Bash(sed -i -e '/HousePromoCard/d' -e '/housePromos/d' -e 's/\"flex flex-col gap-6 border-b border-separator py-10 sm:gap-10 sm:py-20 lg:flex-row lg:items-end lg:justify-between\"/\"border-b border-separator py-10 sm:py-20\"/' src/components/layout/SiteFooter.tsx)",
+      "Bash(sed -i 's/dismissible per browser via `useDismissed`\\) and the footer\\\\./dismissible per browser via `useDismissed`\\) and the sign-up prompt before a download. The footer card is hidden for now by request \\(Dec 2026\\); its `footer` entry stays in the config./' CLAUDE.md)"
     ]
   }
 }

@@ -22,6 +22,7 @@ import { ResultNameEditor } from "@/components/workspace/ResultNameEditor";
 import { MetadataDetails } from "@/components/workspace/report/MetadataDetails";
 import { ReorderButtons } from "@/components/workspace/ReorderButtons";
 import { RevealSummary } from "@/components/workspace/RevealSummary";
+import { RowPanel } from "@/components/workspace/RowPanel";
 import { RowToggle } from "@/components/workspace/RowToggle";
 import { useSwipeToDismiss } from "@/hooks/useSwipeToDismiss";
 
@@ -137,19 +138,19 @@ export function FileRow({
         </div>
       )}
       {canCompare && comparing && result && item.previewUrl && (
-        <div className="px-2.5 pb-2.5">
+        <RowPanel>
           <CompareSlider
             beforeSrc={item.previewUrl}
             afterSrc={result.url}
             beforeBytes={file.size}
             afterBytes={result.blob.size}
           />
-        </div>
+        </RowPanel>
       )}
       {canView && viewing && result && (
-        <div className="px-2.5 pb-2.5">
+        <RowPanel>
           <ResultPreview blob={result.blob} url={result.url} name={result.name} />
-        </div>
+        </RowPanel>
       )}
       {result?.insights && (
         <div className="px-3 pb-4 sm:px-5 sm:pb-5">
@@ -157,11 +158,11 @@ export function FileRow({
         </div>
       )}
       {expanded && report && (
-        <div className="flex flex-col gap-3 px-3 pb-4 sm:px-5 sm:pb-5">
+        <RowPanel className="flex flex-col gap-3 px-3 pb-4 sm:px-5 sm:pb-5">
           <RevealSummary report={report} removed={item.status === "done"} />
           {report.totalTags > 0 && <AiExplainPanel report={report} />}
           <MetadataDetails item={item} report={report} />
-        </div>
+        </RowPanel>
       )}
     </li>
   );

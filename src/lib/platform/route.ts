@@ -1,4 +1,5 @@
 import "server-only";
+import { connection } from "next/server";
 import { ApiError } from "@/lib/api/errors";
 import { requirePlatformAdmin, type PlatformAdmin } from "@/lib/platform/auth";
 
@@ -11,6 +12,7 @@ export function platformRoute<P = Record<string, never>>(
   handler: (input: { request: Request; url: URL; admin: PlatformAdmin; params: P }) => Promise<unknown>,
 ) {
   return async (request: Request, context: Context<P>) => {
+    await connection();
     try {
       const admin = await requirePlatformAdmin(request, scopes);
       const body = await handler({ request, url: new URL(request.url), admin, params: await context.params });

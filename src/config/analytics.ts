@@ -4,6 +4,7 @@ export const analyticsConfig = {
   gtmId: "GTM-5P46JHFG",
   traceUrl: "https://analytics.fabbuilder.com/api/tenant/6b1250ff7ddd8ad84d81bf3e/trace",
   pageViewAction: "page_view",
+  traceTimeoutMs: 5000,
   queueLimit: 50,
   retryMs: 1500,
   maxRetries: 20,

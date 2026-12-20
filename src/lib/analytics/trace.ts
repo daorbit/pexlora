@@ -11,24 +11,44 @@ type Trace = {
   userId: string;
   src: string;
   action: string;
-  dest?: string;
-  params?: TraceParams;
+  dest: string;
+  params: TraceParams;
 };
 
-export async function trace({ userId, src, action, dest = src, params = {} }: Trace) {
+const queue: Trace[] = [];
+let sending = false;
+let flushesOnLeave = false;
+
+async function send({ userId, src, action, dest, params }: Trace) {
   try {
     await apiRequest(`${analyticsConfig.traceUrl}/${encodeURIComponent(userId)}/new`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ src: normalizePath(src), action, dest: normalizePath(dest), params }),
       keepalive: true,
+      signal: AbortSignal.timeout(analyticsConfig.traceTimeoutMs),
     });
   } catch {}
 }
 
-export function traceAction(action: string, params?: TraceParams, route: TraceRoute = {}) {
+async function sendInOrder() {
+  if (sending) return;
+  sending = true;
+  for (let next = queue.shift(); next; next = queue.shift()) await send(next);
+  sending = false;
+}
+
+function flushOnLeave() {
+  if (flushesOnLeave) return;
+  flushesOnLeave = true;
+  window.addEventListener("pagehide", () => queue.splice(0).forEach((item) => void send(item)));
+}
+
+export function traceAction(action: string, params: TraceParams = {}, route: TraceRoute = {}) {
   try {
     const { pathname } = window.location;
-    void trace({ userId: readTraceUserId(), src: route.src ?? pathname, dest: route.dest ?? pathname, action, params });
+    queue.push({ userId: readTraceUserId(), src: route.src ?? pathname, dest: route.dest ?? pathname, action, params });
+    flushOnLeave();
+    void sendInOrder();
   } catch {}
 }

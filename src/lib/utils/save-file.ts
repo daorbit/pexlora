@@ -52,7 +52,11 @@ export async function shareFiles(files: SavableFile[]): Promise<ShareOutcome> {
 
 export async function saveFiles(files: SavableFile[], zipName: string) {
   const shareable = photoShareFiles(files);
-  if (shareable && (await share(shareable)) !== "failed") return;
+  if (shareable) {
+    const outcome = await share(shareable);
+    if (outcome !== "failed") return outcome === "shared";
+  }
   if (files.length === 1) downloadBlob(files[0].blob, files[0].name);
   else await downloadZip(files, zipName);
+  return true;
 }

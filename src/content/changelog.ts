@@ -22,6 +22,16 @@ export const changelogCopy = {
 
 export const changelog: ChangelogEntry[] = [
   {
+    date: "2026-12-20",
+    title: "Smoother to use",
+    changes: [
+      { type: "improved", text: "The homepage is shorter: the upload box sits higher and the tool list is easier to scan." },
+      { type: "improved", text: "The Download button now confirms when your file is saved." },
+      { type: "improved", text: "Messages stay open while you point at them, so there is time to press Undo." },
+      { type: "improved", text: "Tabs, steps, questions and file details now move smoothly instead of jumping." },
+    ],
+  },
+  {
     date: "2026-12-10",
     title: "Exam Form Kit and Photo Checker",
     changes: [
@@ -53,9 +63,8 @@ export const changelog: ChangelogEntry[] = [
     title: "Find your tools faster",
     changes: [
       { type: "new", text: "Search all tools right on the homepage. Type what you want to do, like “make photo smaller” or “join PDFs”.", href: "/#all-tools" },
-      { type: "new", text: "Star any tool to save it. Your saved tools show first on the homepage, in search and in the shortcuts." },
       { type: "new", text: "On phones, a bottom bar takes you home, to all tools, to search or to your account in one tap." },
-      { type: "improved", text: "Search understands everyday words and small typos, and shows your saved and recent tools before you type." },
+      { type: "improved", text: "Search understands everyday words and small typos, and shows your recent tools before you type." },
     ],
   },
   {

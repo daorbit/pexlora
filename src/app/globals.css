@@ -161,6 +161,9 @@
   --animate-orbit-spin: orbit-spin 2.4s linear infinite;
   --animate-float-y: float-y 3.2s ease-in-out infinite;
   --animate-done-flash: done-flash 1.4s ease-out both;
+  --animate-panel-in: panel-in 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  --animate-sheet-up: sheet-up 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-toast-out: toast-out 0.18s ease-in both;
   --animate-row-in: row-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) var(--row-delay, 0s) both;
   --animate-zip-out: zip-sheet 1.8s cubic-bezier(0.3, 0.6, 0.3, 1) var(--zip-delay, 0s) infinite both;
   --animate-zip-in: zip-sheet 1.8s cubic-bezier(0.7, 0, 0.7, 0.4) var(--zip-delay, 0s) infinite reverse both;
@@ -363,6 +366,26 @@
     100% {
       background-color: transparent;
       color: var(--color-foreground);
+    }
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  @keyframes toast-out {
+    to {
+      opacity: 0;
+      scale: 0.94;
     }
   }
 
@@ -631,6 +654,68 @@
   }
 }
 
+@utility slide-pill {
+  @supports (anchor-scope: all) {
+    position: relative;
+    isolation: isolate;
+    anchor-scope: --active-pill;
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: anchor(--active-pill top);
+      left: anchor(--active-pill left);
+      width: anchor-size(--active-pill width);
+      height: anchor-size(--active-pill height);
+      border-radius: 8px;
+      background-color: var(--primary);
+      pointer-events: none;
+    }
+
+    &:has(:disabled)::before {
+      opacity: 0.5;
+    }
+
+    & > [aria-checked="true"] {
+      anchor-name: --active-pill;
+      background-color: transparent;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::before {
+        transition:
+          top 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+          left 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+          width 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+    }
+  }
+}
+
+@utility smooth-details {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (interpolate-size: allow-keywords) {
+      interpolate-size: allow-keywords;
+
+      &::details-content {
+        height: 0;
+        overflow: clip;
+        opacity: 0;
+        transition:
+          height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+          opacity 0.3s ease,
+          content-visibility 0.3s allow-discrete;
+      }
+
+      &[open]::details-content {
+        height: auto;
+        opacity: 1;
+      }
+    }
+  }
+}
+
 @utility tile-tint {
   background: color-mix(in srgb, var(--tone) 12%, var(--surface));
 }
@@ -734,6 +819,10 @@ html.theme-reveal::view-transition-new(root) {
   h3 {
     font-family: var(--font-display);
     text-wrap: balance;
+  }
+
+  p {
+    text-wrap-style: pretty;
   }
 
   summary::-webkit-details-marker {

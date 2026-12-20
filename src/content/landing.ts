@@ -22,7 +22,6 @@ export const heroCopy = {
     { id: "fast", label: "Done in seconds" },
   ],
   recentLabel: "(recently used)",
-  savedLabel: "(saved)",
   shortcutShortLabels: {
     "remove-metadata": "Clean",
     "view-metadata": "View",
@@ -71,7 +70,6 @@ export const hubCopy = {
   filterLabel: "Filter tools",
   filterShortLabel: "Category",
   filterClose: "Close",
-  open: "Open Tool",
 };
 
 export const showcaseFile = {

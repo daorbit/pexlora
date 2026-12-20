@@ -11,8 +11,8 @@ export function HomeHero() {
   return (
     <section className="relative -mt-14">
       <div aria-hidden className="dot-grid absolute inset-x-0 top-0 h-130 sm:h-160" />
-      <Container className="relative flex flex-col items-center gap-4 pt-18 pb-4 text-center sm:gap-7 sm:pt-28 sm:pb-16 lg:pt-30">
-        <h1 className="flex flex-col items-center gap-3 sm:gap-5">
+      <Container className="relative flex flex-col items-center gap-5 pt-18 pb-4 text-center sm:gap-7 sm:pt-22 sm:pb-12 lg:pt-24">
+        <h1 className="flex flex-col items-center gap-3 sm:gap-4">
           <span className="inline-flex items-center gap-3 text-[10.5px] font-bold tracking-[0.16em] text-secondary uppercase motion-safe:animate-rise sm:text-xs sm:tracking-[0.2em]">
             {heroCopy.eyebrow}
             <span className="hidden h-px w-9 bg-primary sm:block" aria-hidden />
@@ -25,20 +25,20 @@ export function HomeHero() {
             <Highlight>{heroCopy.highlight}</Highlight>
           </span>
         </h1>
-        <p className="max-w-xl px-2 text-[13.5px] leading-normal text-secondary motion-safe:animate-rise sm:px-0 sm:text-[15.5px] sm:leading-relaxed">
+        <p className="max-w-xl px-2 text-balance sm:max-w-2xl text-[13.5px] leading-normal text-secondary motion-safe:animate-rise sm:px-0 sm:text-[15.5px] sm:leading-relaxed">
           {heroCopy.description}
         </p>
         <div className="motion-safe:animate-fade-up motion-safe:[animation-delay:200ms]">
           <HeroProof />
         </div>
-        <div className="flex w-full max-w-5xl flex-col gap-4 motion-safe:animate-fade-up motion-safe:[animation-delay:240ms] sm:mt-2">
+        <div className="flex w-full max-w-5xl flex-col gap-4 motion-safe:animate-fade-up motion-safe:[animation-delay:240ms]">
           <PlanPerksLoader />
           <HeroUpload />
           <div className="hidden sm:block">
             <HeroTrust />
           </div>
         </div>
-        <div className="w-full pt-2 motion-safe:animate-fade-up motion-safe:[animation-delay:320ms] sm:max-w-2xl sm:pt-3">
+        <div className="w-full pt-1 motion-safe:animate-fade-up motion-safe:[animation-delay:320ms] sm:max-w-2xl">
           <HeroShortcuts />
         </div>
       </Container>

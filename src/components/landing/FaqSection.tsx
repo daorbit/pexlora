@@ -26,7 +26,7 @@ export function FaqSection({ items = faqs, description = faqCopy.description }: 
         </SectionHeading>
         <div className="flex min-w-0 flex-col gap-2 sm:gap-2.5">
           {items.map((faq) => (
-            <details key={faq.question} className="group rounded-2xl border border-separator bg-surface px-4 sm:px-6">
+            <details key={faq.question} className="group smooth-details rounded-2xl border border-separator bg-surface px-4 sm:px-6">
               <summary className="flex list-none items-center justify-between gap-4 py-3.5 text-[15px] font-semibold sm:gap-6 sm:py-5 sm:text-base">
                 {faq.question}
                 <span className="inline-flex size-7 shrink-0 items-center justify-center rounded-full bg-fill transition-all group-open:rotate-45 group-open:bg-primary group-open:text-primary-foreground sm:size-8">

@@ -1,22 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { aiCopy } from "@/content/ai";
+import { useTimedFlag } from "@/hooks/useTimedFlag";
 import { Button } from "@/components/ui/Button";
 
 export function CopyButton({ value, label = aiCopy.copy }: { value: string; label?: string }) {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), 1600);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  const [copied, showCopied] = useTimedFlag();
 
   const copy = async () => {
     await navigator.clipboard.writeText(value);
-    setCopied(true);
+    showCopied();
   };
 
   return (

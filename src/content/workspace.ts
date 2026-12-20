@@ -191,6 +191,7 @@ export const signupPromptCopy = {
 export const saveCopy = {
   download: "Download",
   photos: "Save to Photos",
+  saved: "Saved",
   downloadAll: "Download All",
   photosAll: "Save All to Photos",
   label(count: number, toPhotos: boolean) {

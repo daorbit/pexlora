@@ -5,11 +5,9 @@ import { Container } from "@/components/ui/Container";
 import { CurrentYear } from "@/components/layout/CurrentYear";
 import { FooterColumn } from "@/components/layout/FooterColumn";
 import { Logo } from "@/components/layout/Logo";
-import { HousePromoCard } from "@/components/promo/HousePromoCard";
 import { LanguageMenu } from "@/components/language/LanguageMenu";
 import { FeedbackButton } from "@/components/user-feedback/FeedbackButton";
 import { ThemeSwitch } from "@/components/theme/ThemeSwitch";
-import { housePromos } from "@/config/house-promos";
 
 const linkClasses = "text-[14px] text-secondary transition-colors hover:text-foreground sm:text-[15px]";
 
@@ -31,7 +29,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
 export function SiteFooter() {
   return (
     <footer className="theme-dark overflow-hidden ink-panel pb-[env(safe-area-inset-bottom)] text-foreground">
-      <Container className="flex flex-col gap-6 border-b border-separator py-10 sm:gap-10 sm:py-20 lg:flex-row lg:items-end lg:justify-between">
+      <Container className="border-b border-separator py-10 sm:py-20">
         <div className="flex max-w-xl flex-col gap-3 sm:gap-5">
           <Logo size="lg" />
           <h2 className="text-[24px] leading-[1.1] font-semibold tracking-[-0.028em] sm:text-[44px] sm:leading-[1.06] sm:tracking-[-0.03em]">
@@ -39,7 +37,6 @@ export function SiteFooter() {
           </h2>
           <p className="text-[14px] leading-relaxed text-secondary sm:text-[17px]">{footerCopy.description}</p>
         </div>
-        <HousePromoCard promo={housePromos.footer} placement="footer" className="w-full max-w-sm" />
       </Container>
 
       <Container className="columns-1 gap-x-6 py-4 sm:columns-3 sm:py-16 lg:columns-5 xl:columns-6">

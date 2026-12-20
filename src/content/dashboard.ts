@@ -403,6 +403,7 @@ export const shellCopy = {
   expand: "Expand sidebar",
   searchTools: "Search tools",
   searchShortcut: "Search tools (Ctrl+K or ⌘K)",
+  searchKeys: (apple: boolean) => (apple ? "⌘ K" : "Ctrl K"),
   searchPlaceholder: "Search tools and pages",
   noResultsFor: "No tools found for",
   noResultsHint: "Try a file type like PDF, HEIC or WebP, or an action like compress, crop or merge.",

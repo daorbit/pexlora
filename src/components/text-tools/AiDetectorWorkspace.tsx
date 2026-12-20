@@ -12,7 +12,7 @@ import { useScrollToResult } from "@/hooks/useScrollToResult";
 import { useTextToolSession } from "@/hooks/useTextToolSession";
 import { countWords } from "@/lib/ai/text-stats";
 import type { AiTextReport } from "@/lib/ai/types";
-import { track } from "@/lib/analytics/track";
+import { track, traceClick } from "@/lib/analytics/track";
 import { handOff } from "@/lib/utils/file-handoff";
 import { detectAiText } from "@/services/ai-api";
 import { Button } from "@/components/ui/Button";
@@ -67,6 +67,7 @@ export function AiDetectorWorkspace({ peerHref }: { peerHref: string }) {
 
   const humanize = () => {
     handOff(textHandoffKey("ai-humanizer"), checkedText);
+    traceClick(peerHref, "next_steps");
     router.push(peerHref);
   };
 

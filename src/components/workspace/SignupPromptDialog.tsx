@@ -2,7 +2,6 @@
 
 import { createPortal } from "react-dom";
 import { Check, Download, Mail, X } from "lucide-react";
-import { housePromos } from "@/config/house-promos";
 import { routes } from "@/config/site";
 import { signupPromptCopy } from "@/content/workspace";
 import { useModalDismiss } from "@/hooks/useModalDismiss";
@@ -11,7 +10,6 @@ import { Button, ButtonLink } from "@/components/ui/Button";
 import { CheckList } from "@/components/ui/CheckList";
 import { Highlight } from "@/components/ui/Highlight";
 import { GoogleButton } from "@/components/auth/GoogleButton";
-import { HousePromoStrip } from "@/components/promo/HousePromoStrip";
 
 type SignupPromptDialogProps = { next: string; count: number; onSkip: () => void; onClose: () => void };
 
@@ -74,8 +72,6 @@ export function SignupPromptDialog({ next, count, onSkip, onClose }: SignupPromp
             </Button>
           </div>
         </div>
-
-        <HousePromoStrip promo={housePromos.download} placement="download" className="border-t border-separator bg-subtle px-6 py-3.5" />
       </div>
     </div>,
     document.body,

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Zap, type LucideIcon } from "lucide-react";
+import { cn } from "@/lib/utils/cn";
 import { CountUp } from "@/components/ui/CountUp";
 
 type CountProofProps = {
@@ -7,9 +8,10 @@ type CountProofProps = {
   label: string;
   icon?: LucideIcon;
   visual?: ReactNode;
+  hideLabelOnPhone?: boolean;
 };
 
-export function CountProof({ value, label, icon: Icon = Zap, visual }: CountProofProps) {
+export function CountProof({ value, label, icon: Icon = Zap, visual, hideLabelOnPhone }: CountProofProps) {
   return (
     <p className="flex items-center gap-2 sm:gap-3">
       {visual ?? (
@@ -22,7 +24,7 @@ export function CountProof({ value, label, icon: Icon = Zap, visual }: CountProo
         <span className="text-[15px] font-bold tracking-[-0.02em] text-foreground sm:text-[17px]">
           <CountUp text={value} />
         </span>
-        <span className="text-[12px] text-secondary sm:text-[14.5px]">{label}</span>
+        <span className={cn("text-[12px] text-secondary sm:text-[14.5px]", hideLabelOnPhone && "max-sm:sr-only")}>{label}</span>
       </span>
     </p>
   );

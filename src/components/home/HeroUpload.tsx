@@ -2,11 +2,13 @@
 
 import { useCallback, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import { analyticsEvents } from "@/config/analytics";
 import { acceptAttribute } from "@/config/file-formats";
 import type { SampleImage } from "@/config/samples";
 import { getWorkspaceTool, type WorkspaceToolSlug } from "@/config/tools";
 import { useFileDrop } from "@/hooks/useFileDrop";
 import { useFilePicker } from "@/hooks/useFilePicker";
+import { track } from "@/lib/analytics/track";
 import { fetchAsFile } from "@/lib/utils/fetch-file";
 import { handOffFiles } from "@/lib/utils/file-handoff";
 import { Dropzone } from "@/components/workspace/Dropzone";
@@ -22,8 +24,10 @@ export function HeroUpload() {
 
   const openTool = useCallback(
     (files: File[]) => {
+      const { href } = getWorkspaceTool(TOOL);
+      if (files.length) track(analyticsEvents.filesAdded, { tool: TOOL, count: files.length }, { dest: href });
       handOffFiles(TOOL, files);
-      router.push(getWorkspaceTool(TOOL).href);
+      router.push(href);
     },
     [router],
   );

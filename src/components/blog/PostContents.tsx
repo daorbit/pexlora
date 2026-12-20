@@ -14,7 +14,7 @@ function toItems(headings: PostHeading[]) {
 export function PostContentsDrawer({ headings }: { headings: PostHeading[] }) {
   if (headings.length < 2) return null;
   return (
-    <details className="group mb-7 rounded-[22px] bg-surface shadow-card lg:hidden">
+    <details className="group smooth-details mb-7 rounded-[22px] bg-surface shadow-card lg:hidden">
       <summary className="flex h-12 list-none items-center justify-between px-4 text-[14px] font-semibold">
         {blogCopy.post.contents}
         <ChevronDown className="size-4 text-secondary transition-transform group-open:rotate-180" aria-hidden />

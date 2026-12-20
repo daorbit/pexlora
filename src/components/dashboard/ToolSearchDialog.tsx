@@ -7,8 +7,8 @@ import { Search, X } from "lucide-react";
 import { dashboardSearchItems, type DashboardNavItem } from "@/config/dashboard";
 import { shellCopy } from "@/content/dashboard";
 import { searchGroupCopy } from "@/content/tool-finder";
-import { useFavoriteTools } from "@/hooks/useFavoriteTools";
 import { useOverlayLock } from "@/hooks/useOverlayLock";
+import { traceClick } from "@/lib/analytics/track";
 import { useRecentTools } from "@/hooks/useRecentTools";
 import { groupResults } from "@/lib/search/group-results";
 import { buildSearchList } from "@/lib/search/search-list";
@@ -27,16 +27,12 @@ export function ToolSearchDialog({ onClose, items = dashboardSearchItems }: Tool
   const [active, setActive] = useState(0);
   useOverlayLock(true, onClose);
 
-  const { favorites } = useFavoriteTools();
   const recent = useRecentTools();
 
   const { ordered, grouped } = useMemo(() => {
-    const pinned = [
-      { title: searchGroupCopy.saved, keys: favorites },
-      { title: searchGroupCopy.recent, keys: recent.filter((key) => !favorites.includes(key)) },
-    ];
+    const pinned = [{ title: searchGroupCopy.recent, keys: recent }];
     return groupResults(buildSearchList(items, query, pinned, searchGroupCopy.best));
-  }, [items, query, favorites, recent]);
+  }, [items, query, recent]);
   const optionId = (index: number) => `${listId}-option-${index}`;
 
   useEffect(() => {
@@ -46,6 +42,7 @@ export function ToolSearchDialog({ onClose, items = dashboardSearchItems }: Tool
 
   const go = (item: DashboardNavItem) => {
     onClose();
+    traceClick(item.href, "search");
     router.push(item.href);
   };
 

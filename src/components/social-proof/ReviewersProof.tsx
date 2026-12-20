@@ -11,7 +11,7 @@ export function ReviewersProof() {
       href={routes.reviews}
       className="rounded-xl transition-opacity hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
     >
-      <CountProof {...proofCopy.reviewers} visual={<AvatarStack srcs={proofAvatars} />} />
+      <CountProof {...proofCopy.reviewers} hideLabelOnPhone visual={<AvatarStack srcs={proofAvatars} />} />
     </Link>
   );
 }

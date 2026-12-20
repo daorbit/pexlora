@@ -10,7 +10,6 @@ import { Segmented } from "@/components/ui/Segmented";
 import { SelectSheet } from "@/components/ui/SelectSheet";
 import { HubSearchResults } from "@/components/home/HubSearchResults";
 import { HubTileList } from "@/components/home/HubTileList";
-import { SavedToolsStrip } from "@/components/home/SavedToolsStrip";
 
 type Filter = HubCategory | "all";
 
@@ -36,6 +35,7 @@ export function ToolHub() {
           options={filterOptions}
           onChange={chooseFilter}
           closeLabel={hubCopy.filterClose}
+          hideLabel
           className="h-11 w-auto max-w-[48%] shrink-0 gap-2 px-3 lg:hidden"
         />
         <Segmented<Filter>
@@ -50,17 +50,13 @@ export function ToolHub() {
           value={search.query}
           onChange={search.setQuery}
           label={hubSearchCopy.label}
-          placeholder={hubSearchCopy.placeholder}
           className="h-11 min-w-0 flex-1 bg-surface lg:max-w-72 lg:flex-none lg:basis-72"
         />
       </div>
       {search.searching ? (
         <HubSearchResults query={search.query} results={search.results} onClear={search.clear} />
       ) : (
-        <>
-          {filter === "all" && <SavedToolsStrip />}
-          <HubTileList key={filter} items={items} />
-        </>
+        <HubTileList key={filter} items={items} />
       )}
     </div>
   );

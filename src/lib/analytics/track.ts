@@ -1,4 +1,5 @@
 import { analyticsConfig, analyticsEvents, type AnalyticsEvent } from "@/config/analytics";
+import { clickAction } from "@/lib/analytics/click-action";
 import { pushDataLayer } from "@/lib/analytics/data-layer";
 import { markVisitTraced } from "@/lib/analytics/journey";
 import { traceAction, type TraceRoute } from "@/lib/analytics/trace";
@@ -26,10 +27,19 @@ function flush() {
   else pending.length = 0;
 }
 
+export function traceClick(href: string, area: string) {
+  const dest = new URL(href, window.location.origin).pathname;
+  if (dest === window.location.pathname) return;
+  traceAction(clickAction(dest), { area }, { dest });
+  markVisitTraced(dest);
+}
+
 export function track(name: AnalyticsEvent, props: Props = {}, route?: TraceRoute) {
   if (typeof window === "undefined") return;
   if (name !== analyticsEvents.toolOpen) traceAction(name, props, route);
-  if (route?.dest && route.dest !== window.location.pathname) markVisitTraced(route.dest);
+  const { pathname } = window.location;
+  const { src = pathname, dest = pathname } = route ?? {};
+  if (src !== dest) markVisitTraced(dest);
   try {
     pushDataLayer(name, props);
   } catch {}

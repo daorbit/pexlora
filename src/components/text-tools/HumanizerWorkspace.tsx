@@ -14,7 +14,7 @@ import { useTextToolSession } from "@/hooks/useTextToolSession";
 import { humanScore } from "@/lib/ai/human-score";
 import { countWords } from "@/lib/ai/text-stats";
 import { HUMANIZE_STRENGTHS, HUMANIZE_TONES, type HumanizeStrength, type HumanizeTone } from "@/lib/ai/types";
-import { track } from "@/lib/analytics/track";
+import { track, traceClick } from "@/lib/analytics/track";
 import { handOff } from "@/lib/utils/file-handoff";
 import { humanizeText } from "@/services/ai-api";
 import { Button } from "@/components/ui/Button";
@@ -75,6 +75,7 @@ export function HumanizerWorkspace({ peerHref }: { peerHref: string }) {
 
   const checkOutput = () => {
     handOff(textHandoffKey("ai-text-detector"), output);
+    traceClick(peerHref, "next_steps");
     router.push(peerHref);
   };
 
