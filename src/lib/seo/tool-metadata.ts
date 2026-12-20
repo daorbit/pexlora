@@ -107,8 +107,8 @@ export function imagePdfMetadata(variant: ImagePdfVariant): Metadata {
 
 export function compressTargetMetadata(target: CompressTarget): Metadata {
   return pageMetadata(
-    toolPageCopy.compressTargetTitle(target.label),
-    toolPageCopy.compressTargetMetaDescription(target.label),
+    toolPageCopy.compressTargetTitle(target.label, target.slug),
+    toolPageCopy.compressTargetMetaDescription(target.label, target.slug),
     compressTargetPath(target.slug),
     [...toolPageCopy.compressTargetKeywords(target.label, target.slug), ...compressTargetLocalKeywords(target.label, target.slug)],
     { kind: "compress-to", slug: target.slug, name: toolPageCopy.compressTargetName(target.label) },

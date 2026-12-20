@@ -80,6 +80,24 @@ export const formPresetCopy = {
   stepsTitle: (preset: FormPreset) => `How to resize your ${preset.name.toLowerCase()}`,
 };
 
+const compressTargetSeoOverrides: Record<string, { title: string; metaDescription: string }> = {
+  "15kb": {
+    title: "15 KB Photo Size Converter: Compress JPG Free",
+    metaDescription:
+      "Get a photo or signature under 15 KB in one step, at the sharpest quality that fits. About 200 × 230 px works best. Free JPG converter, no sign-up.",
+  },
+  "100kb": {
+    title: "Compress Image to 100 KB: Free JPG & Photo Reducer",
+    metaDescription:
+      "Compress any photo or JPG to under 100 KB in seconds, at the sharpest quality that fits. Works on phone and desktop for forms and portals. Free, no sign-up.",
+  },
+  "2mb": {
+    title: "Reduce Image Size to 2 MB: Free JPG Compressor",
+    metaDescription:
+      "Make a phone photo or HEIC a JPG under 2 MB for job portals, forums and uploads. Keeps the full pixels in most cases. Free, no sign-up.",
+  },
+};
+
 export const toolPageCopy = {
   moreTools: { eyebrow: "More tools", title: "Do more with your files." },
   conversions: { eyebrow: "All conversions", title: "Pick a conversion." },
@@ -135,8 +153,10 @@ export const toolPageCopy = {
   compressTargetHeadline: (size: string) => `Compress an image or JPG to ${size}.`,
   compressTargetDescription: (size: string) =>
     `Get any photo under ${size} for job portals, exam forms and ID uploads. Quality is lowered only as much as needed, and every metadata tag is removed.`,
-  compressTargetTitle: (size: string) => `Compress Image to ${size}: JPG Size Reducer Free`,
-  compressTargetMetaDescription: (size: string) =>
+  compressTargetTitle: (size: string, slug?: string) =>
+    (slug && compressTargetSeoOverrides[slug]?.title) || `Compress Image to ${size}: JPG Size Reducer Free`,
+  compressTargetMetaDescription: (size: string, slug?: string) =>
+    (slug && compressTargetSeoOverrides[slug]?.metaDescription) ||
     `Compress a photo or JPG to under ${size} in seconds, at the sharpest quality that fits. Free JPG reducer with the ${size} pixel size for exam forms. No sign-up.`,
   compressTargetKeywords: (size: string, slug: string) => [
     `compress image to ${size}`,

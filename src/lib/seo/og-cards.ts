@@ -52,7 +52,7 @@ const ogCards: Record<OgKind, Map<string, OgCard>> = {
     (target) => target.slug,
     (target) => ({
       name: toolPageCopy.compressTargetName(target.label),
-      description: toolPageCopy.compressTargetMetaDescription(target.label),
+      description: toolPageCopy.compressTargetMetaDescription(target.label, target.slug),
       iconSrc: compressTargetIconSrc,
     }),
   ),
